@@ -1,0 +1,19 @@
+ID,发布方,官方资料,文档范围,URL,本批用途,证据类别,查阅日期
+K01,Khronos Group,glTF 2.0 Specification,2.0,https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html,核对二进制布局与坐标系及蒙皮调色板、逆绑定矩阵、TRS 和动画时间,规范,2026-12-31
+K02,Khronos Group,glTF Validator,官方仓库,https://github.com/KhronosGroup/glTF-Validator,格式验证器与报告解释,工具文档＋本批执行,2026-12-31
+B01,Blender Foundation,glTF 2.0,4.3,https://docs.blender.org/manual/en/4.3/addons/import_export/scene_gltf2.html,静止姿势和采样导出、影响数、拆点及骨尾导入选项,版本手册＋本批执行,2026-12-31
+B02,Blender Foundation,Bone Structure,滚动版,https://docs.blender.org/manual/en/latest/animation/armatures/bones/structure.html,骨头到骨尾的局部 Y 和滚转,概念参考,2026-12-31
+B03,Blender Foundation,Armature Modifier,5.0,https://docs.blender.org/manual/en/5.0/modeling/modifiers/deform/armature.html,同名顶点组、骨骼包络和 Preserve Volume 区分,概念参考，执行版本为 4.3.2,2026-12-31
+B04,Blender Foundation,Editing Weight Paint,滚动版,https://docs.blender.org/manual/en/latest/sculpt_paint/weight_paint/editing.html,归一化、锁定组和影响数清理,概念参考,2026-12-31
+B05,Blender Foundation,PoseBone,Python API 滚动版,https://docs.blender.org/api/current/bpy.types.PoseBone.html,区分求值后的骨架空间矩阵与相对父级和静止姿势的通道,API 概念＋本批执行,2026-12-31
+T01,Three.js,GLTFLoader,滚动版,https://threejs.org/docs/pages/GLTFLoader.html,离线载入内嵌 GLB 二进制,API 概念＋r180 执行,2026-12-31
+T02,Three.js,AnimationMixer,滚动版,https://threejs.org/docs/pages/AnimationMixer.html,按秒设置同一采样时间,API 概念＋r180 执行,2026-12-31
+T03,Three.js,SkinnedMesh,滚动版,https://threejs.org/docs/pages/SkinnedMesh.html,CPU 逐顶点骨骼变换后再乘世界矩阵,API 概念＋r180 执行,2026-12-31
+T04,Three.js,GLTFLoader.js,r180,https://github.com/mrdoob/three.js/blob/r180/examples/jsm/loaders/GLTFLoader.js,本地 npm 同版本源码核对浮点蒙皮权重自动归一化和属性名小写化,版本源码＋本批执行,2026-12-31
+U01,Epic Games,IK Rig Animation Retargeting,UE 5.9,https://dev.epicgames.com/documentation/en-us/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine,链映射及对齐重定向姿势,仅文档，未运行 UE,2026-12-31
+U02,Epic Games,Retargeting Bipeds with IK Rig,UE 5.9,https://dev.epicgames.com/documentation/en-us/unreal-engine/retargeting-bipeds-with-ik-rig-in-unreal-engine,重定向根、双足链、脚部目标与求解器,仅文档，未运行 UE,2026-12-31
+U03,Epic Games,Fix Foot Sliding with IK Retargeter,UE 5.9,https://dev.epicgames.com/documentation/en-us/unreal-engine/fix-foot-sliding-with-ik-retargeter-in-unreal-engine,脚部速度曲线和 Speed Planting 的落地条件,仅文档，未运行 UE,2026-12-31
+U04,Epic Games,Root Motion,UE 5.9,https://dev.epicgames.com/documentation/en-us/unreal-engine/root-motion-in-unreal-engine,根骨位移、动画序列开关和蓝图根运动模式,仅文档，未运行 UE,2026-12-31
+U05,Epic Games,Control Rig,UE 5.9,https://dev.epicgames.com/documentation/en-us/unreal-engine/control-rig-in-unreal-engine,角色控制和程序化姿势修正边界,仅文档，未运行 UE,2026-12-31
+U06,Epic Games,Animation Blueprints,UE 5.9,https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-blueprints-in-unreal-engine,目标骨架、状态与运行时姿势输出,仅文档，未运行 UE,2026-12-31
+U07,Epic Games,Control Rig in Animation Blueprints,UE 5.9,https://dev.epicgames.com/documentation/en-us/unreal-engine/control-rig-in-animation-blueprints-in-unreal-engine,AnimGraph 中 Control Rig 节点和输入姿势,仅文档，未运行 UE,2026-12-31

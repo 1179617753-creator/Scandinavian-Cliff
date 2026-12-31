@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>MOSS 11 · 骨架与动作对照</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f4ef;color:#162f38;font:15px/1.45 system-ui,"Noto Sans CJK SC","Microsoft Yahei",sans-serif;margin:0}
+main{width:min(1180px,94vw);margin:20px auto 30px}header,.filters,.bar,.headline,.meter{display:flex;gap:14px;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid #bfcfcf;padding-bottom:14px}.eyebrow{font-weight:750;letter-spacing:.18em;font-size:12px;color:#007771}
+h1{font-size:clamp(20px,3.5vw,31px);margin:3px 0 0;letter-spacing:.025em}select,button{font:inherit;background:#fff;border:1px solid #b1bec0;border-radius:7px;padding:9px 14px;color:#193944;cursor:pointer;max-width:100%}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ec8f36}button:hover{background:#f7fffd}button.start{background:#136b65;color:#fff;border-color:#136b65;font-weight:700;min-width:88px}
+.filters,.bar{padding:13px 0;flex-wrap:wrap;justify-content:flex-start}.filters{gap:12px 24px}label{display:inline-flex;gap:7px;align-items:center;font-size:14px}
+input{accent-color:#007d75}#yaw{width:105px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{background:#fff;border:1px solid #cbd8d5;border-radius:12px;overflow:hidden}
+.headline{padding:11px 18px 8px;align-items:baseline}h2{font-size:17px;margin:0}.headline small{font:13px ui-monospace,monospace;color:#647a80}
+canvas{width:100%;display:block;aspect-ratio:760/556;background:#132733;touch-action:pan-y;cursor:ew-resize}
+.meter{padding:12px 17px;gap:5px;font-variant-numeric:tabular-nums}.meter div{display:grid;gap:4px}.meter span{font-size:12px;color:#60747c}.meter strong{font-size:clamp(12px,1.45vw,19px)}
+#A h2{color:#b4551f}#B h2{color:#00786d}#B.bad h2,#B.bad strong{color:#a43f30}.bar input{flex:1;min-width:100px}output{font:14px ui-monospace,monospace;min-width:136px}
+p{margin:0;color:#38525e;font-size:14px}.detail{border-top:1px solid #bacfcb;padding:12px 0 8px;line-height:1.7;font-size:15px;color:#17373d}
+.note{font-size:12px;color:#576a73}small{font-size:12px}
+@media(max-width:740px){header{display:grid}.grid{gap:8px}.headline{display:block;padding:7px}.meter{display:grid;padding:8px}.meter div{display:flex;flex-direction:column;gap:0}.meter strong{font-size:15px}.headline small{font-size:11px}.filters{gap:8px 13px}.bar{gap:8px}.bar button{padding:8px}button.start{min-width:64px}output{font-size:12px;min-width:105px}}
+</style>
+<main>
+<header><div><div class="eyebrow">MOSS / 11　　动作实验室</div><h1>源架与目标架对照</h1></div>
+<label>动作<select id="mode" aria-label="动作">
+<option value="Walk_RM">行走 · 根骨前进</option><option value="Walk_IP">行走 · 原地循环</option>
+<option value="Idle">待机 · 双脚支撑</option><option value="Rest">静止姿势 · 绑定基准</option>
+<optgroup label="故意制造的错误">
+<option value="NEG_LocalCopy">错例 · 直接复制旋转</option>
+<option value="NEG_AlignedFK">错例 · 只对齐骨轴</option>
+<option value="NEG_Twist">错例 · 膝部扭转 180°</option>
+<option value="NEG_PelvisTravel">错例 · 用骨盆承担前进</option></optgroup></select></label></header>
+<section class="filters" aria-label="显示选项">
+<label><input type="checkbox" id="bones" checked>骨骼</label>
+<label><input type="checkbox" id="mix">混合权重</label>
+<label><input type="checkbox" id="follow" checked>跟随躯干</label>
+<label><input type="checkbox" id="advance">为原地步态补回位移</label>
+<label>旋转视角 <input type="range" id="yaw" min="-180" max="180" value="40"></label>
+</section>
+<section class="grid">
+<article id="A"><div class="headline"><h2>A　源架</h2><small>400 + 380 mm</small></div><canvas width="760" height="556" aria-label="源架网格与骨架"></canvas><div class="meter"></div></article>
+<article id="B"><div class="headline"><h2>B　目标架</h2><small>560 + 400 mm</small></div><canvas width="760" height="556" aria-label="目标架网格与骨架"></canvas><div class="meter"></div></article>
+</section>
+<section class="bar"><button id="play" class="start">播放</button><button id="back" aria-label="上一帧">−1</button>
+<input type="range" min="0" max="80" id="frame" value="12" aria-label="动作时间轴"><button id="next" aria-label="下一帧">+1</button>
+<output id="time">06.0 f　0.200 s</output></section>
+<p class="detail" id="desc"></p>
+<p class="note">拖动模型旋转视角。曲线按 30 fps 烘焙，滑块每格为半帧。漂移显示完整支撑期峰值，截面显示左右膝全周期最小值。白色菱形是根骨，青色标出左侧。混合权重模式中，橙色越亮，次要骨骼的权重越接近 0.5。</p>
+<p class="note">本页基于 Blender 求值矩阵和原始顶点，用本地 CPU 重绘。统计取自独立报告。未运行 UE 5.9。</p>
+</main>
+<script>
+'use strict';
+const data=/*MOSS_DATA*/;
+const $=id=>document.getElementById(id), W=760,H=556;
+const arr=(s,T)=>new T(Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer);
+const palette={A:[[235,231,212],[249,126,41],[65,85,103],[87,107,121],[21,43,54],[97,244,249],[230,169,69]],
+               B:[[235,231,212],[24,169,161],[65,85,103],[87,107,121],[21,43,54],[255,208,86],[230,169,69]]};
+const modes={
+Walk_RM:'正常行走。根骨沿前进方向移动，骨盆负责侧摆和起伏。取消「跟随躯干」后可以看到两架走完一周的距离差。',
+Walk_IP:'原地行走。根骨固定，支撑脚会相对角色回摆。勾选「为原地步态补回位移」模拟角色位移，再看支撑期漂移。',
+Idle:'双脚全程支撑。观察头部、前臂和骨盆的轻微动作。静止姿势可以单独选择。',
+Rest:'这是建模与绑定基准。切回行走第 0 帧，对比弯膝、躯干高度和站距。静止姿势不参与步态误差统计。',
+NEG_LocalCopy:'目标架照搬源腿局部旋转。骨轴滚转和腿部比例都变化，腿会向外偏转。转到正面观察支撑脚的横向滑动。',
+NEG_AlignedFK:'目标架校正了骨轴，仍沿用源架的世界旋转。由于大腿和小腿的比例发生变化，鞋底会滑动和下沉。',
+NEG_Twist:'目标架左小腿绕局部 Y 轴转动 180°。打开混合权重并拖动到侧面，可见左膝中央环塌到一点。左图为正常待机。',
+NEG_PelvisTravel:'目标架把前进量放在骨盆，根骨保持原位。外观和正常行走几乎一致。取消跟随后，检查白色菱形是否随身体一起前进。本页按故障约束复画。根骨数据取自重新打开的故障文件，足底和截面值沿用外观等效的正常步态。'};
+for(const tag of ['A','B']){
+  let g=data[tag]; const c=$(tag).querySelector('canvas');
+  g.ctx=c.getContext('2d',{alpha:false});g.image=g.ctx.createImageData(W,H);
+  g.z=new Float32Array(W*H);
+  for(const k of ['positions','weights']) g[k]=arr(g[k],Float32Array);
+  for(const k of ['joints','materials'])g[k]=arr(g[k],Uint8Array);
+  g.tri=arr(g.tri,Uint16Array);
+  for(const clip of Object.values(g.clips)){clip.D=arr(clip.D,Float32Array);clip.lines=arr(clip.lines,Float32Array);}
+  g.points=new Float32Array(g.positions.length);
+  let drag=null;
+  c.onpointerdown=e=>{drag=[e.clientX,+$('yaw').value];c.setPointerCapture(e.pointerId)};
+  c.onpointermove=e=>{if(drag){$('yaw').value=(((drag[1]+e.clientX-drag[0])+540)%360)-180;draw()}};
+  c.onpointerup=c.onpointercancel=c.onlostpointercapture=()=>drag=null;
+}
+
+function drawRig(tag,name,index){
+ const g=data[tag],ctx=g.ctx,rgba=g.image.data,z=g.z,pts=g.points;
+ const clip=g.clips[name],mat=clip.D,f=name==='Rest'?0:index,lines=clip.lines,off=f*14*6;
+ const travel=name==='Walk_IP'&&$('advance').checked? -g.stride*f/80:0;
+ const yaw=+$('yaw').value*Math.PI/180,co=Math.cos(yaw),si=Math.sin(yaw);
+ const pitch=.16,cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const follow=$('follow').checked;
+ const center=follow?lines[off+7]+travel:(name==='Walk_RM'||name.startsWith('NEG_')&&name!=='NEG_Twist'||(name==='Walk_IP'&&$('advance').checked)?-.5*g.stride:0);
+ const scale=follow?245:230;
+ function project(x,y,h){
+   const depth=-si*x-co*(y-center);
+   return [W/2+scale*(co*x-si*(y-center)),H-70-scale*(cp*h-sp*depth),depth*cp+h*sp];
+ }
+ z.fill(-Infinity);
+ for(let y=0,p=0;y<H;y++){
+  const t=22*y/H;
+  for(let x=0;x<W;x++,p+=4){rgba[p]=14+t;rgba[p+1]=32+t;rgba[p+2]=45+t;rgba[p+3]=255;}
+ }
+ const weights=g.weights,joints=g.joints,pos=g.positions;
+ for(let i=0,k=0;i<pos.length;i+=3,k+=2){
+   const x=pos[i],y=pos[i+1],h=pos[i+2];
+   let px=0,py=0,pz=0;
+   for(let m=k;m<k+2;m++){
+    const w=weights[m];
+    if(!w) continue;
+    let a=(f*14+joints[m])*12;
+    px+=w*(mat[a]*x+mat[a+1]*y+mat[a+2]*h+mat[a+3]);
+    py+=w*(mat[a+4]*x+mat[a+5]*y+mat[a+6]*h+mat[a+7]);
+    pz+=w*(mat[a+8]*x+mat[a+9]*y+mat[a+10]*h+mat[a+11]);
+   }
+   const v=project(px,py+travel,pz);
+   pts[i]=v[0];pts[i+1]=v[1];pts[i+2]=v[2]*scale;
+ }
+ const tr=g.tri,mix=$('mix').checked;
+ for(let ti=0;ti<tr.length;ti+=3){
+   let a=3*tr[ti],b=3*tr[ti+1],c=3*tr[ti+2];
+   const x=pts[a],y=pts[a+1],d=pts[a+2],x1=pts[b],y1=pts[b+1],x2=pts[c],y2=pts[c+1];
+   const ux=x1-x,uy=y1-y,uz=pts[b+2]-d,vx=x2-x,vy=y2-y,vz=pts[c+2]-d;
+   const det=ux*vy-uy*vx;
+   if(Math.abs(det)<1e-5)continue;
+   const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz;
+   const light=(.47+.60*Math.max(0,Math.sign(det)*(-.38*nx-.68*ny+.61*det)/Math.sqrt(nx*nx+ny*ny+det*det)));
+   const minx=Math.max(0,Math.floor(Math.min(x,x1,x2))),maxx=Math.min(W-1,Math.ceil(Math.max(x,x1,x2)));
+   const miny=Math.max(0,Math.floor(Math.min(y,y1,y2))),maxy=Math.min(H-1,Math.ceil(Math.max(y,y1,y2)));
+   const mi=g.materials[ti/3],rgb=palette[tag][mi];
+   let factor=mi===5?1:light,red=rgb[0]*factor,green=rgb[1]*factor,blue=rgb[2]*factor;
+   if(mix){
+     const w=(weights[tr[ti]*2+1]+weights[tr[ti+1]*2+1]+weights[tr[ti+2]*2+1])*2/3;
+     red=w?240+15*w:67*light;green=w?80+130*w:105*light;blue=w?27+48*w:124*light;
+   }
+   const idx=vy/det,idy=-vx/det,jdx=-uy/det,jdy=ux/det;
+   for(let Y=miny;Y<=maxy;Y++){
+     let i=(minx+.5-x)*idx+(Y+.5-y)*idy,j=(minx+.5-x)*jdx+(Y+.5-y)*jdy;
+     for(let X=minx,p=Y*W+minx;X<=maxx;X++,p++,i+=idx,j+=jdx){
+       if(i<-.0001||j<-.0001||i+j>1.0001)continue;
+       const depth=d+uz*i+vz*j;
+       if(depth<=z[p])continue;
+       z[p]=depth; const e=p*4;rgba[e]=red;rgba[e+1]=green;rgba[e+2]=blue;
+     }
+   }
+ }
+ function segment(v,w,col,width){
+    ctx.beginPath(); ctx.moveTo(v[0],v[1]);ctx.lineTo(w[0],w[1]);
+    ctx.lineWidth=width;ctx.strokeStyle=col;ctx.stroke();
+ }
+ function gridSegment(a,b){
+    const n=Math.ceil(Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1])));
+    for(let i=0;i<=n;i++){
+      let x=Math.round(a[0]+(b[0]-a[0])*i/n),y=Math.round(a[1]+(b[1]-a[1])*i/n);
+      if(x<0||x>=W||y<0||y>=H)continue;
+      const p=y*W+x;
+      if(z[p]!==-Infinity)continue;
+      rgba[p*4]=58;rgba[p*4+1]=82;rgba[p*4+2]=94;
+    }
+ }
+ for(let i=-14;i<=14;i++){
+   const k=i*.25;
+   gridSegment(project(k,-4,0),project(k,4,0));
+   gridSegment(project(-4,k,0),project(4,k,0));
+ }
+ ctx.putImageData(g.image,0,0);
+ if($('bones').checked){
+  const point=k=>project(lines[k],lines[k+1]+travel,lines[k+2]);
+  for(let i of [9,10,11,12,13,1,2,3,4,5,6,7,8,0]){
+    const h=point(off+i*6),e=point(off+i*6+3);
+    const color=i<4?'#fef9de':i<9?'#42ffe5':'#9abafa';
+    segment(h,e,'rgba(2,23,38,.88)',7);segment(h,e,color,3.4);
+    for(const v of [h,e]){
+      ctx.beginPath();ctx.arc(v[0],v[1],4.5,0,Math.PI*2);
+      ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#182833';ctx.lineWidth=2;ctx.stroke();
+    }
+  }
+  const root=point(off);
+  ctx.save();ctx.translate(root[0],root[1]);ctx.rotate(Math.PI/4);
+  ctx.fillStyle='#fff';ctx.fillRect(-6,-6,12,12);ctx.restore();
+ }
+ const stats=clip.stats;
+ const drift=stats?(name==='Walk_IP'&&!$('advance').checked?stats.raw_xy_mm:stats.xy_mm):null;
+ const meters=[['根骨全程位移',stats?Math.abs(stats.root_travel_m).toFixed(3)+' m':'—'],
+               ['支撑期漂移',stats?drift.toFixed(3)+' mm':'—'],
+               ['膝部最小截面',stats?(stats.min_knee_ratio*100).toFixed(2)+'%':'100%']];
+ const box=$(tag).querySelector('.meter'),sig=name+'/'+$('advance').checked;
+ if(box.dataset.last!==sig){
+  box.dataset.last=sig;
+  box.innerHTML=meters.map(el=>'<div><span>'+el[0]+'</span><strong>'+el[1]+'</strong></div>').join('');
+ }
+}
+let playing=false,at=0,first=0;
+function draw(){
+ const n=$('mode').value,k=+$('frame').value,bad=n.startsWith('NEG_');
+ $('B').classList.toggle('bad',bad);
+ $('B').querySelector('h2').textContent=bad?'B　故障对照':'B　目标架';
+ $('advance').disabled=n!=='Walk_IP';
+ if(n!=='Walk_IP')$('advance').checked=false;
+ for(const k of ['play','back','next','frame'])$(k).disabled=n==='Rest';
+ $('desc').textContent=modes[n];
+ $('time').textContent=(n==='Rest'?'REST':(k/2).toFixed(1)+' f  '+(k/60).toFixed(3)+' s');
+ drawRig('A',bad?(n==='NEG_Twist'?'Idle':'Walk_RM'):n,k);
+ drawRig('B',n,k);
+}
+function stop(){playing=false;$('play').textContent='播放'}
+function step(delta){stop();$('frame').value=Math.min(80,Math.max(0,+$('frame').value+delta));draw()}
+function tick(t){
+ if(!playing)return;
+ const i=Math.floor((t-at)*.06+first)%80;
+ if(i>=0&&i!==+$('frame').value){$('frame').value=i;draw()}
+ requestAnimationFrame(tick);
+}
+$('play').onclick=()=>{
+ if(playing)return stop();
+ first=+$('frame').value;at=performance.now();playing=true;$('play').textContent='暂停';requestAnimationFrame(tick);
+};
+$('frame').oninput=()=>{stop();draw()};
+$('mode').onchange=()=>{stop();draw()};
+for(const k of ['bones','mix','follow','advance','yaw']) $(k).oninput=draw;
+$('back').onclick=()=>step(-2);$('next').onclick=()=>step(2);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+draw();
+</script>
+</html>

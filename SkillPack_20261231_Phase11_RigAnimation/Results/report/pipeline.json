@@ -1,0 +1,12 @@
+{
+  "native": "PASS",
+  "preflight": "PASS",
+  "pelvis_control": "EXPECTED_FAIL:ROOT_TRAVEL",
+  "in_memory_blender_weight_controls": 3,
+  "numeric_glb_comparisons": 10908270,
+  "official_validator": "PASS",
+  "three_cpu": "PASS",
+  "UE_5_9": "NOT_RUN",
+  "art": "none",
+  "three_cpu_comparisons": 10908270
+}

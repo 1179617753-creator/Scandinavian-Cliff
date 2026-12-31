@@ -1,0 +1,4 @@
+interface:
+  display_name: "骨架重定向与蒙皮验收"
+  short_description: "验证 Blender 双足重定向、滑足、根运动和 GLB 骨骼动画往返"
+  default_prompt: "使用 $rig-retarget-skin-audit 检查双足角色的骨骼映射、权重、支撑脚、根运动与动画 GLB 往返，报告负对照和未验证范围。"

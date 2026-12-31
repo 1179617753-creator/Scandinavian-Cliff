@@ -1,0 +1,17 @@
+id,source,url,usage
+BAKE01,Blender Cycles baking 4.3,https://docs.blender.org/manual/en/4.3/render/cycles/baking.html,selected to active cage and margin
+BAKE02,Blender bpy bake settings,https://docs.blender.org/api/current/bpy.ops.object.html?highlight=select_all,bake operator settings
+BAKE03,Adobe mesh map settings,https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/baking/mesh-map-settings,cage matching and material ID
+BAKE04,Adobe how to bake mesh maps,https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/baking/how-to-bake-mesh-maps,bake workflow
+BAKE05,Adobe skew correction,https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/baking/skew-correction,projection direction
+BAKE06,Adobe matching by name,https://experienceleague.adobe.com/en/docs/substance-3d/bakers/features/matching-by-name,source selection
+BAKE07,Adobe common baker parameters,https://experienceleague.adobe.com/en/docs/substance-3d/bakers/bakers-settings/common-parameters,frontal distance
+BAKE08,Adobe bleed common issue,https://experienceleague.adobe.com/en/docs/substance-3d/bakers/common-issues/mesh-parts-bleed-between-each-other,cross projection
+BAKE09,Adobe bake visualization settings,https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/baking/baking-visualization-settings,UV hard edge cage validation
+BAKE10,Adobe cage painting,https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/baking/cage-painting,version bound cage adjustment
+BAKE11,Adobe 12.2 release notes,https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/release-notes/version-12-2,version gate
+BAKE12,Epic FBX static mesh,https://dev.epicgames.com/documentation/unreal-engine/fbx-static-mesh-pipeline-in-unreal-engine,high low and UE asset
+BAKE13,Epic FBX import options,https://dev.epicgames.com/documentation/unreal-engine/fbx-import-options-reference-in-unreal-engine,normal import options
+BAKE14,Epic FBX green flip API,https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Editor/UnrealEd/UFbxTextureImportData,green inversion
+BAKE15,Epic Interchange reference,https://dev.epicgames.com/documentation/unreal-engine/interchange-import-reference-in-unreal-engine,normal tangent and UV import
+BAKE16,MikkTSpace original source,https://github.com/mmikk/MikkTSpace/blob/master/mikktspace.h,tangent triangulation contract

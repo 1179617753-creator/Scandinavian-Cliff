@@ -1,0 +1,90 @@
+{
+  "blender": "4.3.2",
+  "blender_metrics_equal_except_time": true,
+  "excluded": [
+    "compressed blend bytes",
+    "render bytes",
+    "test roster",
+    "wall time"
+  ],
+  "identical_files_sha256": {
+    "P8_Points.csv": "d6e2725a1842a01fbb2324a16d7d43172d17f08918f69f5bf93294628fa540a0",
+    "base.csv": "cb86d443acb828a34864a89981df80cc7e4325ace59229b9b2e97d79a0dae295",
+    "checks.json": "a6a6da45ff52c8d44a32ed76f5ffa328524314e1d42736c873f316c6396c7734",
+    "cut.csv": "f51f489daa06df518a89ec74135beebaad667f49e349c421b0c01eaa197c368d",
+    "layout.csv": "9fa1272110864fcb9bdbf073778941784305f3fdd14f824210f4ae2659165bbe",
+    "pcg_dry_run.json": "6ca5b6ca4e558411cfd11306519c3117f602b95e4345af577d23b36c1ce0e3e6",
+    "reopen.json": "327bf49e3000214cd190cea4c88a657a7c0fb23ce42c4bbcf54624f0331cb530",
+    "route.csv": "666a8941360b4d8ab5c1e3a68b815ac7da8ec37caa03a724e2ae9e126b480dd2",
+    "scene.json": "38f19168b6aa806796a7eb29251e3f8af7b94d58cb134da194be722d2d3e0314",
+    "style.csv": "ae5d05f1cb58ee9f7a5cc824b90afeff077863eca17cb465c43475c1189df6ba",
+    "wider.csv": "c9923f8f615125227169a681835f2f831d2b69993b98c31b63a03c1b526f6b03"
+  },
+  "timings_in_run_order": [
+    {
+      "realized": {
+        "max_ms": 9.48581,
+        "median_ms": 6.284715,
+        "min_ms": 5.20965,
+        "observed_ms": [
+          6.42649,
+          7.03705,
+          6.11775,
+          7.83061,
+          5.20965,
+          5.70913,
+          6.14294,
+          9.48581
+        ]
+      },
+      "reference": {
+        "max_ms": 11.3933,
+        "median_ms": 5.308955,
+        "min_ms": 3.3872,
+        "observed_ms": [
+          3.3872,
+          7.36194,
+          3.8499,
+          4.70114,
+          4.77534,
+          5.84257,
+          11.3933,
+          9.33292
+        ]
+      }
+    },
+    {
+      "realized": {
+        "max_ms": 113.60968,
+        "median_ms": 33.180915,
+        "min_ms": 13.03192,
+        "observed_ms": [
+          52.25531,
+          54.91249,
+          113.60968,
+          43.83226,
+          15.95769,
+          17.26141,
+          13.03192,
+          22.52957
+        ]
+      },
+      "reference": {
+        "max_ms": 231.13258,
+        "median_ms": 29.157094999999998,
+        "min_ms": 5.07949,
+        "observed_ms": [
+          27.72825,
+          40.82211,
+          110.42133,
+          231.13258,
+          30.58594,
+          5.2865,
+          5.07949,
+          9.51519
+        ]
+      }
+    }
+  ],
+  "verdict": "PASS"
+}

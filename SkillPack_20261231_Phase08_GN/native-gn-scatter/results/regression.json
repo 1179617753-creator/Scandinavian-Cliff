@@ -1,0 +1,23 @@
+{
+  "errors": 0,
+  "failures": 0,
+  "names": [
+    "test_counterfeit_radius_detected",
+    "test_edit_order_independent",
+    "test_incorrect_decision_detected",
+    "test_moved_control_detected",
+    "test_optional_lock_before_road",
+    "test_point_inside_segment",
+    "test_readback_adapter_contract_with_stub",
+    "test_recorded_evidence",
+    "test_simulated_readback_faults",
+    "test_simulated_readback_permutation_and_sign",
+    "test_too_close_detected",
+    "test_ue_schema_and_filters",
+    "test_wrong_normal_detected"
+  ],
+  "readback_fixture": "synthetic transforms only",
+  "status": "PASS",
+  "tests": 13,
+  "unreal_editor_executed": false
+}

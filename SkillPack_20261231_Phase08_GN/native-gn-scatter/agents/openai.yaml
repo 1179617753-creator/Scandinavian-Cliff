@@ -1,0 +1,4 @@
+interface:
+  display_name: "原生散布与 UE PCG 验收"
+  short_description: "实测 Blender 路线净空、局部改动和稳定实例，并交付 UE PCG 点表"
+  default_prompt: "使用 $native-gn-scatter 在独立场景实测局部改路后的实例稳定性，核对实际足迹、展开几何和 UE 点表。"

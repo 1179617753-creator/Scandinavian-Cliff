@@ -1,0 +1,40 @@
+{
+  "kind": "Python CSV + float32 filter emulation",
+  "limits_cm_cm_deg": [
+    138.0,
+    300.0,
+    26.0
+  ],
+  "rows": 221,
+  "scenarios": {
+    "base": {
+      "by_variant": [
+        37,
+        53,
+        46
+      ],
+      "kept": 136,
+      "with_optional_lock": 128
+    },
+    "cut": {
+      "by_variant": [
+        35,
+        53,
+        41
+      ],
+      "kept": 129,
+      "with_optional_lock": 121
+    },
+    "route": {
+      "by_variant": [
+        36,
+        54,
+        44
+      ],
+      "kept": 134,
+      "with_optional_lock": 125
+    }
+  },
+  "unreal_editor_executed": false,
+  "verdict": "PASS"
+}

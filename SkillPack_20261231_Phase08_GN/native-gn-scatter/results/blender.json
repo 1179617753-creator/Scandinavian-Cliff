@@ -1,0 +1,371 @@
+{
+  "blender": "4.3.2",
+  "cases": {
+    "base": {
+      "host_mesh_faces": 0,
+      "host_mesh_vertices": 0,
+      "kept_sha256": "0216fcd75657f84fac579ef26b66edc1fd709dab67c3160786aa2860533aaced",
+      "max_matrix_abs_error": 1.6110341971575792e-07,
+      "realized": {
+        "attributes_checked_per_vertex": 15,
+        "closest_vertex_to_centerline_m": 1.4010713241547093,
+        "disk_margin_from_realized_m": 0.006846234691951558,
+        "material_groups": 136,
+        "material_slots": [
+          "P8 Bark",
+          "P8 Deep pine",
+          "P8 Pine",
+          "P8 Fir",
+          "P8 Tips",
+          "P8 Slate",
+          "P8 Shale",
+          "P8 Stalk",
+          "P8 Cane",
+          "P8 Node",
+          "P8 Leaf",
+          "P8 Blade"
+        ],
+        "max_footprint_error_m": 1.0188527420629256e-06,
+        "max_vertex_error_m": 1.0958730280306422e-06,
+        "mesh_faces": 20983,
+        "mesh_triangles": 48356,
+        "mesh_vertices": 31384,
+        "minimum_vertex_margin_m": 0.02107132415470936,
+        "prototype_mismatches": 0,
+        "remaining_references": 0,
+        "source_vertex_pairs": 31384,
+        "unique_builtin_ids": 31384,
+        "unique_instance_keys": 136,
+        "vertices_where_builtin_id_differs": 31384
+      },
+      "references": 136,
+      "variants": {
+        "P8_00_Pine": 37,
+        "P8_01_Shale": 53,
+        "P8_02_Bamboo": 46
+      }
+    },
+    "cut": {
+      "host_mesh_faces": 0,
+      "host_mesh_vertices": 0,
+      "kept_sha256": "797437d672804e9ba9416b31396595856d36367555ef986d9d9c99a918ad3dbd",
+      "max_matrix_abs_error": 1.6110341971575792e-07,
+      "realized": {
+        "attributes_checked_per_vertex": 15,
+        "closest_vertex_to_centerline_m": 1.4010713241547093,
+        "disk_margin_from_realized_m": 0.006846234691951558,
+        "material_groups": 129,
+        "material_slots": [
+          "P8 Bark",
+          "P8 Deep pine",
+          "P8 Pine",
+          "P8 Fir",
+          "P8 Tips",
+          "P8 Slate",
+          "P8 Shale",
+          "P8 Stalk",
+          "P8 Cane",
+          "P8 Node",
+          "P8 Leaf",
+          "P8 Blade"
+        ],
+        "max_footprint_error_m": 1.0188527420629256e-06,
+        "max_vertex_error_m": 1.0958730280306422e-06,
+        "mesh_faces": 19149,
+        "mesh_triangles": 44196,
+        "mesh_vertices": 28564,
+        "minimum_vertex_margin_m": 0.02107132415470936,
+        "prototype_mismatches": 0,
+        "remaining_references": 0,
+        "source_vertex_pairs": 28564,
+        "unique_builtin_ids": 28564,
+        "unique_instance_keys": 129,
+        "vertices_where_builtin_id_differs": 28564
+      },
+      "references": 129,
+      "variants": {
+        "P8_00_Pine": 35,
+        "P8_01_Shale": 53,
+        "P8_02_Bamboo": 41
+      }
+    },
+    "layout": {
+      "host_mesh_faces": 0,
+      "host_mesh_vertices": 0,
+      "kept_sha256": "51895d7fe4c1130a50e005bf356941c9a27d638f39e46efa16d1a1c4bdef410e",
+      "max_matrix_abs_error": 1.6480443976174541e-07,
+      "realized": {
+        "attributes_checked_per_vertex": 15,
+        "closest_vertex_to_centerline_m": 1.5696977068442288,
+        "disk_margin_from_realized_m": 0.08409878778265734,
+        "material_groups": 138,
+        "material_slots": [
+          "P8 Bark",
+          "P8 Deep pine",
+          "P8 Pine",
+          "P8 Fir",
+          "P8 Tips",
+          "P8 Slate",
+          "P8 Shale",
+          "P8 Stalk",
+          "P8 Cane",
+          "P8 Node",
+          "P8 Leaf",
+          "P8 Blade"
+        ],
+        "max_footprint_error_m": 9.21876732284943e-07,
+        "max_vertex_error_m": 1.0795903646784776e-06,
+        "mesh_faces": 23051,
+        "mesh_triangles": 52936,
+        "mesh_vertices": 34662,
+        "minimum_vertex_margin_m": 0.18969770684422893,
+        "prototype_mismatches": 0,
+        "remaining_references": 0,
+        "source_vertex_pairs": 34662,
+        "unique_builtin_ids": 34661,
+        "unique_instance_keys": 138,
+        "vertices_where_builtin_id_differs": 34662
+      },
+      "references": 138,
+      "variants": {
+        "P8_00_Pine": 37,
+        "P8_01_Shale": 48,
+        "P8_02_Bamboo": 53
+      }
+    },
+    "route": {
+      "host_mesh_faces": 0,
+      "host_mesh_vertices": 0,
+      "kept_sha256": "ac4d5a12156cdd1bcfb77188e1483f710a44ad4a2582b4a294cbdb19c7a6601e",
+      "max_matrix_abs_error": 1.6110341971575792e-07,
+      "realized": {
+        "attributes_checked_per_vertex": 15,
+        "closest_vertex_to_centerline_m": 1.4010713241547093,
+        "disk_margin_from_realized_m": 0.006846234691951558,
+        "material_groups": 134,
+        "material_slots": [
+          "P8 Bark",
+          "P8 Deep pine",
+          "P8 Pine",
+          "P8 Fir",
+          "P8 Tips",
+          "P8 Slate",
+          "P8 Shale",
+          "P8 Stalk",
+          "P8 Cane",
+          "P8 Node",
+          "P8 Leaf",
+          "P8 Blade"
+        ],
+        "max_footprint_error_m": 1.0188527420629256e-06,
+        "max_vertex_error_m": 1.0958730280306422e-06,
+        "mesh_faces": 20268,
+        "mesh_triangles": 46728,
+        "mesh_vertices": 30276,
+        "minimum_vertex_margin_m": 0.02107132415470936,
+        "prototype_mismatches": 0,
+        "remaining_references": 0,
+        "source_vertex_pairs": 30276,
+        "unique_builtin_ids": 30276,
+        "unique_instance_keys": 134,
+        "vertices_where_builtin_id_differs": 30276
+      },
+      "references": 134,
+      "variants": {
+        "P8_00_Pine": 36,
+        "P8_01_Shale": 54,
+        "P8_02_Bamboo": 44
+      }
+    },
+    "style": {
+      "host_mesh_faces": 0,
+      "host_mesh_vertices": 0,
+      "kept_sha256": "e1d3cb01e5a7a649a605b043c32ea6e21c15bdd11a8aded52a57dd314bbf2fb9",
+      "max_matrix_abs_error": 1.440136084829291e-07,
+      "realized": {
+        "attributes_checked_per_vertex": 15,
+        "closest_vertex_to_centerline_m": 1.6192731857299805,
+        "disk_margin_from_realized_m": 0.09924620384889216,
+        "material_groups": 136,
+        "material_slots": [
+          "P8 Bark",
+          "P8 Deep pine",
+          "P8 Pine",
+          "P8 Fir",
+          "P8 Tips",
+          "P8 Slate",
+          "P8 Shale",
+          "P8 Stalk",
+          "P8 Cane",
+          "P8 Node",
+          "P8 Leaf",
+          "P8 Blade"
+        ],
+        "max_footprint_error_m": 1.011050656196666e-06,
+        "max_vertex_error_m": 1.105622898165273e-06,
+        "mesh_faces": 22237,
+        "mesh_triangles": 51368,
+        "mesh_vertices": 33346,
+        "minimum_vertex_margin_m": 0.23927318572998058,
+        "prototype_mismatches": 0,
+        "remaining_references": 0,
+        "source_vertex_pairs": 33346,
+        "unique_builtin_ids": 33346,
+        "unique_instance_keys": 136,
+        "vertices_where_builtin_id_differs": 33346
+      },
+      "references": 136,
+      "variants": {
+        "P8_00_Pine": 43,
+        "P8_01_Shale": 44,
+        "P8_02_Bamboo": 49
+      }
+    },
+    "wider": {
+      "host_mesh_faces": 0,
+      "host_mesh_vertices": 0,
+      "kept_sha256": "004244d954cf841390b4605b24cb967bac95733e3d6456425a3986c7a6aefdaa",
+      "max_matrix_abs_error": 1.6110341971575792e-07,
+      "realized": {
+        "attributes_checked_per_vertex": 15,
+        "closest_vertex_to_centerline_m": 1.4010713241547093,
+        "disk_margin_from_realized_m": 0.006846234691951558,
+        "material_groups": 134,
+        "material_slots": [
+          "P8 Bark",
+          "P8 Deep pine",
+          "P8 Pine",
+          "P8 Fir",
+          "P8 Tips",
+          "P8 Slate",
+          "P8 Shale",
+          "P8 Stalk",
+          "P8 Cane",
+          "P8 Node",
+          "P8 Leaf",
+          "P8 Blade"
+        ],
+        "max_footprint_error_m": 1.0890659403184344e-06,
+        "max_vertex_error_m": 1.1941936288822186e-06,
+        "mesh_faces": 20903,
+        "mesh_triangles": 48172,
+        "mesh_vertices": 31284,
+        "minimum_vertex_margin_m": 0.02107132415470936,
+        "prototype_mismatches": 0,
+        "remaining_references": 0,
+        "source_vertex_pairs": 31284,
+        "unique_builtin_ids": 31284,
+        "unique_instance_keys": 134,
+        "vertices_where_builtin_id_differs": 31284
+      },
+      "references": 134,
+      "variants": {
+        "P8_00_Pine": 37,
+        "P8_01_Shale": 51,
+        "P8_02_Bamboo": 46
+      }
+    }
+  },
+  "groups": {
+    "P8 A • Poisson + face slope": {
+      "links": 14,
+      "nodes": 11
+    },
+    "P8 B • Live crown radii": {
+      "links": 21,
+      "nodes": 15
+    },
+    "P8 C • Freeze style by ID": {
+      "links": 27,
+      "nodes": 16
+    },
+    "P8 D • XY route + clearance + local mask": {
+      "links": 43,
+      "nodes": 29
+    },
+    "P8 E • Cull + pick references": {
+      "links": 18,
+      "nodes": 16
+    },
+    "P8 F • Live ground preview": {
+      "links": 8,
+      "nodes": 8
+    },
+    "P8 • Scatter / outputs 0–3": {
+      "links": 34,
+      "nodes": 12
+    }
+  },
+  "negative_controls": {
+    "display_controls_follow": true,
+    "removed_route_references": 0,
+    "removed_route_vetoes": 221,
+    "slope_90_kept": 187,
+    "source_collision_caught": "p8_scale on pine shadows per-instance scale"
+  },
+  "python": "3.13.5",
+  "restored": {
+    "host_mesh_faces": 0,
+    "host_mesh_vertices": 0,
+    "kept_sha256": "0216fcd75657f84fac579ef26b66edc1fd709dab67c3160786aa2860533aaced",
+    "max_matrix_abs_error": 1.6110341971575792e-07,
+    "references": 136,
+    "variants": {
+      "P8_00_Pine": 37,
+      "P8_01_Shale": 53,
+      "P8_02_Bamboo": 46
+    }
+  },
+  "sources": {
+    "P8_00_Pine": {
+      "faces": 107,
+      "max_radius_m": 0.8677198211050542,
+      "triangles": 280,
+      "vertices": 150
+    },
+    "P8_01_Shale": {
+      "faces": 40,
+      "max_radius_m": 0.7191181583857139,
+      "triangles": 92,
+      "vertices": 50
+    },
+    "P8_02_Bamboo": {
+      "faces": 324,
+      "max_radius_m": 0.8139535059581318,
+      "triangles": 720,
+      "vertices": 504
+    }
+  },
+  "timing": {
+    "realized": {
+      "max_ms": 113.60968,
+      "median_ms": 33.180915,
+      "min_ms": 13.03192,
+      "observed_ms": [
+        52.25531,
+        54.91249,
+        113.60968,
+        43.83226,
+        15.95769,
+        17.26141,
+        13.03192,
+        22.52957
+      ]
+    },
+    "reference": {
+      "max_ms": 231.13258,
+      "median_ms": 29.157094999999998,
+      "min_ms": 5.07949,
+      "observed_ms": [
+        27.72825,
+        40.82211,
+        110.42133,
+        231.13258,
+        30.58594,
+        5.2865,
+        5.07949,
+        9.51519
+      ]
+    }
+  }
+}

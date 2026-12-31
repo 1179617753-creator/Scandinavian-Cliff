@@ -1,0 +1,9 @@
+{
+  "blender": "4.3.2",
+  "candidate_rows": 221,
+  "checked_realized_vertices": 31384,
+  "groups": 7,
+  "kept_sha256": "0216fcd75657f84fac579ef26b66edc1fd709dab67c3160786aa2860533aaced",
+  "references": 136,
+  "verdict": "PASS"
+}

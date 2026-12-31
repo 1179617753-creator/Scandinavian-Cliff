@@ -1,0 +1,385 @@
+{
+  "status": "PASS",
+  "blender": "4.3.2",
+  "readback_equal": {
+    "Workbench": true,
+    "Faults": true
+  },
+  "images_sha256": {
+    "arc_2k.png": "5d3a6d12f1eb2721d3257ade1ab93924c7e4e52196ea6977e98fa4241d7407fe",
+    "screen_2k.png": "fe9302105909079fab280ee6e6aa4e5c7391dc51508f9da3a3105e99c7e5eb91",
+    "trim_2k.png": "6d97b660f556bf947d3f532e2da87eaffeed4118f6a7ceaf2bbecb4daaecc032"
+  },
+  "analytic_m2": {
+    "A_Arc": 5.087883755734868,
+    "B_Screen": 6.796800000000001,
+    "B_Trim": 6.796800000000001
+  },
+  "tests": {
+    "clip_ordered_cases": 14,
+    "segment_cases": 5,
+    "equal_area_stretch": {
+      "px_m": 512.0,
+      "ratio": 4.0,
+      "max_angle_deg": 30.963756532073525
+    }
+  },
+  "objects": {
+    "A_Arc": {
+      "mesh": {
+        "size_m": [
+          1.7999999523162842,
+          0.2800000011920929,
+          2.3399999141693115
+        ],
+        "vertices": 108,
+        "faces": 106,
+        "triangles": 212,
+        "loops": 424,
+        "edges": 212,
+        "seams": 118,
+        "sharp": 112,
+        "normal_splits": 112,
+        "smooth_seams": 6,
+        "tangent_errors": 0,
+        "negative_tangent_signs": 0
+      },
+      "errors": [],
+      "pass": true,
+      "texture": {
+        "world_m2": 5.087883316392597,
+        "face_px2": 1333758.0391897317,
+        "rms_px_m": 511.99999138142914,
+        "weighted_mean_px_m": 511.99999138125554,
+        "weighted_cv": 8.234136063671984e-07,
+        "min_px_m": 511.99810271687085,
+        "p05_px_m": 511.99931804705676,
+        "p95_px_m": 512.0006574406151,
+        "max_px_m": 512.0020019679449,
+        "ratio_p95": 1.0000038071917643,
+        "ratio_max": 1.0000090463251055,
+        "angle_max_deg": 0.00037673290086104316,
+        "name": "UV0_Surface",
+        "res": 2048,
+        "island_count": 12,
+        "owner_count": 12,
+        "border_px": 179.448486328125,
+        "closest": {
+          "a": 10,
+          "b": 11,
+          "gap_px": 30.222412109375,
+          "boundary_px": 30.222412109375,
+          "p": [
+            1240.9268798828125,
+            1274.63134765625
+          ],
+          "q": [
+            1240.9268798828125,
+            1304.853759765625
+          ]
+        },
+        "min_axis_px": 92.159912109375,
+        "paid_pct": 31.799269656890196,
+        "distinct_pct": 31.799269656890196,
+        "approved_island_pairs": 0,
+        "approved_triangle_pairs": 0,
+        "illegal_island_pairs": 0,
+        "illegal_triangle_pairs": 0,
+        "illegal_self_pairs": 0,
+        "illegal_pair_sum_px2": 0,
+        "hard_weld_count": 0,
+        "cut_count": 118,
+        "permitted_stack_labels": []
+      },
+      "lightmap": {
+        "world_m2": 5.087883316392597,
+        "face_px2": 14012.066544813322,
+        "rms_px_m": 52.47863426483698,
+        "weighted_mean_px_m": 52.4786342648211,
+        "weighted_cv": 7.778144266732599e-07,
+        "min_px_m": 52.47840999263065,
+        "p05_px_m": 52.478558588940786,
+        "p95_px_m": 52.47870258847441,
+        "max_px_m": 52.47877929257008,
+        "ratio_p95": 1.00000400921056,
+        "ratio_max": 1.0000084060860503,
+        "angle_max_deg": 0.00048057461164319193,
+        "name": "UV1_Lightmap",
+        "res": 256,
+        "island_count": 8,
+        "owner_count": 8,
+        "border_px": 2.5999982357025146,
+        "closest": {
+          "a": 1,
+          "b": 3,
+          "gap_px": 5.199981689453125,
+          "boundary_px": 5.199981689453125,
+          "p": [
+            82.17610168457031,
+            2.600006341934204
+          ],
+          "q": [
+            76.97611999511719,
+            2.600006341934204
+          ]
+        },
+        "min_axis_px": 9.446147918701172,
+        "paid_pct": 21.38071677370197,
+        "distinct_pct": 21.38071677370197,
+        "approved_island_pairs": 0,
+        "approved_triangle_pairs": 0,
+        "illegal_island_pairs": 0,
+        "illegal_triangle_pairs": 0,
+        "illegal_self_pairs": 0,
+        "illegal_pair_sum_px2": 0,
+        "hard_weld_count": 0,
+        "cut_count": 114,
+        "permitted_stack_labels": []
+      }
+    },
+    "B_Screen": {
+      "mesh": {
+        "size_m": [
+          1.7999999523162842,
+          0.3199999928474426,
+          1.1200000047683716
+        ],
+        "vertices": 48,
+        "faces": 36,
+        "triangles": 72,
+        "loops": 144,
+        "edges": 72,
+        "seams": 72,
+        "sharp": 72,
+        "normal_splits": 72,
+        "smooth_seams": 0,
+        "tangent_errors": 0,
+        "negative_tangent_signs": 0
+      },
+      "errors": [],
+      "pass": true,
+      "texture": {
+        "world_m2": 6.796799968209131,
+        "face_px2": 1781740.3701750226,
+        "rms_px_m": 512.0000056478796,
+        "weighted_mean_px_m": 512.0000056478143,
+        "weighted_cv": 5.049736055990051e-07,
+        "min_px_m": 511.9989871162053,
+        "p05_px_m": 511.9997278728221,
+        "p95_px_m": 512.0004796100083,
+        "max_px_m": 512.0014957998511,
+        "ratio_p95": 1.0000022479506048,
+        "ratio_max": 1.0000058487225107,
+        "angle_max_deg": 9.900645406446529e-05,
+        "name": "UV0_Surface",
+        "res": 2048,
+        "island_count": 36,
+        "owner_count": 36,
+        "border_px": 216.84942626953125,
+        "closest": {
+          "a": 9,
+          "b": 14,
+          "gap_px": 25.9884033203125,
+          "boundary_px": 25.9884033203125,
+          "p": [
+            1213.476806640625,
+            217.0596923828125
+          ],
+          "q": [
+            1239.4652099609375,
+            217.0596923828125
+          ]
+        },
+        "min_axis_px": 40.9599609375,
+        "paid_pct": 42.480000738502085,
+        "distinct_pct": 42.480000738502085,
+        "approved_island_pairs": 0,
+        "approved_triangle_pairs": 0,
+        "illegal_island_pairs": 0,
+        "illegal_triangle_pairs": 0,
+        "illegal_self_pairs": 0,
+        "illegal_pair_sum_px2": 0,
+        "hard_weld_count": 0,
+        "cut_count": 72,
+        "permitted_stack_labels": []
+      },
+      "lightmap": {
+        "world_m2": 6.796799968209131,
+        "face_px2": 41989.839922713065,
+        "rms_px_m": 78.59951480452081,
+        "weighted_mean_px_m": 78.59951480451653,
+        "weighted_cv": 3.2975117210275363e-07,
+        "min_px_m": 78.59941379480397,
+        "p05_px_m": 78.59948649979337,
+        "p95_px_m": 78.59955089493006,
+        "max_px_m": 78.5996471210655,
+        "ratio_p95": 1.0000016588991858,
+        "ratio_max": 1.0000040966283583,
+        "angle_max_deg": 0.00011095883763800884,
+        "name": "UV1_Lightmap",
+        "res": 256,
+        "island_count": 36,
+        "owner_count": 36,
+        "border_px": 2.599996328353882,
+        "closest": {
+          "a": 0,
+          "b": 20,
+          "gap_px": 5.23046875,
+          "boundary_px": 5.23046875,
+          "p": [
+            208.15478515625,
+            3.000630140304551
+          ],
+          "q": [
+            213.38525390625,
+            3.0006301403045654
+          ]
+        },
+        "min_axis_px": 6.2879486083984375,
+        "paid_pct": 64.071411014882,
+        "distinct_pct": 64.071411014882,
+        "approved_island_pairs": 0,
+        "approved_triangle_pairs": 0,
+        "illegal_island_pairs": 0,
+        "illegal_triangle_pairs": 0,
+        "illegal_self_pairs": 0,
+        "illegal_pair_sum_px2": 0,
+        "hard_weld_count": 0,
+        "cut_count": 72,
+        "permitted_stack_labels": []
+      }
+    },
+    "B_Trim": {
+      "mesh": {
+        "size_m": [
+          1.7999999523162842,
+          0.3199999928474426,
+          1.1200000047683716
+        ],
+        "vertices": 48,
+        "faces": 36,
+        "triangles": 72,
+        "loops": 144,
+        "edges": 72,
+        "seams": 72,
+        "sharp": 72,
+        "normal_splits": 72,
+        "smooth_seams": 0,
+        "tangent_errors": 0,
+        "negative_tangent_signs": 0
+      },
+      "errors": [],
+      "pass": true,
+      "texture": {
+        "world_m2": 6.796799968209131,
+        "face_px2": 1781740.193299992,
+        "rms_px_m": 511.99998023451957,
+        "weighted_mean_px_m": 511.9999802345164,
+        "weighted_cv": 1.1157036338400733e-07,
+        "min_px_m": 511.99978539412126,
+        "p05_px_m": 511.9998746598607,
+        "p95_px_m": 512.000074931554,
+        "max_px_m": 512.0001664814623,
+        "ratio_p95": 1.0000007024129425,
+        "ratio_max": 1.0000008429369844,
+        "angle_max_deg": 2.807889097766747e-05,
+        "name": "UV0_Surface",
+        "res": 2048,
+        "island_count": 36,
+        "owner_count": 18,
+        "border_px": 80.0,
+        "closest": {
+          "a": 1,
+          "b": 2,
+          "gap_px": 66.6400146484375,
+          "boundary_px": 66.6400146484375,
+          "p": [
+            80.0,
+            333.3599853515625
+          ],
+          "q": [
+            80.0,
+            400.0
+          ]
+        },
+        "min_axis_px": 40.959991455078125,
+        "paid_pct": 42.47999652147274,
+        "distinct_pct": 20.03999806106077,
+        "approved_island_pairs": 36,
+        "approved_triangle_pairs": 72,
+        "illegal_island_pairs": 0,
+        "illegal_triangle_pairs": 0,
+        "illegal_self_pairs": 0,
+        "illegal_pair_sum_px2": 0,
+        "hard_weld_count": 0,
+        "cut_count": 72,
+        "permitted_stack_labels": [
+          "back",
+          "bottom",
+          "cap_L",
+          "cap_R",
+          "lip",
+          "top"
+        ]
+      },
+      "lightmap": {
+        "world_m2": 6.796799968209131,
+        "face_px2": 41989.839922713065,
+        "rms_px_m": 78.59951480452081,
+        "weighted_mean_px_m": 78.59951480451653,
+        "weighted_cv": 3.2975117210275363e-07,
+        "min_px_m": 78.59941379480397,
+        "p05_px_m": 78.59948649979337,
+        "p95_px_m": 78.59955089493006,
+        "max_px_m": 78.5996471210655,
+        "ratio_p95": 1.0000016588991858,
+        "ratio_max": 1.0000040966283583,
+        "angle_max_deg": 0.00011095883763800884,
+        "name": "UV1_Lightmap",
+        "res": 256,
+        "island_count": 36,
+        "owner_count": 36,
+        "border_px": 2.599996328353882,
+        "closest": {
+          "a": 0,
+          "b": 20,
+          "gap_px": 5.23046875,
+          "boundary_px": 5.23046875,
+          "p": [
+            208.15478515625,
+            3.000630140304551
+          ],
+          "q": [
+            213.38525390625,
+            3.0006301403045654
+          ]
+        },
+        "min_axis_px": 6.2879486083984375,
+        "paid_pct": 64.071411014882,
+        "distinct_pct": 64.071411014882,
+        "approved_island_pairs": 0,
+        "approved_triangle_pairs": 0,
+        "illegal_island_pairs": 0,
+        "illegal_triangle_pairs": 0,
+        "illegal_self_pairs": 0,
+        "illegal_pair_sum_px2": 0,
+        "hard_weld_count": 0,
+        "cut_count": 72,
+        "permitted_stack_labels": []
+      }
+    }
+  },
+  "control_hits": 16,
+  "lightmap_128_gap_failures_px": {
+    "A_Arc": 2.5999908447265625,
+    "B_Screen": 2.615234375,
+    "B_Trim": 2.615234375
+  },
+  "gles": {
+    "records": 360,
+    "texture_samples": 492360,
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "mode": "software ES 3.x, explicit level of detail"
+  },
+  "scope": "Separate square tiles, closed fixtures. UE 5.9, physical GPU and lighting builds not tested."
+}

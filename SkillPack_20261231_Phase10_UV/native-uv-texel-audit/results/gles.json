@@ -1,0 +1,95 @@
+{
+  "renderer": {
+    "vendor": "Mesa",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "version": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+    "glsl": "OpenGL ES GLSL ES 3.20"
+  },
+  "calibration_lod0_05_1": [
+    [
+      [
+        255,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        255,
+        0,
+        255
+      ]
+    ],
+    [
+      [
+        223,
+        32,
+        0,
+        255
+      ],
+      [
+        32,
+        223,
+        0,
+        255
+      ]
+    ],
+    [
+      [
+        191,
+        64,
+        0,
+        255
+      ],
+      [
+        64,
+        191,
+        0,
+        255
+      ]
+    ]
+  ],
+  "options": [
+    "RGBA8",
+    "glGenerateMipmap",
+    "GL_LINEAR_MIPMAP_LINEAR",
+    "CLAMP_TO_EDGE",
+    "textureLod(0..7 step 0.5)",
+    "no dither",
+    "read pixels RGBA8"
+  ],
+  "method": "orthogonal four-neighbour inside boundary, both closest canonical islands",
+  "limit": "software renderer; no physical GPU, UE, BC compression, anisotropic filter or streamed mip claim",
+  "assets": {
+    "A_Arc": {
+      "distinct_centres": 1334377,
+      "area_estimate_px2": 1333758.0391897317,
+      "closest_chart_ids": [
+        10,
+        11
+      ],
+      "nonempty_chart_owners": 12,
+      "sample_count_per_lod": 934
+    },
+    "B_Screen": {
+      "distinct_centres": 1780378,
+      "area_estimate_px2": 1781740.3701750226,
+      "closest_chart_ids": [
+        9,
+        14
+      ],
+      "nonempty_chart_owners": 36,
+      "sample_count_per_lod": 3636
+    },
+    "B_Trim": {
+      "distinct_centres": 839354,
+      "area_estimate_px2": 840538.4402749944,
+      "closest_chart_ids": [
+        1,
+        2
+      ],
+      "nonempty_chart_owners": 18,
+      "sample_count_per_lod": 3636
+    }
+  }
+}

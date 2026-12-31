@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender UV 展开与密度验收"
+  short_description: "复验模块化网格的原生展开、2K 密度、岛间净空和第二套 UV"
+  default_prompt: "请用 $native-uv-texel-audit 检查模块的 2K 贴图、Trim 复用和独立光照 UV，给出可复验的失败定位与修复建议。"

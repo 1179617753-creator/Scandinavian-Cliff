@@ -1,0 +1,96 @@
+{
+  "scope": "Blender to FBX to Blender only. UV0 tangents recomputed in Blender on readback.",
+  "blender": "4.3.2",
+  "objects": {
+    "A_Arc": {
+      "fbx_binary_version": 7400,
+      "vertices": 108,
+      "triangles": 212,
+      "corners": 636,
+      "size_m": [
+        1.7999999767946617,
+        0.2800001585530866,
+        2.3399999141693115
+      ],
+      "max_position_error_m": 7.962674377887292e-08,
+      "max_normal_deg": 0.0002981895366404623,
+      "max_recomputed_tangent_deg": 5.2982141045064797e-05,
+      "bitangent_sign_changes": 0,
+      "sharp_edges": 112,
+      "seam_flags_before": 118,
+      "seam_flags_after": 0,
+      "uv": {
+        "UV0_Surface": {
+          "max_drift_px": 0.0,
+          "split_edges": 118,
+          "islands": 12
+        },
+        "UV1_Lightmap": {
+          "max_drift_px": 0.0,
+          "split_edges": 114,
+          "islands": 8
+        }
+      }
+    },
+    "B_Screen": {
+      "fbx_binary_version": 7400,
+      "vertices": 48,
+      "triangles": 72,
+      "corners": 216,
+      "size_m": [
+        1.799999980291572,
+        0.3200001502084363,
+        1.1200000047683716
+      ],
+      "max_position_error_m": 7.991417124490352e-08,
+      "max_normal_deg": 6.218497144868992e-05,
+      "max_recomputed_tangent_deg": 8.497085437743071e-05,
+      "bitangent_sign_changes": 0,
+      "sharp_edges": 72,
+      "seam_flags_before": 72,
+      "seam_flags_after": 0,
+      "uv": {
+        "UV0_Surface": {
+          "max_drift_px": 0.0,
+          "split_edges": 72,
+          "islands": 36
+        },
+        "UV1_Lightmap": {
+          "max_drift_px": 0.0,
+          "split_edges": 72,
+          "islands": 36
+        }
+      }
+    },
+    "B_Trim": {
+      "fbx_binary_version": 7400,
+      "vertices": 48,
+      "triangles": 72,
+      "corners": 216,
+      "size_m": [
+        1.799999980291572,
+        0.3200001502084363,
+        1.1200000047683716
+      ],
+      "max_position_error_m": 7.991417124490352e-08,
+      "max_normal_deg": 6.218497144868992e-05,
+      "max_recomputed_tangent_deg": 5.942779763813224e-05,
+      "bitangent_sign_changes": 0,
+      "sharp_edges": 72,
+      "seam_flags_before": 72,
+      "seam_flags_after": 0,
+      "uv": {
+        "UV0_Surface": {
+          "max_drift_px": 0.0,
+          "split_edges": 72,
+          "islands": 36
+        },
+        "UV1_Lightmap": {
+          "max_drift_px": 0.0,
+          "split_edges": 72,
+          "islands": 36
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+id,publisher,document,version_or_scope,url,checked_utc,applied_here,limits
+B1,Blender Foundation,UV Operators,4.3 API,https://docs.blender.org/api/4.3/bpy.ops.uv.html,2026-12-31,核对展开和岛比例及打包操作符参数,本包另用 4.3.2 后台直接执行
+B2,Blender Foundation,Mesh,4.3 API,https://docs.blender.org/api/4.3/bpy.types.Mesh.html,2026-12-31,按面角读取 UV 及角点法线并计算三角化和切线,导入引擎的切线未验证
+B3,Blender Foundation,Seams,5.0 Manual,https://docs.blender.org/manual/en/5.0/modeling/meshes/uv/unwrapping/seams.html,2026-12-31,按展开反馈调整割缝位置,跨版本原理参考
+B4,Blender Foundation,Editing UVs,3.6 Manual,https://docs.blender.org/manual/en/3.6/modeling/meshes/uv/editing.html,2026-12-31,优化 UV 岛摆放及尺度的界面操作,操作符以 B1 和随包实测为准
+B5,Blender Foundation,UV Overlays,online manual,https://docs.blender.org/manual/en/latest/editors/uv/overlays.html,2026-12-31,区分角度拉伸和面积显示,本包奇异值算法自写
+B6,Blender Foundation,Render Baking,online manual,https://docs.blender.org/manual/en/latest/render/cycles/baking.html,2026-12-31,区分烘焙像素外扩和几何留白,诊断色最近邻外扩不是 Cycles 烘焙
+B7,Blender Foundation,Export Scene Operators,main API,https://docs.blender.org/api/main/bpy.ops.export_scene.html,2026-12-31,核对 FBX 导出选项,实际 4.3.2 写出 FBX 7400
+B8,Blender Foundation,Import Scene Operators,main API,https://docs.blender.org/api/main/bpy.ops.import_scene.html,2026-12-31,导入时启用自定义法线,Blender 内往返
+E1,Epic Games,Using UV Channels With Static Meshes,UE 5.9,https://dev.epicgames.com/documentation/en-us/unreal-engine/using-uv-channels-with-static-meshes-in-unreal-engine,2026-12-31,检查不同材质与光照通道用途,文档映射
+E2,Epic Games,Understanding Lightmapping,UE 5.9,https://dev.epicgames.com/documentation/unreal-engine/understanding-lightmapping-in-unreal-engine,2026-12-31,独占图表及光照留白和图集边缘的差异,四 texel 为常见参考
+E3,Epic Games,Generating Lightmap UVs,UE 5.9,https://dev.epicgames.com/documentation/unreal-engine/generating-lightmap-uvs-in-unreal-engine,2026-12-31,分离最小分辨率与实际分辨率及来源目标索引,引擎未连接
+E4,Epic Games,Texture Asset Editor,UE 5.9,https://dev.epicgames.com/documentation/unreal-engine/texture-asset-editor-in-unreal-engine,2026-12-31,纹理层级和生成设置及偏移,未测 UE 流送
+E5,Epic Games,Texture Format Support and Settings,UE 5.9,https://dev.epicgames.com/documentation/unreal-engine/texture-format-support-and-settings-in-unreal-engine,2026-12-31,纹理组和有效分辨率以及过滤,未测设备配置
+E6,Epic Games,FBX Static Mesh Pipeline,UE 5.9,https://dev.epicgames.com/documentation/unreal-engine/fbx-static-mesh-pipeline-in-unreal-engine?application_version=5.9,2026-12-31,多套 UV 传输和三角化及 FBX 版本差异,需在 UE 重新导入验收
+E7,Epic Games,Units of Measurement,UE 5.9,https://dev.epicgames.com/documentation/en-us/unreal-engine/units-of-measurement-in-unreal-engine,2026-12-31,默认长度按厘米对照,项目单位需复查
+G1,Mesa,LLVMpipe,software driver,https://docs.mesa3d.org/drivers/llvmpipe.html,2026-12-31,核实软件光栅化器属性,未调用实体显卡
+G2,docs.gl,glGenerateMipmap,OpenGL ES 3 secondary API reference,https://docs.gl/es3/glGenerateMipmap,2026-12-31,核对从基准级生成较小纹理,不指定驱动滤波权重
+G3,docs.gl,textureLod,GLSL ES 3 secondary API reference,https://docs.gl/el3/textureLod,2026-12-31,在着色器里显式选择浮点层级,不代表视角自动导数
+G4,Microsoft,Texture Filtering with Mipmaps,Direct3D concept reference,https://learn.microsoft.com/en-us/windows/win32/direct3d9/texture-filtering-with-mipmaps,2026-12-31,层级尺寸和纹理过滤概念,本包未调用 Direct3D
+V1,GEOS Project,C API Programming,GEOS C API,https://libgeos.org/usage/c_api/,2026-12-31,独立几何库的调用与释放,仅供可选交叉验证
+V2,GEOS Project,geos_c.h File Reference,online C API,https://libgeos.org/doxygen/geos__c_8h.html,2026-12-31,三角形求交面积及最短距离接口,本地动态库版本见 crosscheck.json
+V3,NumPy,numpy.linalg.svd,stable reference,https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html,2026-12-31,重新计算三个空间轴到两个 UV 轴的奇异值,与二维解析法比较

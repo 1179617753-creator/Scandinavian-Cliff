@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "scope": "Two separate builds, equal SHA-256 per named file. Native container bytes excluded.",
+  "files": 24,
+  "common_sha256": {
+    "reopened.json": "f68b95cb2c85bf4936b30696de6f7839cde75f289972c6e31f4c178aa8cb99fa",
+    "fault_reopened.json": "842d4082818fa8ee8eeef077ef3fbb5327992d7c5e6c1d8ca476d83c2c4c5270",
+    "before.json": "f68b95cb2c85bf4936b30696de6f7839cde75f289972c6e31f4c178aa8cb99fa",
+    "fault_before.json": "842d4082818fa8ee8eeef077ef3fbb5327992d7c5e6c1d8ca476d83c2c4c5270",
+    "operators.json": "974feaab7f76554723721f3bc8e599d42f96e6249516c7f856d6ca2628618c62",
+    "seam_trials.json": "c5f9aebbe602c4410233ecfb7f90f584602c63dd48d4bd25d2a58d63a07e129a",
+    "seam_plans.csv": "6815cc56cabfa6d720734db52f8cd2abb502b98c711d77107a8fc4b5cc958898",
+    "charts.csv": "3164fdb28201d98621b6a37ec9135ed26f203061dd2ff401dda9e50afdc53da1",
+    "pairs.csv": "7afb3a038ab8c7f68a9b5bf1875cbeed5ce7447805fdcb7df23dc5c548b03f02",
+    "triangles.csv": "4f1bc977167ca976ccbec609ff1deddd360f90e97f274bf1c059a16363291382",
+    "overlaps.csv": "c20c9e1bee5a13e0985cf4c1d4eb0c914a23955a979283478df441dc93114edc",
+    "seams.csv": "2874fc7a6c1f5f2fb6b8fe0295ddef421fd30fa18d442f83721512d717637305",
+    "faults.json": "0532fce367534e76a5ad5fde8611df89b33b98ca33af30402e4b0311d3a61acf",
+    "controls.csv": "14b1427474c7860d81a2ed05a838437660b8a37af827698055a59a42cfbb18a7",
+    "mip_budget.csv": "55f886fad5f9e3928bba3d78228e09f32aa9803b0395f483c9d2d14b3205206d",
+    "arc_2k.png": "5d3a6d12f1eb2721d3257ade1ab93924c7e4e52196ea6977e98fa4241d7407fe",
+    "screen_2k.png": "fe9302105909079fab280ee6e6aa4e5c7391dc51508f9da3a3105e99c7e5eb91",
+    "trim_2k.png": "6d97b660f556bf947d3f532e2da87eaffeed4118f6a7ceaf2bbecb4daaecc032",
+    "fbx_import.json": "97a2aa4bc1c9eadb72973d6b3cdb2553fd88fc1d04bb3682a3973a9dfd753774",
+    "transfer.json": "0a4579ade39d31bd21e2e00f1e34734fec314950b11b37d25ca8ca7f250449d9",
+    "gles.csv": "a50e6acd75de9514a141244e2d98410dbe8778d1fce38a1f81f982cb7cd0e6e5",
+    "gles.json": "81f5e0c0f32244e4dba9d0bd52beac575842907f9687a89c667e5aae9360e837",
+    "summary.json": "7f135527c19158a0ca78537df0fe227d077981a2573da1b76b03117df0e53e55",
+    "review.html": "030011e6ec198ecac08c6f8e2e6162323dcfb628c51a72e0d14786f36186b7db"
+  }
+}

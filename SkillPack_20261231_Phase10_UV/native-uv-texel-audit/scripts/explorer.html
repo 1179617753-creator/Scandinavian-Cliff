@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:">
+<title>UV 现场复核 · Phase 10</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#142e38;font:16px/1.55 system-ui,"Noto Sans CJK SC",sans-serif}
+main{max-width:1340px;padding:28px clamp(16px,4vw,55px) 48px;margin:auto}header,.bar,.caption,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.eyebrow,.mono,b,output{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:14px;color:#056e65;font-weight:700;letter-spacing:.1em}h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;margin:8px 0}
+header{border-bottom:2px solid #142e38;padding-bottom:10px;align-items:baseline}.note,small{color:#526970;font-size:14px}small{display:block}
+.bar{padding:18px 0;justify-content:flex-start;gap:12px 18px}.bar label{font-size:14px;color:#3f5661}
+button,select,input{font:inherit;color:inherit;accent-color:#08786b}select,button{background:white;border:1px solid #a8bab7;padding:9px 12px;border-radius:5px;max-width:100%}
+select{display:block;margin-top:5px;color:#142e38;font-weight:600}button{cursor:pointer}button[aria-pressed=true]{background:#142e38;color:white}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #db9536;outline-offset:3px}
+.panel{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(340px,1fr);gap:28px;align-items:start}
+figure{margin:0;min-width:0;background:#fff;border:1px solid #cbd5d4;padding:14px}.caption{font-size:14px;padding:2px 4px 10px;color:#3e5660}
+svg{display:block;width:100%;aspect-ratio:1;touch-action:manipulation}polygon{cursor:pointer;stroke-linejoin:round}
+figcaption{font-size:14px;display:flex;gap:8px 19px;flex-wrap:wrap;padding:12px 3px 0}i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%}
+section{padding:18px 0;border-bottom:1px solid #bfcfce}section:first-child{padding-top:2px}
+h2{font-size:20px;margin:0 0 10px}p{margin:9px 0}.metric{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.metric span{font-size:14px;color:#49636b}
+.metric strong{display:block;font-family:ui-monospace,monospace;font-size:clamp(21px,2.2vw,31px);letter-spacing:-.055em;line-height:1.3}
+#status{font-size:15px;overflow-wrap:anywhere;color:#087567}#status.bad{color:#ae3726}.chip{background:#e5eee9;padding:12px 14px;border-left:4px solid #087567}
+#read{min-height:68px}input[type=range]{width:100%;margin:14px 0}output{font-size:18px;font-weight:700}#measurement{font-size:15px}
+#fill{font-size:14px;margin:0}footer{padding-top:20px;color:#4a626b;font-size:14px}.fine{font-size:13px}
+@media(max-width:840px){.panel{grid-template-columns:1fr}.bar label{width:100%}.bar select{width:100%}main{padding-top:18px}.panel{gap:16px}}
+</style></head>
+<body><main>
+<div class="eyebrow">10 &nbsp; / &nbsp; UV FIELD NOTES</div>
+<header><h1>逐岛复核 UV</h1><div class="note">Blender 4.3.2 &nbsp; · &nbsp; 已保存网格回读 &nbsp; · &nbsp; 离线版</div></header>
+<div class="bar">
+<label>样本<select id="pick"></select></label>
+<label>通道<select id="channel"><option value="texture">UV0　表面贴图</option><option value="lightmap">UV1　独立光照</option></select></label>
+<label>显示<select id="mode"><option value="status">重叠与异常</option><option value="density">局部密度</option><option value="shape">局部拉伸</option></select></label>
+</div>
+<div class="panel">
+<figure><div class="caption"><b id="asset">A_Arc</b><button id="zoom" aria-pressed="false">放大最近岛对</button></div>
+<svg id="atlas" viewBox="-24 -24 1072 1072" role="img" aria-label="蓝绿色为正常岛，橙色为允许复用，红色标示异常和净空测量"></svg>
+<figcaption id="legend"></figcaption></figure>
+<div>
+<section><div class="row"><h2>几何检查</h2><b id="layers"></b></div><div id="status"></div>
+<div class="metric">
+<div><span>面积等效密度 · px/m</span><strong id="td"></strong></div>
+<div><span>最近岛净空 · px</span><strong id="gap"></strong></div>
+<div><span>违规相交三角形对</span><strong id="hits"></strong></div>
+<div><span>最大方向倍率比</span><strong id="ratio"></strong></div>
+</div></section>
+<section><h2>角点与三角形</h2><div class="chip" id="read" aria-live="polite">点选图中的三角形查看局部指标。</div>
+<small id="near"></small></section>
+<section>
+<div class="row"><h2>按 mip 换算</h2><output id="lodLabel" for="lod"></output></div>
+<input type="range" id="lod" min="0" max="14" value="6" step="1" aria-label="显式 mip 层级乘二">
+<div id="estimate"></div><small>连续比例仅用于预算。UV1 是同等分辨率缩小假设，未运行光照构建。</small>
+</section>
+<section><div class="row"><h2>诊断色采样</h2>
+<select id="fill" aria-label="诊断色扩边"><option value="0">不扩边</option><option value="8">8 px</option><option value="12" selected>12 px</option><option value="full">最近岛填满</option></select></div>
+<p id="measurement"></p><small>仅基准 UV0。Mesa llvmpipe 软件光栅化，取最近两岛边缘的最大损失。各色通道单独量化，峰值可来自不同样点。</small></section>
+</div></div>
+<footer>每张贴图单独分析。红线连接最近边界，完全包含时显示的边界距离可能大于零，此时实际净空仍为零。异常文字覆盖整个模型，着色仅定位当前通道中可归属单个三角形的异常。数据来自随包 Blender 场景，未测试实体 GPU 和 UE 5.9。</footer>
+</main>
+<script>
+"use strict";
+const db=/*P10_DATA*/;
+const $=id=>document.getElementById(id), sv=$("atlas"), fmt=(n,k=2)=>Number.isFinite(n)?n.toFixed(k):"—";
+const names={A_Arc:"拱门框 · 唯一 UV",B_Screen:"百叶窗 · 唯一 UV",B_Trim:"百叶窗 · Trim 复用",
+F_centimetre:"尺寸缩小 100 倍",F_whole_stack:"整岛重叠",F_thin_sliver:"0.125 px 窄条重叠",F_gap_only:"仅 1.5 px 间距",
+F_quarter_area:"局部密度减半",F_equal_area:"等面积拉伸",F_flip:"镜像翻转",F_fold:"岛内折叠",F_collapsed:"UV 坍缩",
+F_tile_exit:"越出 0–1",F_lost_seam:"硬边漏标缝",F_welded_hard:"硬边误焊",F_lost_crease:"硬边变平滑",F_trim_drift:"Trim 错位 2 px",
+F_lightmap_stack:"光照通道重叠",F_lightmap_missing:"光照通道缺失"};
+for(const key of Object.keys(db.cases))$("pick").add(new Option((key[0]==="F"?"故障 / ":"合格 / ")+names[key],key));
+function shape(tag,attrs){const el=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);sv.append(el);return el}
+const text=(id,v)=>{$(id).textContent=v};
+function selection(){let name=$("pick").value, layer=$("channel").value, model=db.cases[name];return {name,layer,model,ch:model[layer]}}
+function budget(){
+ const {name,layer,ch}=selection(), step=Number($("lod").value), lod=step/2, div=2**lod;
+ text("lodLabel","LOD "+fmt(lod,1));
+ text("estimate",ch?"折算净空 "+fmt(ch.stats.closest.gap_px/div,3)+" px　·　密度 "+fmt(ch.stats.rms_px_m/div)+" px/m":"通道缺失");
+ let row=layer==="texture"&&db.mips[name+"_"+$("fill").value+"_"+step];
+ text("measurement",row?"目标色损失 "+fmt(row[0]*100)+"%　/　异岛 "+fmt(row[1]*100)+"%　/　空白 "+fmt(row[2]*100)+"%":"这组数据没有软件采样记录。");
+}
+function draw(){
+ const {name,layer,model,ch}=selection(), mode=$("mode").value, zoom=$("zoom").getAttribute("aria-pressed")==="true";
+ text("asset",name+"　/　"+(layer==="texture"?"UV0":"UV1"));
+ text("status",model.issues.length?"检出　"+model.issues.join(" · "):"通过　尺寸、密度、形状与重叠检查均符合样本约定。");
+ $("status").className=model.issues.length?"bad":"";
+ sv.replaceChildren();sv.setAttribute("viewBox","-24 -24 1072 1072");$("legend").replaceChildren();budget();
+ if(!ch){for(let k of ["layers","td","gap","hits","ratio","read","near"])text(k,"—");shape("text",{x:512,y:512,"text-anchor":"middle","font-size":42,fill:"#b2382c"}).textContent="该通道缺失";return}
+ const s=ch.stats, c=s.closest, scale=1024/s.res, point=([u,v])=>[u*scale,1024-v*scale];
+ text("layers",s.res+"² · "+s.island_count+" 岛");
+ text("td",fmt(s.rms_px_m));text("gap",fmt(c.gap_px,3));text("hits",s.illegal_triangle_pairs);text("ratio",fmt(s.ratio_max,5));
+ text("near","最近岛 "+c.a+" 与 "+c.b+"　·　外边距 "+fmt(s.border_px)+" px　·　许可复用 "+s.approved_island_pairs+" 岛对");
+ const p=point(c.p),q=point(c.q), centre=[(p[0]+q[0])/2,(p[1]+q[1])/2];
+ if(zoom){let span=Math.max(25,Math.min(380,5*c.boundary_px*scale));sv.setAttribute("viewBox",[centre[0]-span/2,centre[1]-span/2,span,span].join(" "))}
+ shape("rect",{x:0,y:0,width:1024,height:1024,fill:"#fff",stroke:"#142e38","stroke-width":2});
+ for(let k=128;k<1024;k+=128)shape("path",{d:"M0 "+k+" H1024 M"+k+" 0 V1024",stroke:"#d6e2e3",fill:"none"});
+ const palette=["#90c8c0","#5ca7a3","#8db4d6","#739eba","#addbd5"];
+ let first;
+ const selected=[];
+ function show(t,i){
+  for(const el of selected)el.setAttribute("stroke","#27404a");
+  selected.length=0;
+  for(const peer of sv.querySelectorAll("polygon[data-island='"+t[1]+"']")){peer.setAttribute("stroke","#fffbde");selected.push(peer)}
+  text("read","岛 "+t[1]+"　·　面 "+t[0]+"　·　三角形 "+i+"　/　"+fmt(t[3],3)+" px/m　/　拉伸 "+fmt(t[4],5)+"　/　角差 "+fmt(t[5],4)+"°"+(ch.peers[t[1]].length>1?"　/　共享岛 "+ch.peers[t[1]].join(", "):""))
+ }
+ ch.triangles.forEach((t,i)=>{
+   let color=t[6]?"#d05743":ch.peers[t[1]].length>1?"#e9b964":palette[t[1]%5];
+   if(mode==="density"){let ratio=t[3]/(layer==="texture"?512:s.rms_px_m);color=ratio<.98?"#4f85bd":ratio>1.02?"#cc5933":"#7dbcb1"}
+   if(mode==="shape")color=t[4]===null||t[4]>1.10?"#c84133":t[4]>1.035?"#ebaa4b":"#7dbcb1";
+   let poly=shape("polygon",{points:t[2].map(k=>point(k).join(",")).join(" "),fill:color,stroke:"#27404a","stroke-width":zoom ? .12 : .78,"data-island":t[1]});
+   poly.addEventListener("click",()=>show(t,i));
+   if(t[4]===null){let a=point(t[2][0]);shape("circle",{cx:a[0],cy:a[1],r:8,fill:"#c84133"})}
+   if(!first||(!first[0][6]&&t[6]))first=[t,i]
+ });
+ shape("line",{x1:p[0],x2:q[0],y1:p[1],y2:q[1],stroke:"#a3241e","stroke-width":zoom ? .45 : 4,"pointer-events":"none"});
+ for(let xy of [p,q])shape("circle",{cx:xy[0],cy:xy[1],r:zoom ? .52 : 5,fill:"#a3241e",stroke:"white","stroke-width":zoom ? .1 : 1.5,"pointer-events":"none"});
+ const legends=mode==="density"?[["#4f85bd","低于参考 2%"],["#7dbcb1","参考 ±2%"],["#cc5933","高于参考 2%"]]:
+ mode==="shape"?[["#7dbcb1","≤ 1.035"],["#ebaa4b","≤ 1.10"],["#c84133","> 1.10 或坍缩"]]:
+ [["#5ca7a3","普通岛"],["#e9b964","许可堆叠"],["#d05743","局部异常"],["#a3241e","最近边界"]];
+ for(let [color,label] of legends){let span=document.createElement("span"),i=document.createElement("i");i.style.background=color;span.append(i,label);$("legend").append(span)}
+ if(mode==="density")$("legend").append(layer==="texture"?"参考 512 px/m":"参考为 UV1 面积等效值");
+ if(first)show(...first)
+}
+$("pick").onchange=()=>{$("channel").value=$("pick").value.startsWith("F_lightmap")?"lightmap":"texture";$("zoom").setAttribute("aria-pressed","false");draw()};
+$("channel").onchange=$("mode").onchange=draw;
+$("zoom").onclick=()=>{let active=$("zoom").getAttribute("aria-pressed")==="true";$("zoom").setAttribute("aria-pressed",String(!active));draw()};
+$("fill").onchange=$("lod").oninput=budget;
+draw();
+</script></body></html>

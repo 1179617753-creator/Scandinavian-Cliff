@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "category": "additional synthetic calculations, not Blender runs",
+  "observations": {
+    "stack_denied_without_contract": 36,
+    "rotated_same_footprint_denied_pairs": 6,
+    "matrix_2x_unit_half_equal": true,
+    "nonuniform_rejections": [
+      "angle",
+      "density",
+      "size",
+      "stretch"
+    ],
+    "contained_px2": 0.5,
+    "contained_distances": {
+      "a": 0,
+      "b": 1,
+      "gap_px": 0.0,
+      "boundary_px": 1.0,
+      "p": [
+        1.0,
+        0.0
+      ],
+      "q": [
+        1,
+        1
+      ]
+    },
+    "contact_area_and_gap": [
+      0,
+      0
+    ],
+    "area_weighted_control": {
+      "weighted_mean_px_m": 509.44,
+      "rms_px_m": 510.07638643638467,
+      "min_px_m": 256.0,
+      "p05_px_m": 512.0
+    }
+  }
+}

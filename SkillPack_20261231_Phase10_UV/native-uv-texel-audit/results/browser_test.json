@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "playwright": "1.62.0",
+  "engine": "159.0.8154.112",
+  "scope": "local headless Chromium. CSS viewport widths, not physical devices.",
+  "rendered_states": 912,
+  "runs": [
+    {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "document": [
+        1440,
+        1114
+      ],
+      "pointer_triangle": 17,
+      "keyboard_lod": 4,
+      "horizontal_overflows": 0,
+      "unexpected_network_requests": 0,
+      "cases": 19,
+      "views": 228,
+      "svgViews": 222,
+      "problems": []
+    },
+    {
+      "viewport": [
+        900,
+        820
+      ],
+      "document": [
+        900,
+        1116
+      ],
+      "pointer_triangle": 17,
+      "keyboard_lod": 4,
+      "horizontal_overflows": 0,
+      "unexpected_network_requests": 0,
+      "cases": 19,
+      "views": 228,
+      "svgViews": 222,
+      "problems": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        1891
+      ],
+      "pointer_triangle": 17,
+      "keyboard_lod": 4,
+      "horizontal_overflows": 0,
+      "unexpected_network_requests": 0,
+      "cases": 19,
+      "views": 228,
+      "svgViews": 222,
+      "problems": []
+    },
+    {
+      "viewport": [
+        320,
+        680
+      ],
+      "document": [
+        320,
+        1890
+      ],
+      "pointer_triangle": 17,
+      "keyboard_lod": 4,
+      "horizontal_overflows": 0,
+      "unexpected_network_requests": 0,
+      "cases": 19,
+      "views": 228,
+      "svgViews": 222,
+      "problems": []
+    }
+  ]
+}

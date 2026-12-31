@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "native_reads": 10,
+  "source_bytes_unchanged": true,
+  "observations": [
+    {
+      "object": "A_Arc",
+      "options": [],
+      "expected": null,
+      "return_code": 0,
+      "observed": []
+    },
+    {
+      "object": "B_Screen",
+      "options": [],
+      "expected": null,
+      "return_code": 0,
+      "observed": []
+    },
+    {
+      "object": "B_Trim",
+      "options": [
+        "--trim",
+        "recipe.json"
+      ],
+      "expected": null,
+      "return_code": 0,
+      "observed": []
+    },
+    {
+      "object": "B_Trim",
+      "options": [],
+      "expected": "texture.overlap",
+      "return_code": 1,
+      "observed": [
+        "texture.gap",
+        "texture.overlap"
+      ]
+    },
+    {
+      "object": "B_Screen",
+      "options": [
+        "--light-res",
+        "128"
+      ],
+      "expected": "lightmap.gap",
+      "return_code": 1,
+      "observed": [
+        "lightmap.gap"
+      ]
+    },
+    {
+      "object": "B_Screen",
+      "options": [
+        "--target",
+        "1024"
+      ],
+      "expected": "texture.density",
+      "return_code": 1,
+      "observed": [
+        "texture.density"
+      ]
+    },
+    {
+      "object": "B_Screen",
+      "options": [
+        "--uv1",
+        "Missing_Light"
+      ],
+      "expected": "lightmap.missing_channel",
+      "return_code": 1,
+      "observed": [
+        "lightmap.missing_channel",
+        "mesh.uv_order"
+      ]
+    },
+    {
+      "object": "F_centimetre",
+      "options": [],
+      "expected": "mesh.size",
+      "return_code": 1,
+      "observed": [
+        "mesh.size",
+        "texture.density"
+      ]
+    },
+    {
+      "object": "F_welded_hard",
+      "options": [],
+      "expected": "texture.hard_weld",
+      "return_code": 1,
+      "observed": [
+        "texture.angle",
+        "texture.density",
+        "texture.gap",
+        "texture.hard_weld",
+        "texture.overlap",
+        "texture.seam_uv_mismatch",
+        "texture.stretch"
+      ]
+    },
+    {
+      "object": "F_lightmap_stack",
+      "options": [
+        "--trim",
+        "recipe.json"
+      ],
+      "expected": "lightmap.overlap",
+      "return_code": 1,
+      "observed": [
+        "lightmap.gap",
+        "lightmap.overlap"
+      ]
+    }
+  ]
+}

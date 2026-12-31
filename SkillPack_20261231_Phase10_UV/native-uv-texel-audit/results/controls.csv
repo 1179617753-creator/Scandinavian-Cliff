@@ -1,0 +1,17 @@
+case,source,detected,required,observed,uv0_gap_px,uv0_pair_sum_px2,uv1_pair_sum_px2,min_px_m,max_px_m,max_stretch,max_angle_deg
+F_centimetre,B_Screen,True,"[""mesh.size"",""texture.density""]","[""mesh.size"",""texture.density""]",25.98840332,0,0,51199.899856027,51200.150724398,1.000005849,9.9006e-05
+F_whole_stack,B_Screen,True,"[""texture.gap"",""texture.overlap""]","[""texture.gap"",""texture.overlap""]",0.0,33554.393000007,0,511.998987116,512.0014958,1.000005849,9.9006e-05
+F_thin_sliver,B_Screen,True,"[""texture.gap"",""texture.overlap""]","[""texture.gap"",""texture.overlap""]",0.0,5.119999886,0,511.999177141,512.0014958,1.000005849,9.9006e-05
+F_gap_only,B_Screen,True,"[""texture.gap""]","[""texture.gap""]",1.5,0,0,511.999177141,512.0014958,1.000005849,9.9006e-05
+F_quarter_area,B_Screen,True,"[""texture.density""]","[""texture.density""]",25.98840332,0,0,256.000719895,512.0014958,1.000005849,9.9006e-05
+F_equal_area,B_Screen,True,"[""texture.angle"",""texture.stretch""]","[""texture.angle"",""texture.stretch""]",25.98840332,0,0,511.998987116,512.0014958,4.000000415,11.859780826
+F_flip,B_Screen,True,"[""texture.flipped""]","[""texture.flipped""]",25.98840332,0,0,511.998987116,512.0014958,1.000005849,9.9006e-05
+F_fold,B_Screen,True,"[""texture.flipped"",""texture.overlap"",""texture.self_overlap""]","[""texture.angle"",""texture.flipped"",""texture.overlap"",""texture.self_overlap"",""texture.stretch""]",25.98840332,1468.009225,0,511.998987116,512.0014958,14.179451089,74.054606084
+F_collapsed,B_Screen,True,"[""texture.degenerate""]","[""mesh.tangent_basis"",""texture.degenerate"",""texture.density""]",25.98840332,0,0,0.0,512.0014958,1.000005849,9.9006e-05
+F_tile_exit,B_Screen,True,"[""texture.border"",""texture.out_of_tile""]","[""texture.border"",""texture.out_of_tile""]",25.98840332,0,0,511.998987116,512.0014958,1.000005849,9.9006e-05
+F_lost_seam,B_Screen,True,"[""mesh.hard_without_seam"",""texture.seam_uv_mismatch""]","[""mesh.hard_without_seam"",""texture.seam_uv_mismatch""]",25.98840332,0,0,511.998987116,512.0014958,1.000005849,9.9006e-05
+F_welded_hard,B_Screen,True,"[""texture.hard_weld"",""texture.seam_uv_mismatch""]","[""texture.angle"",""texture.density"",""texture.gap"",""texture.hard_weld"",""texture.overlap"",""texture.seam_uv_mismatch"",""texture.stretch""]",0.0,311693.661164676,0,109.552656253,1517.106945851,227.163368728,89.144401307
+F_lost_crease,B_Screen,True,"[""mesh.unmarked_crease""]","[""mesh.unmarked_crease""]",25.98840332,0,0,511.998987116,512.0014958,1.000005849,9.9006e-05
+F_trim_drift,B_Trim,True,"[""texture.overlap"",""texture.stack_contract""]","[""texture.gap"",""texture.overlap"",""texture.stack_contract""]",0.0,201080.830505493,0,511.999785394,512.000166481,1.000000843,2.8079e-05
+F_lightmap_stack,B_Trim,True,"[""lightmap.gap"",""lightmap.overlap""]","[""lightmap.gap"",""lightmap.overlap""]",66.640014648,0,790.769266443,511.999785394,512.000166481,1.000000843,2.8079e-05
+F_lightmap_missing,B_Screen,True,"[""lightmap.missing_channel"",""mesh.uv_order""]","[""lightmap.missing_channel"",""mesh.uv_order""]",25.98840332,0,,511.998987116,512.0014958,1.000005849,9.9006e-05

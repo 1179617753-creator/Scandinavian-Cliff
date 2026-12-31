@@ -1,0 +1,5 @@
+agent,step_limit_m,step_m,per_step_pass,ramp_deg,slope_limit_deg,smooth_ramp_pass
+runner,0.24,0.2,1,26.5651,37,1
+scout,0.22,0.2,1,26.5651,35,1
+porter,0.16,0.2,0,26.5651,27,1
+cart,0.06,0.2,0,26.5651,11,0

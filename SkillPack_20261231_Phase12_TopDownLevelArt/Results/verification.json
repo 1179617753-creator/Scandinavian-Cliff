@@ -1,0 +1,89 @@
+{
+  "projection": {
+    "point_records": 38016,
+    "groups": 4224,
+    "max_delta_px": 0.0002695,
+    "stress_clear": {
+      "B": 7166,
+      "S": 8436,
+      "T": 8634
+    }
+  },
+  "framing": {
+    "approach_samples": 11520,
+    "parameter_tests": 6765,
+    "geometry_checks": 33480,
+    "candidate_clear": {
+      "O0": 3348,
+      "O45": 3348,
+      "O90": 2511,
+      "O180": 2325,
+      "P0": 3186
+    }
+  },
+  "compass": {
+    "camera_sites": 1968,
+    "schemes": 7,
+    "rendered_frame_probes": 716,
+    "views": 13776,
+    "heldout_thin_failures": 61
+  },
+  "rotation": {
+    "cameras": 19440,
+    "probes": 349920,
+    "overlap_checks": 144,
+    "intervals": 100,
+    "reference_groups_with_failures": 28,
+    "step45_missed_group_offsets": 349
+  },
+  "layout": {
+    "routes": 144,
+    "floor_pairs": 288,
+    "assertions": 88,
+    "occupancy_sets": 96,
+    "asset_sets": 382,
+    "plans": 384
+  },
+  "pointer": {
+    "cases": 1872,
+    "views": 18,
+    "longer_with_avoidance": 26,
+    "no_safe_path": 165
+  },
+  "silhouette": {
+    "views": 31,
+    "sampled_centres": 127223,
+    "first_full_cm": {
+      "K_O0": [
+        47,
+        78,
+        100
+      ],
+      "K_O45": [
+        47,
+        83,
+        100
+      ]
+    }
+  },
+  "appearance": {
+    "original_png": 52,
+    "B_E_different_pixels": 0,
+    "review_views": 33
+  },
+  "edge": {
+    "rendered_samples": 33,
+    "edge_windows": 99,
+    "crosschecks": 12
+  },
+  "sources": {
+    "entries": 78,
+    "distinct_urls": 77,
+    "references": 110
+  },
+  "pdf": {
+    "pages": 56,
+    "clickable_references": 110,
+    "bookmarks": 156
+  }
+}

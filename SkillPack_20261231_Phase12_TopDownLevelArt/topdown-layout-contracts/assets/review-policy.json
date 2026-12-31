@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "key": "junction-exploration-v1",
+  "role": "scout",
+  "purpose": "仅检验雾渡关示例。任何单项目标丢点都进入复核，缺少数据返回未知。",
+  "targets": {
+    "overview": {
+      "hero": 9,
+      "sun": 9,
+      "neck": 9,
+      "threat": 9
+    },
+    "follow": {
+      "walker": 9,
+      "sun": 9
+    },
+    "warning": {
+      "ring": 32
+    }
+  },
+  "profiles": {
+    "Walk12": "main",
+    "Walk12Yaw": "main",
+    "Walk16": "west",
+    "Walk19": "east"
+  },
+  "warm_window_radius_px": 37
+}

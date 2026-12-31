@@ -1,0 +1,13 @@
+view,scope,n,changed,mean_abs_code,max_abs_code
+K_O0,core,1178,121,0.081211,7
+K_O0,annulus,3468,3468,42.155517,138
+K_O0,outer,1159218,281,0.000144,7
+K_O0,body_retained,1362,377,1.100587,70
+K_O0,body_removed,808,808,57.561469,138
+K_O0,foot_removed,213,213,72.217527,135
+K_O45,core,1189,140,0.104009,5
+K_O45,annulus,3456,3452,44.494599,217
+K_O45,outer,1159227,288,0.000146,8
+K_O45,body_retained,1409,402,1.160397,66
+K_O45,body_removed,879,879,60.101251,175
+K_O45,foot_removed,143,143,74.074592,202

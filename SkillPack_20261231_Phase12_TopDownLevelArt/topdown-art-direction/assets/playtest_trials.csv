@@ -1,0 +1,1 @@
+trial_id,session_tag,build_id,assignment,order_index,prior_exposure,task_id,entry_id,expected_branch,agent_id,floor_id,camera_id,device,input_id,assistance,route_precheck,view_state,first_branch,first_branch_s,elapsed_s,stop_reason,wrong_floor_hits,route_reversals,observation

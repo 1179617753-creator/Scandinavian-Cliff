@@ -1,0 +1,89 @@
+test,outcome,observed
+semantic contract valid,pass,true
+json schema valid,pass,true
+reject version.unsupported,pass,"""version.unsupported"""
+reject basis.invalid,pass,"""basis.invalid"""
+reject anchor.duplicate,pass,"""anchor.duplicate"""
+reject anchor.floor,pass,"""anchor.floor"""
+reject link.endpoint,pass,"""link.endpoint"""
+reject link.vertical_kind,pass,"""link.vertical_kind"""
+reject link.reversed_drop,pass,"""link.reversed_drop"""
+reject marker.unknown,pass,"""marker.unknown"""
+reject socket.axis,pass,"""socket.axis"""
+reject slot.group_or_radius,pass,"""slot.group_or_radius"""
+reject number.nonfinite,pass,"""number.nonfinite"""
+reject channel.shape,pass,"""channel.shape"""
+schema rejects unknown field,pass,false
+schema rejects malformed vector,pass,false
+all eight door stair key combinations,pass,288
+named floor states agree with full truth table,pass,true
+three floors at one location,pass,3
+unlock stairs alone leaves tea outside,pass,true
+inside actor can use stairs with door locked,pass,true
+jump only from balcony to escape,pass,true
+same XY distinct floors,pass,1
+same XY never auto links,pass,"[""escape"", ""tea""]"
+key alone does not unlock front door,pass,false
+open door leaves upper floor disconnected,pass,false
+stairs connect upper anchor,pass,true
+downward drop allowed,pass,true
+reverse drop forbidden,pass,false
+valid key reaches cellar,pass,true
+all links available,pass,6
+yard markers suppress other floors,pass,"[""tea_sign""]"
+undiscovered hidden,pass,[]
+discovered marker,pass,"[""ledger""]"
+read marker retired,pass,[]
+claimed marker retired,pass,[]
+map inverse on original coordinates,pass,40
+far target clamped,pass,true
+landing yaw looks away from origin,pass,true
+landing width fits scout,pass,true
+closed glass blocks shots but not vision,pass,"[true, false]"
+cloth affects camera only,pass,"[""camera""]"
+smoke not a wall,pass,false
+ray at x=0 in metres,pass,3.33333
+high panel hides line but spares body,pass,true
+transient occlusion filtered,pass,"[0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0]"
+split view masks independent,pass,true
+courtyard to step,pass,true
+step to upper gate,pass,true
+1 mm within sample tolerance,pass,true
+reject seam.position,pass,"""seam.position"""
+reject seam.normal,pass,"""seam.normal"""
+reject seam.width,pass,"""seam.width"""
+reject seam.identity,pass,"""seam.identity"""
+reject seam.handedness,pass,"""seam.handedness"""
+elevation loop closes,pass,1.4
+closed loop residual 20 cm,pass,"""seam.cycle"""
+island rejected,pass,"""isolated"""
+old plant slot touches rubble,pass,"""solid"""
+moved plant slot allowed,pass,"""ok"""
+road protected,pass,"""route_buffer"""
+junction protected,pass,"""route_buffer"""
+all seeds preserve occupancy between ecosystems,pass,true
+assets match signatures,pass,true
+"three ecosystems, normal and reverse order",pass,384
+more than one occupancy pattern,pass,true
+same seed keeps topology across ecology,pass,1
+ecologies change dressing,pass,3
+protect override.unsafe ['m_seam'],pass,"""override.unsafe"""
+protect override.unsafe ['island'],pass,"""override.unsafe"""
+protect override.unsafe ['v5'],pass,"""override.unsafe"""
+protect override.conflict [],pass,"""override.conflict"""
+protect override.unknown ['missing'],pass,"""override.unknown"""
+"protect override.quota ['trunk', 'benched']",pass,"""override.quota"""
+protect budget.undersupplied [],pass,"""budget.undersupplied"""
+protect landmark.identity [],pass,"""landmark.identity"""
+dry run does not write,pass,true
+abort staged change,pass,"""edit.simulated_failure"""
+failed commit leaves buffers clean,pass,"[0, 0, true]"
+reject changed patch,pass,"""edit.payload"""
+commit,pass,true
+reject stale revision,pass,"""edit.stale"""
+idempotent apply,pass,false
+undo exact,pass,true
+undo does not revive stale preview,pass,"""edit.stale"""
+redo exact,pass,true
+new edit drops obsolete redo,pass,"""edit.no_redo"""
+data immutable,pass,true

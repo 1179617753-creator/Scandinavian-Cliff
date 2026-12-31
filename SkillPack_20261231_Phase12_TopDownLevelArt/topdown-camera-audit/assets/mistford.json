@@ -1,0 +1,692 @@
+{
+  "version": 1,
+  "title": "雾渡关 · Mistford",
+  "units": "m",
+  "axes": "East,North,Up",
+  "seed": 731,
+  "grid": 0.1,
+  "walk_rects": {
+    "south": [
+      -1.9,
+      -11,
+      1.9,
+      -2.8
+    ],
+    "plaza": [
+      -3.15,
+      -2.8,
+      3.15,
+      2.1
+    ],
+    "north": [
+      -1.85,
+      2.1,
+      1.85,
+      3.2
+    ],
+    "steps": [
+      -1.65,
+      3.2,
+      1.65,
+      5.6
+    ],
+    "terrace": [
+      -1.85,
+      5.6,
+      1.85,
+      11.5
+    ],
+    "west": [
+      -10.8,
+      -1.05,
+      -3.15,
+      1.05
+    ],
+    "east": [
+      3.15,
+      -1.2,
+      8.8,
+      1.2
+    ],
+    "teahouse": [
+      7.2,
+      -1.65,
+      10.5,
+      1.65
+    ],
+    "island": [
+      -8.1,
+      3.1,
+      -6.1,
+      5.1
+    ]
+  },
+  "stairs": {
+    "y0": 3.2,
+    "count": 6,
+    "rise": 0.2,
+    "run": 0.4,
+    "half_width": 1.65
+  },
+  "nodes": {
+    "entry": [
+      0,
+      -9
+    ],
+    "approach": [
+      0,
+      -4.5
+    ],
+    "fork": [
+      0,
+      0
+    ],
+    "neck": [
+      0,
+      2.65
+    ],
+    "terrace": [
+      0,
+      6
+    ],
+    "exit": [
+      0,
+      9.5
+    ],
+    "bridge": [
+      -6.4,
+      0
+    ],
+    "shrine": [
+      -10,
+      0
+    ],
+    "supply": [
+      4.6,
+      0
+    ],
+    "tea": [
+      8.8,
+      0
+    ],
+    "bad_loot": [
+      -7.1,
+      4.1
+    ]
+  },
+  "routes": {
+    "main": [
+      "entry",
+      "approach",
+      "fork",
+      "neck",
+      "terrace",
+      "exit"
+    ],
+    "west": [
+      "fork",
+      "bridge",
+      "shrine"
+    ],
+    "east": [
+      "fork",
+      "supply",
+      "tea"
+    ]
+  },
+  "profiles": {
+    "runner": {
+      "radius": 0.28,
+      "height": 1.58,
+      "step": 0.24,
+      "slope": 37
+    },
+    "scout": {
+      "radius": 0.43,
+      "height": 1.78,
+      "step": 0.22,
+      "slope": 35
+    },
+    "porter": {
+      "radius": 0.63,
+      "height": 2.08,
+      "step": 0.16,
+      "slope": 27
+    },
+    "cart": {
+      "radius": 1.08,
+      "height": 2.1,
+      "step": 0.06,
+      "slope": 11
+    }
+  },
+  "solids": [
+    {
+      "id": "gate_l",
+      "rect": [
+        -1.95,
+        7.05,
+        -1.39,
+        7.61
+      ],
+      "z": [
+        1.2,
+        4.7
+      ]
+    },
+    {
+      "id": "gate_r",
+      "rect": [
+        1.39,
+        7.05,
+        1.95,
+        7.61
+      ],
+      "z": [
+        1.2,
+        4.7
+      ]
+    },
+    {
+      "id": "bridge_l",
+      "rect": [
+        -8.24,
+        -1.15,
+        -4.84,
+        -0.94
+      ],
+      "z": [
+        0,
+        0.9
+      ]
+    },
+    {
+      "id": "bridge_r",
+      "rect": [
+        -8.24,
+        0.94,
+        -4.84,
+        1.15
+      ],
+      "z": [
+        0,
+        0.9
+      ]
+    },
+    {
+      "id": "canopy",
+      "rect": [
+        -2.72,
+        -4,
+        2.72,
+        -0.55
+      ],
+      "z": [
+        2.94,
+        3.85
+      ],
+      "when": "veil"
+    },
+    {
+      "id": "test_wall",
+      "rect": [
+        -2,
+        2.23,
+        2,
+        2.57
+      ],
+      "z": [
+        0,
+        2.3
+      ],
+      "when": "ghost"
+    }
+  ],
+  "pinch": {
+    "y": 2.55,
+    "width": 1.9,
+    "depth": 0.94,
+    "height": 1.25,
+    "narrow": 1.33,
+    "open": 2.62
+  },
+  "variants": {
+    "A": {
+      "veil": true,
+      "narrow": true,
+      "noise": true,
+      "decoys": true
+    },
+    "B": {},
+    "C": {
+      "veil": true
+    },
+    "D": {
+      "narrow": true,
+      "noise": true,
+      "decoys": true
+    },
+    "E": {
+      "ghost": true
+    },
+    "F": {
+      "noise": true
+    },
+    "G": {
+      "decoys": true
+    },
+    "W": {
+      "blockout": true
+    },
+    "K": {
+      "veil": true,
+      "cut": [
+        "veil"
+      ]
+    },
+    "R": {
+      "cut": [
+        "gate",
+        "sun"
+      ]
+    },
+    "S": {
+      "cut": [
+        "gate",
+        "sun",
+        "bamboo",
+        "standards"
+      ]
+    },
+    "T": {
+      "cut": [
+        "gate",
+        "sun",
+        "bamboo",
+        "standards",
+        "teahouse",
+        "shrine"
+      ]
+    },
+    "Q": {
+      "veil": true,
+      "cut": [
+        "veil"
+      ],
+      "danger": true
+    }
+  },
+  "camera": {
+    "width": 30.2,
+    "distance": 24,
+    "pitch": 48,
+    "pivot": [
+      0,
+      1.95,
+      0.6
+    ],
+    "resolution": [
+      1440,
+      810
+    ],
+    "clip": [
+      0.1,
+      180
+    ],
+    "hud": {
+      "tray": [
+        0.3,
+        0.89,
+        0.7,
+        1
+      ],
+      "map": [
+        0.855,
+        0.015,
+        0.99,
+        0.245
+      ],
+      "party": [
+        0.01,
+        0.1,
+        0.075,
+        0.7
+      ]
+    },
+    "aperture_m": 0.94,
+    "danger_radius_m": 1.02
+  },
+  "poses": {
+    "O0": {},
+    "O45": {
+      "yaw": 45
+    },
+    "O90": {
+      "yaw": 90
+    },
+    "O135": {
+      "yaw": 135
+    },
+    "O180": {
+      "yaw": 180
+    },
+    "O225": {
+      "yaw": 225
+    },
+    "O270": {
+      "yaw": 270
+    },
+    "O315": {
+      "yaw": 315
+    },
+    "P0": {
+      "perspective": true
+    },
+    "P45": {
+      "perspective": true,
+      "yaw": 45
+    },
+    "P180": {
+      "perspective": true,
+      "yaw": 180
+    },
+    "Near": {
+      "width": 19.2
+    },
+    "Far": {
+      "width": 37.8
+    },
+    "Top": {
+      "pitch": 78
+    },
+    "Split": {
+      "resolution": [
+        720,
+        810
+      ],
+      "width": 15.1
+    },
+    "Wide": {
+      "resolution": [
+        1890,
+        810
+      ]
+    },
+    "Low": {
+      "pitch": 34
+    },
+    "NearP": {
+      "width": 19.2,
+      "distance": 15.258278145695362,
+      "perspective": true
+    },
+    "Walk12": {
+      "station": 12,
+      "width": 17.2
+    },
+    "Walk12Yaw": {
+      "station": 12,
+      "width": 17.2,
+      "yaw": 90
+    },
+    "Walk19": {
+      "station": 19,
+      "width": 17.2,
+      "yaw": 180
+    },
+    "Walk16": {
+      "station": 16,
+      "width": 17.2,
+      "yaw": 180
+    }
+  },
+  "probes": {
+    "hero": {
+      "center": [
+        0,
+        -0.56,
+        0.93
+      ],
+      "spacing": [
+        0.21,
+        0.62
+      ],
+      "kind": "billboard",
+      "owner": "hero"
+    },
+    "sun": {
+      "center": [
+        0,
+        6.01,
+        3.67
+      ],
+      "spacing": [
+        0.32,
+        0.28
+      ],
+      "kind": "sign",
+      "owner": "sun"
+    },
+    "chest": {
+      "center": [
+        4.6,
+        -0.36,
+        0.35
+      ],
+      "spacing": [
+        0.22,
+        0.17
+      ],
+      "kind": "billboard",
+      "owner": "chest"
+    },
+    "bridge": {
+      "center": [
+        -6.56,
+        0,
+        0.16
+      ],
+      "spacing": [
+        0.62,
+        0.46
+      ],
+      "kind": "plane",
+      "owner": "none"
+    },
+    "neck": {
+      "center": [
+        0,
+        2.55,
+        0.15
+      ],
+      "spacing": [
+        0.92,
+        0.32
+      ],
+      "kind": "plane",
+      "owner": "none"
+    },
+    "threat": {
+      "center": [
+        -1.87,
+        0.97,
+        0.15
+      ],
+      "spacing": [
+        0.42,
+        0.42
+      ],
+      "kind": "plane",
+      "owner": "threat"
+    },
+    "east": {
+      "center": [
+        3.53,
+        0,
+        0.14
+      ],
+      "spacing": [
+        0.32,
+        0.62
+      ],
+      "kind": "plane",
+      "owner": "none"
+    },
+    "south": {
+      "center": [
+        0,
+        -4.82,
+        0.14
+      ],
+      "spacing": [
+        0.85,
+        0.5
+      ],
+      "kind": "plane",
+      "owner": "none"
+    }
+  },
+  "follow": [
+    [
+      0,
+      -9
+    ],
+    [
+      0,
+      -7
+    ],
+    [
+      0,
+      -5
+    ],
+    [
+      0,
+      -3
+    ],
+    [
+      0,
+      -1.5
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1.5
+    ],
+    [
+      0,
+      2.55
+    ],
+    [
+      0,
+      3.4
+    ],
+    [
+      0,
+      4.6
+    ],
+    [
+      0,
+      5.9
+    ],
+    [
+      0,
+      7.33
+    ],
+    [
+      0,
+      8.5
+    ],
+    [
+      0,
+      9.5
+    ],
+    [
+      -3.8,
+      0
+    ],
+    [
+      -6.55,
+      0
+    ],
+    [
+      -9.8,
+      0
+    ],
+    [
+      3.75,
+      0
+    ],
+    [
+      6.6,
+      0
+    ],
+    [
+      8.4,
+      0
+    ]
+  ],
+  "render_sets": {
+    "A": [
+      "O0",
+      "O45",
+      "P0"
+    ],
+    "B": [
+      "O0",
+      "Walk12",
+      "O45",
+      "P0",
+      "O90",
+      "O180",
+      "Near",
+      "Top",
+      "Split",
+      "Wide",
+      "Low",
+      "Walk12Yaw"
+    ],
+    "C": [
+      "O0",
+      "O45"
+    ],
+    "D": [
+      "O0"
+    ],
+    "F": [
+      "O0"
+    ],
+    "G": [
+      "O0"
+    ],
+    "W": [
+      "O0",
+      "O45"
+    ],
+    "K": [
+      "O0",
+      "O45"
+    ],
+    "R": [
+      "Walk12",
+      "Walk12Yaw"
+    ],
+    "E": [
+      "O0"
+    ],
+    "S": [
+      "Walk12Yaw",
+      "Walk19",
+      "Walk16"
+    ],
+    "T": [
+      "Walk19",
+      "Walk16"
+    ],
+    "Q": [
+      "O0"
+    ]
+  }
+}

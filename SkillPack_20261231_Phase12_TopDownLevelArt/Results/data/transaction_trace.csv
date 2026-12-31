@@ -1,0 +1,9 @@
+action,revision,snapshot,undo,redo
+initial,0,37716e050448b764,0,0
+dry_run,0,37716e050448b764,0,0
+failed_apply,0,37716e050448b764,0,0
+apply,1,60c7bc2f54664c5f,1,0
+no_op,1,60c7bc2f54664c5f,1,0
+undo,2,37716e050448b764,0,1
+redo,3,60c7bc2f54664c5f,1,0
+branch_after_undo,5,d5ca41f4b957eaab,1,0

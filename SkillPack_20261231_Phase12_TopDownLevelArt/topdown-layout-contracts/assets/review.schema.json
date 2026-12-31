@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mistford offline diagnostic packet",
+  "type": "object",
+  "required": [
+    "version",
+    "fixture",
+    "policy",
+    "units",
+    "views"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "fixture": {
+      "const": "mistford"
+    },
+    "policy": {
+      "const": "junction-exploration-v1"
+    },
+    "units": {
+      "const": "m"
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "variant",
+          "pose",
+          "station",
+          "shot",
+          "role",
+          "route",
+          "phase",
+          "reachability",
+          "visibility",
+          "guidance",
+          "input"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "variant": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "station": {
+            "type": "integer"
+          },
+          "shot": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "route": {
+            "type": "string",
+            "minLength": 1
+          },
+          "phase": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reachability": {
+            "type": "object",
+            "required": [
+              "state",
+              "required",
+              "min_section_m",
+              "entry_valid",
+              "dest_valid",
+              "evidence"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "Pass",
+                  "Fail",
+                  "Unknown",
+                  "NotApplicable"
+                ]
+              },
+              "required": {
+                "type": "string",
+                "minLength": 1
+              },
+              "min_section_m": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "entry_valid": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "dest_valid": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "evidence": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "visibility": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "target",
+                "state",
+                "clear",
+                "samples",
+                "minimum",
+                "reason",
+                "evidence"
+              ],
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "state": {
+                  "enum": [
+                    "Pass",
+                    "Fail",
+                    "Unknown",
+                    "NotApplicable"
+                  ]
+                },
+                "clear": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "samples": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "minimum": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "reason": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "guidance": {
+            "type": "object",
+            "required": [
+              "state",
+              "feature",
+              "warm_fraction",
+              "reference",
+              "interpretation",
+              "evidence"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "Pass",
+                  "Fail",
+                  "Unknown",
+                  "NotApplicable"
+                ]
+              },
+              "feature": {
+                "type": "string",
+                "minLength": 1
+              },
+              "warm_fraction": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              },
+              "reference": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "interpretation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "input": {
+            "type": "object",
+            "required": [
+              "state",
+              "reason"
+            ],
+            "properties": {
+              "state": {
+                "const": "Unknown"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

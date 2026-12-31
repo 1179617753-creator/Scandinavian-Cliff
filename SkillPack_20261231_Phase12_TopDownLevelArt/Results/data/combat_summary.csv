@@ -1,0 +1,13 @@
+variant,track,visible_hero,visible_danger,hidden_ticks,priority_errors,missed_damage_ticks,late_visual_ticks,mean_active_iou
+B,synced,9,9,0,0,0,0,1.0
+B,late,9,9,0,0,3,3,0.36159
+B,loot_first,9,9,0,11,0,0,1.0
+C,synced,0,0,20,0,0,0,1.0
+C,late,0,0,20,0,3,3,0.36159
+C,loot_first,0,0,20,11,0,0,1.0
+K,synced,9,0,20,0,0,0,1.0
+K,late,9,0,20,0,3,3,0.36159
+K,loot_first,9,0,20,11,0,0,1.0
+Q,synced,9,9,0,0,0,0,1.0
+Q,late,9,9,0,0,3,3,0.36159
+Q,loot_first,9,9,0,11,0,0,1.0

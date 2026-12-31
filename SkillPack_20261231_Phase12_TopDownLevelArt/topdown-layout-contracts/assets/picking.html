@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src 'self' file:; style-src 'unsafe-inline'; connect-src 'none'">
+<title>雾渡关 · 点选与行动</title>
+<style>
+:root{--ink:#163939;--muted:#476762;--line:#d2d8c9;--paper:#f8f5e9;--card:#fffdf5;--green:#006e63;--gold:#ffcd67;--rust:#a53924}
+*{box-sizing:border-box}
+body{font:16px/1.55 "Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper);margin:0}
+main,header>div{max-width:1540px;margin:auto;padding:0 clamp(14px,3.4vw,58px)}
+header{background:#103333;color:#fffcf2;padding:18px 0}
+header>div,.bar,.row,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header>div{justify-content:space-between}
+header strong,small,.mono,code,output{font-family:"Cascadia Mono",Consolas,monospace}
+header strong{font-size:.95rem;letter-spacing:.12em;color:var(--gold)}header a{color:#fff8e3}
+a{color:var(--green);text-underline-offset:4px}
+p,h1,h2,h3{margin:0}h1{font-size:clamp(1.7rem,2.6vw,2.55rem);letter-spacing:-.03em;line-height:1.2;margin-bottom:10px}
+h2{font-size:1.25rem}h3{font-size:1.07rem}p{color:var(--muted)}
+.title{padding:26px 0 18px}
+button,select{font:inherit;color:inherit;background:var(--card);border:1px solid #a6b8ac;padding:7px 11px;border-radius:6px;max-width:100%;cursor:pointer}
+button:hover,select:hover{border-color:var(--green)}
+button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:white}
+button:focus-visible,select:focus-visible,input:focus-visible,.scene:focus-visible{outline:3px solid #d89213;outline-offset:3px}
+label{display:flex;align-items:center;gap:7px;max-width:100%}
+input{accent-color:var(--green);min-width:17px;height:17px;margin:0}
+.bar{margin:0 0 16px;gap:12px 18px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(295px,345px);gap:20px;align-items:start}
+.cols>*{min-width:0}
+.well{display:flex;align-items:center;justify-content:center;background:#162e2c;border-radius:10px;overflow:hidden}
+.scene{position:relative;cursor:crosshair;max-width:100%;width:min(100%,var(--cap,1152px));display:block}
+.scene img,.scene svg{width:100%;display:block;user-select:none}
+.scene svg{position:absolute;inset:0;pointer-events:none;height:100%}
+.scene:focus-visible{outline-offset:-3px}
+.meta{font-size:.89rem;justify-content:space-between;padding:9px 0;color:var(--muted)}
+.sites{gap:6px;margin-top:10px}
+.sites button{font-size:.92rem;padding:5px 11px}
+.key{font-size:.86rem;color:var(--muted);margin:8px 0 12px}
+aside{background:var(--card);border:1px solid var(--line);padding:17px 18px;border-radius:10px}
+aside small,.block small{font-size:.8rem;color:var(--muted);letter-spacing:.1em;font-weight:bold}
+aside h2{margin:4px 0 8px}aside p{font-size:.93rem;line-height:1.55}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+strong.success{color:var(--green)}strong.error,.error{color:var(--rust)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.92rem;margin:8px 0}
+dt{color:var(--muted)}dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
+#status{padding:8px 10px;background:#ecf0df;border-radius:6px;color:var(--ink)}
+output{font-variant-numeric:tabular-nums}
+.block{padding:16px 18px;border-top:3px solid #478778;background:var(--card);border-radius:0 0 6px 6px}
+.block h3{margin:4px 0 8px}.block p{font-size:.94rem}.block button{margin-top:14px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}
+footer{border-top:1px solid var(--line);padding:16px 0 36px;font-size:.91rem;justify-content:space-between}
+footer p{max-width:960px}details{margin:16px 0;font-size:.92rem}summary{cursor:pointer}details p{padding:6px 0}
+@media(max-width:1050px){.cols{grid-template-columns:minmax(0,1fr) 290px;gap:12px}aside{padding:12px}.bar{gap:9px 12px}}
+@media(max-width:850px){.cols,.grid{grid-template-columns:1fr}.grid{gap:10px}.bar label{font-size:.91rem}header>div{gap:6px}header nav{font-size:.88rem} .title{padding:16px 0} .key{margin:5px 0} }
+@media(max-width:440px){label{flex-wrap:wrap}.sites button{padding:5px 8px}header{padding:12px 0}button,select{padding:6px 7px}.title p{font-size:.92rem} .meta{font-size:.82rem}}
+</style></head>
+<body>
+<header><div><strong>雾渡关　/　12.04</strong><nav><a href="Lab.html">返回镜头验收台</a><a href="Lab.html#floor">楼层图</a><a href="data/pointer_cases.csv">对照数据</a></nav></div></header>
+<main>
+<section class="title"><h1>点得到，也走得到吗？</h1><p>直接点击路面或目标，比较指针命中与行动路线。也可以用下方的定位键，或聚焦图像后用方向键移动十字线。</p></section>
+<noscript>请启用本地 JavaScript，或直接读取对照数据。</noscript>
+<div class="bar">
+ <label>视图<select id="view"></select></label>
+ <label>通行体<select id="agent"></select></label>
+ <label>棚顶点选<select id="policy"><option value="solid">始终拦截</option><option value="cut">只在开孔处穿过</option></select></label>
+ <label><input id="avoid" type="checkbox">避开预警环</label>
+ <label><input id="geometry" type="checkbox">显示点选代理</label>
+</div>
+<div class="cols">
+ <section>
+  <div class="well"><div class="scene" id="scene" role="group" aria-label="点选场景，方向键移动十字线，按住 Shift 加快" tabindex="0"><img id="still" alt="原创雾渡关俯视图" draggable="false"><svg id="layer" aria-hidden="true"></svg></div></div>
+  <p class="row meta"><output id="pixel"></output><span id="image"></span></p>
+  <p id="missing" class="error" hidden>实渲图片缺失。请解压完整研究包，保留 views 目录。</p>
+  <h3>定位到目标或采样点</h3><div class="row sites" id="sites"></div>
+  <p class="key">青线为最短路，黄色虚线为避险路，红圈是按角色半径扩大的危险区。十字线标出输入，终点小圆圈标出行动位置。只显示当前选择的路线。</p>
+ </section>
+ <aside aria-live="polite">
+   <small>01　INPUT / 指针</small>
+   <h2 id="picked"></h2><p id="status"></p>
+   <dl><dt>射线先遇到</dt><dd id="first"></dd><dt>规则跳过</dt><dd id="skip"></dd></dl>
+   <hr>
+   <small>02　R / 行动位置</small>
+   <dl><dt>目标 XY（米）</dt><dd id="goal"></dd><dt>普通路线</dt><dd id="plain"></dd><dt>避险路线</dt><dd id="safe"></dd></dl>
+   <p id="route"></p>
+   <hr>
+   <small>03　V / 已测画面</small><p id="vis"></p>
+   <hr>
+   <small>04　实际执行</small><p>未知。这里没有真实任务权限、角色动画或引擎输入处理。</p>
+ </aside>
+</div>
+<div class="grid">
+ <article class="block"><small>01　剖切</small><h3>能看到人，却点中棚顶</h3><p>K 版给人物开了观察孔。选择角色，再切换棚顶点选策略，观察哪一层拦截输入。C 版没有孔。</p><button id="demo1">查看 K 版人物</button></article>
+ <article class="block"><small>02　不可达</small><h3>牌面一样，门后走不通</h3><p>在 E 版点击门牌，再切换到 B 版。目标都指向门后的出口。E 版只多了一道影响移动的测试墙。</p><button id="demo2">查看 E 版门牌</button></article>
+ <article class="block"><small>03　危险地面</small><h3>可以穿行，仍需规避</h3><p>Q 版同时给人物和预警区开孔。选择预警中心，再切换避险。地面允许行走，安全约束会排除此处。</p><button id="demo3">查看 Q 版预警</button></article>
+</div>
+<details><summary>点选代理、可见性和路线的边界</summary>
+<p>本页对实渲图上的静态画面做离线计算。点选代理只包括四个目标、简化碰撞体、台阶和可行走地面。没有用逐像素深度或游戏引擎碰撞。树叶、房顶和装饰可能在画面里挡住目标，本页仍可能点到。打开“显示点选代理”查看估计范围。</p>
+<p>门牌是仅正面可选的牌，指向门后出口。补给箱指向旁边的取物位，孤岛箱指向河中孤岛。地面位置对齐至 0.1 米格，无效时不自动寻找附近可用点。所有路线从图中人物脚点附近的 (0, −0.6) 起算。危险区是静止的 0.84 米圆加通行体半径。路线只比较四邻接的水平距离，没有时间、转身、跳跃和队形。</p>
+<p>已测画面只引用固定目标的 Blender 九点几何抽样，含当前 HUD 的状态分类。自由点击不继承临近位置的抽样值。标签位置和行动落点是两种坐标，离线选中也不代表真实角色具有操作权限。切换视图时，命名采样点保持同一世界锚点，自由输入保持视口相对位置。</p>
+</details>
+<footer><p>原创夹具 · 18 个实渲视图 · 4 个体型 · 13 个命名点 · 2 种棚顶点选规则。每次同时计算普通路线与避险路线。</p><a href="data/pointer_cases.csv">下载 1,872 组判定</a></footer>
+</main><script>
+'use strict'
+const D=__PICK_JSON__;
+const $=id=>document.getElementById(id), out=(id,s)=>$(id).textContent=s;
+const names={hero:'人物',sun:'门牌',chest:'补给箱',island:'孤岛箱',threat:'预警中心',bridge:'桥面',stair:'第二级踏步',pinch:'两墩间',east:'东路',south:'南路',floor:'西路前沿',water:'水面',hud:'界面底栏'};
+const obstacle={canopy:'悬棚',rubble_l:'西墩',rubble_r:'东墩',bridge_l:'桥栏',bridge_r:'桥栏',gate_l:'西门柱',gate_r:'东门柱'};
+const text={terrace:'北平台',plaza:'广场',west:'西路',east:'东路',island:'河中岛',north:'北路',south:'南路',teahouse:'茶铺',tray:'底栏',map:'地图',party:'队伍栏'};
+const viewName={O0:'正交 0°',O45:'正交 45°',O90:'正交 90°',O180:'正交 180°',P0:'透视 0°',Near:'拉近',Split:'窄分屏',Wide:'超宽',Top:'高俯角',Low:'低俯角'};
+const actor={scout:'侦察员',runner:'跑者',porter:'挑夫',cart:'板车'};
+const visibility={solid:'实体遮住',hud:'界面挡住',back:'背面',clear:'清晰',clip:'出框',masked:'自身受切'};
+const dot=(a,b)=>a.reduce((n,c,i)=>n+c*b[i],0);
+function project(q,p){
+ const v=p.map((c,i)=>c-q.eye[i]), w=q.res[0], h=q.res[1];
+ const s=w/q.width*(q.persp?q.d/dot(v,q.f):1);
+ return [w/2+dot(v,q.r)*s,h/2-dot(v,q.u)*s];
+}
+function ray(q,x,y){
+ const u=(x-q.res[0]/2)*q.width/q.res[0],v=(q.res[1]/2-y)*q.width/q.res[0];
+ const d=q.r.map((c,i)=>c*u+q.u[i]*v);
+ return q.persp ? [q.eye,q.f.map((c,i)=>c+d[i]/q.d)] : [q.eye.map((c,i)=>c+d[i]),q.f];
+}
+function intersect(o,d,b,limits){
+ let [a,c]=limits;
+ for(let i=0;i<3;i++){
+   if(Math.abs(d[i])<1e-10){
+    if(o[i]<b[i]-1e-8 || o[i]>b[i+3]+1e-8) return null;
+   }else{
+    let l=(b[i]-o[i])/d[i],r=(b[3+i]-o[i])/d[i];
+    if(l>r) [l,r]=[r,l];
+    a=Math.max(a,l); c=Math.min(c,r);
+   }
+   if(c<a-1e-8)return null;
+ }
+ return a;
+}
+const index=x=>Math.floor(x/D.grid+.5+1e-7);
+const anchor=(q,k)=>D.sites[k]?project(q,D.sites[k]):[q.res[0]*.5,q.res[1]*.94];
+function hit(v,x,y,policy){
+ const q=v.cam,[w,h]=q.res;
+ const fallback=k=>({first:k,pick:k,goal:null,skip:''});
+ if(x<0 || y<0 || x>=w || y>=h)return fallback('offscreen');
+ for(const [id,[u,l,i,k]] of Object.entries(D.hud)){
+  if(x/w>=u && x/w<i && y/h>=l && y/h<k)return fallback('hud.'+id);
+ }
+ const [o,d]=ray(q,x,y), rows=[];
+ const inside=v.holes.some(([a,b,r])=>Math.hypot(x-a,y-b)<r);
+ [v.blocks,D.targets,D.surfaces].forEach((items,kind)=>{
+  for(const [key,b] of Object.entries(items)){
+   if(key==='sun' && d[1]<=1e-5)continue;
+   const t=intersect(o,d,b,q.clip);
+   if(t!==null)rows.push({kind,key,t,r:Math.round(t*1e7)});
+  }
+ });
+ rows.sort((a,b)=>a.r-b.r||a.kind-b.kind||(a.key===b.key?0:a.key<b.key?-1:1));
+ const first=rows.length?rows[0].key:'none';
+ let skip='';
+ for(const {key,kind,t} of rows){
+  if(key==='canopy' && inside && policy==='cut'){skip=key;continue}
+  if(!kind || key.startsWith('riser'))return {first,pick:'block.'+key,goal:null,skip};
+  if(kind===1)return {first,pick:key,goal:D.goals[key].map(index),skip};
+  return {first,pick:'floor.'+key,goal:[0,1].map(i=>index(o[i]+t*d[i])),skip};
+ }
+ return {first,pick:'none',goal:null,skip};
+}
+
+const cache=new Map(), key=(x,y)=>(y+256)*1024+x+256, pair=i=>[i%1024-256,Math.floor(i/1024)-256];
+const jumps=[1,1024,-1,-1024];
+const edges=[[1,0],[0,1],[-1,0],[0,-1]];
+function hazardous(x,y,u,v,r){
+ const [a,b,h]=D.risk;
+ const dx=Math.max(Math.min(x,u)*D.grid-a,0,a-Math.max(x,u)*D.grid);
+ const dy=Math.max(Math.min(y,v)*D.grid-b,0,b-Math.max(y,v)*D.grid);
+ return dx*dx+dy*dy<=(r+h)**2+1e-10;
+}
+function build(layout,agent){
+ const id=layout+'-'+agent;
+ if(cache.has(id))return cache.get(id);
+ const g=new Map();
+ for(const [y,x0,x1,m] of D.masks[layout][agent]){
+   for(let x=x0;x<=x1;x++)g.set(key(x,y),m);
+ }
+ function search(radius){
+  const [sx,sy]=D.start,origin=key(sx,sy);
+  const dist=new Map(),parent=new Map();
+  if(!g.has(origin) || (radius && hazardous(sx,sy,sx,sy,radius)))return {dist,parent};
+  dist.set(origin,0);
+  const queue=[origin];
+  for(let i=0;i<queue.length;i++){
+   const a=queue[i], m=g.get(a),[x,y]=pair(a);
+   for(let j=0;j<4;j++){
+    const b=a+jumps[j];
+    if(!(m & (1<<j)) || dist.has(b))continue;
+    if(radius && hazardous(x,y,x+edges[j][0],y+edges[j][1],radius))continue;
+    dist.set(b,dist.get(a)+1);
+    parent.set(b,a);
+    queue.push(b);
+   }
+  }
+  return {dist,parent};
+ }
+ const data={g,plain:search(0),safe:search(D.profiles[agent].radius)};
+ cache.set(id,data); return data;
+}
+function distance(n,goal,mode){
+ if(!goal)return 'none';
+ const k=key(...goal);
+ if(!n.g.has(k))return 'invalid';
+ return n[mode].dist.has(k)?String(n[mode].dist.get(k)):'disconnected';
+}
+function check(view,agent,point,policy){
+ const v=D.views[view];
+ const xy=typeof point==='string'?anchor(v.cam,point):point;
+ const h=hit(v,...xy,policy), n=build(v.walk,agent);
+ return {...h,xy,plain:distance(n,h.goal,'plain'),avoid:distance(n,h.goal,'safe')};
+}
+function floorPoint([i,j]){
+ const x=i*D.grid,y=j*D.grid,a=D.stairs;
+ const z=Math.abs(x)>1.85?0:Math.max(0,Math.min(a.count,Math.floor((y-a.y0)/a.run+1e-9)+1))*a.rise;
+ return [x,y,z+.083];
+}
+function hull(coords){
+ const p=coords.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ const side=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ function walk(a){
+  const s=[];
+  for(const v of a){while(s.length>1 && side(s[s.length-2],s[s.length-1],v)<=1e-7)s.pop();s.push(v)}
+  return s.slice(0,-1);
+ }
+ return walk(p).concat(walk(p.reverse()));
+}
+const ptstr=p=>p.map(a=>a.map(x=>x.toFixed(2)).join(',')).join(' ');
+function polygon(q,proxy,stroke){
+ const a=[];
+ for(let i=0;i<8;i++){
+   const xyz=[0,1,2].map(j=>proxy[j+((i>>j)&1)*3]);
+   a.push(project(q,xyz));
+ }
+ return '<polygon points="'+ptstr(hull(a))+'" stroke="'+stroke+'" stroke-width="2.3" fill="'+stroke+'" fill-opacity=".17"/>';
+}
+function paint(v,h,agent,avoid){
+ const q=v.cam,[w,l]=q.res;
+ const [x,y]=h.xy;
+ let svg='';
+ for(const [id,[u,b,a,c]] of Object.entries(D.hud)){
+  svg+='<rect x="'+u*w+'" y="'+b*l+'" width="'+(a-u)*w+'" height="'+(c-b)*l+'" fill="#092124" opacity=".68" stroke="#c8e7dc" stroke-width="1.4"/>';
+  svg+='<text x="'+(u+a)*w/2+'" y="'+((b+c)*l/2+6)+'" fill="#faf6e9" font-size="'+((a-u)*w<70?15:19)+'" text-anchor="middle">'+text[id]+'</text>';
+ }
+ if($('geometry').checked){
+  for(const b of Object.values(v.blocks))svg+=polygon(q,b,'#ffa682');
+  for(const b of Object.values(D.targets))svg+=polygon(q,b,'#77fff7');
+  for(const [u,k,r] of v.holes)svg+='<circle cx="'+u+'" cy="'+k+'" r="'+r+'" fill="none" stroke="#fffbe8" stroke-width="3" stroke-dasharray="5 6"/>';
+ }
+ if(avoid || $('geometry').checked){
+  const [a,b,r]=D.risk, radius=r+D.profiles[agent].radius;
+  const p=Array.from({length:64},(_,i)=>project(q,[a+Math.cos(i*Math.PI/32)*radius,b+Math.sin(i*Math.PI/32)*radius,.085]));
+  svg+='<polygon points="'+ptstr(p)+'" fill="#ff5838" fill-opacity=".14" stroke="#ff7357" stroke-width="3" stroke-dasharray="7 4"/>';
+ }
+ if(h.goal){
+  const mode=avoid?'safe':'plain', n=build(v.walk,agent)[mode];
+  const [gx,gy]=project(q,floorPoint(h.goal));
+  let k=key(...h.goal);
+  const has=n.dist.has(k), color=has?(avoid?'#ffdd7f':'#64ffe8'):'#ffa07b';
+  if(has){
+   const path=[];
+   while(k!==undefined){
+    path.push(project(q,floorPoint(pair(k))));
+    k=n.parent.get(k);
+   }
+   const stroke=' points="'+ptstr(path)+'" stroke-linejoin="round" fill="none" stroke-linecap="round"';
+   svg+='<polyline'+stroke+' stroke="#073538" stroke-width="8"/>';
+   svg+='<polyline'+stroke+' stroke="'+color+'" stroke-width="4.5"'+(avoid?' stroke-dasharray="9 8"':'')+'/>';
+  }
+  svg+='<circle cx="'+gx+'" cy="'+gy+'" r="10" stroke="#102929" stroke-width="7" fill="none"/><circle cx="'+gx+'" cy="'+gy+'" r="10" stroke="'+color+'" stroke-width="3.8" fill="none"/>';
+ }
+ if(h.pick!=='offscreen'){
+  const cross='M-24 0H-9M9 0H24M0 -24V-9M0 9V24';
+  svg+='<g transform="translate('+x+' '+y+')" stroke-linecap="round"><circle r="7" stroke="#0c2222" stroke-width="3" fill="none"/><path d="'+cross+'" stroke="#102222" stroke-width="7"/><path d="'+cross+'" stroke="#fff8d5" stroke-width="3"/><circle r="2.5" fill="#ffe273"/></g>';
+ }
+ $('layer').setAttribute('viewBox','0 0 '+w+' '+l);
+ $('layer').innerHTML=svg;
+}
+function label(k){
+ if(!k)return '无';
+ if(k==='offscreen')return '画面之外';
+ if(k==='none')return '未命中代理';
+ const s=k.includes('.')?k.split('.')[1]:k;
+ if(k.startsWith('hud.'))return '界面 · '+text[s];
+ if(s.startsWith('tread'))return '踏步 '+s.slice(5);
+ if(s.startsWith('riser'))return '台阶立面 '+s.slice(5);
+ return obstacle[s]||(k.startsWith('floor.')?text[s]:names[s])||text[s]||s;
+}
+const metric=t=>t==='none'?'无行动目标':t==='invalid'?'无法站立':t==='disconnected'?'路线不通':(Number(t)*D.grid).toFixed(1)+' m';
+let site='hero',norm=[.5,.5],source='';
+function redraw(){
+ const view=$('view').value, v=D.views[view], q=v.cam;
+ const agent=$('agent').value,policy=$('policy').value,avoid=$('avoid').checked;
+ const [w,h]=q.res;
+ if(source!==view){
+  source=view; $('still').src='views/'+view+'.png';
+  $('scene').style.setProperty('--cap',(w/h*675)+'px');
+  $('scene').style.aspectRatio=w+'/'+h;
+  out('image',view+'　·　'+w+' × '+h);
+ }
+ const a=check(view,agent,site||[w*norm[0],h*norm[1]],policy);
+ const [x,y]=a.xy;norm=[x/w,y/h];
+ out('pixel','X '+x.toFixed(1)+'　Y '+y.toFixed(1)+' px');
+ out('picked',label(a.pick));
+ out('skip',label(a.skip));
+ out('first',a.first==='island'&&a.pick==='floor.island'?text.island:label(a.first));
+ const k=a.pick;
+ const hint=k.startsWith('hud.')?'界面先捕获输入，未向场景发出射线。':
+ k==='offscreen'?'命名点在这个视口之外。请换用能看到它的镜头。':
+ k==='none'?'射线没有穿过可选目标或已登记地面。':
+ k.startsWith('block.')?'点选被阻挡。视图开孔和指针穿透分别配置。':
+ k.startsWith('floor.')?'点中可行走区域表面。还要核对角色体型和路线。':
+ ({hero:'选中自身，操作位置就是起点。',sun:'点中门牌，任务要求走到门后出口。',chest:'点中补给箱，行动位置设在箱子左侧。',island:'点中孤岛箱，还需检查是否存在上岛路线。'})[k];
+ out('status',hint);
+ out('goal',a.goal?a.goal.map(t=>(t*D.grid).toFixed(1)).join('，'):'—');
+ out('plain',metric(a.plain));out('safe',metric(a.avoid));
+ const selected=avoid?a.avoid:a.plain;
+ const r=selected==='none'?'尚未提出移动请求。':
+ selected==='invalid'?'落点容不下当前体型或受到碰撞限制。':
+ selected==='disconnected'?(avoid && a.plain!=='disconnected'?'原路线可走。加入危险区后，终点被排除或没有安全路径。':'落点可站立，但从当前起点到不了。'):
+ (avoid?'显示避险路，按角色半径膨胀危险区。':'显示普通路线，未把预警环当作路障。');
+ out('route',r);
+ const t=D.owners[site], entry=t?D.visibility[view][t]:null;
+ out('vis',entry?names[site]+'的中心探针'+visibility[entry[0]]+'，九点中 '+entry[1]+' 点清晰。'+(entry[3]?'表现已对指定组开孔。':''):
+ (site?'这个命名点没有同位九点记录。':'自由点击没有同位九点记录。')+'可用定位键检查指定目标。');
+ for(const b of $('sites').children)b.setAttribute('aria-pressed',String(site===b.value));
+ paint(v,a,agent,avoid);
+ $('scene').dataset.pick=a.pick;$('scene').dataset.plain=a.plain;$('scene').dataset.avoid=a.avoid;
+}
+function selectDemo(view,key,policy){
+ $('view').value=view;$('policy').value=policy;$('agent').value='scout';site=key;
+ $('geometry').checked=false;$('avoid').checked=false;redraw();
+ $('view').scrollIntoView({block:'center'});
+}
+for(const name of Object.keys(D.views)){
+ const [v,q]=name.split('_');
+ $('view').add(new Option(v+' · '+viewName[q],name));
+}
+for(const [id,name] of Object.entries(actor))$('agent').add(new Option(name+' · 半径 '+D.profiles[id].radius+' m',id));
+for(const [id,name] of Object.entries(names)){
+ const btn=document.createElement('button');btn.type='button';btn.value=id;btn.textContent=name;
+ btn.addEventListener('click',()=>{site=id;redraw()});$('sites').appendChild(btn);
+}
+for(const id of ['view','agent','policy','avoid','geometry'])$(id).addEventListener('change',redraw);
+const clamp=(x)=>Math.max(0,Math.min(.999999,x));
+$('scene').addEventListener('click',e=>{
+ const r=$('scene').getBoundingClientRect();
+ norm=[clamp((e.clientX-r.left)/r.width),clamp((e.clientY-r.top)/r.height)];site=null;redraw();
+});
+$('scene').addEventListener('keydown',e=>{
+ const delta={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+ if(!delta)return;
+ e.preventDefault();
+ const res=D.views[source].cam.res;
+ norm=norm.map((v,i)=>clamp(v+delta[i]*(e.shiftKey?16:1)/res[i]));site=null;redraw();
+});
+$('demo1').onclick=()=>selectDemo('K_O0','hero','solid');
+$('demo2').onclick=()=>selectDemo('E_O0','sun','cut');
+$('demo3').onclick=()=>selectDemo('Q_O0','threat','cut');
+$('still').onerror=()=>$('missing').hidden=false;
+$('still').onload=()=>$('missing').hidden=true;
+$('view').value='K_O0';
+redraw();
+</script></body></html>

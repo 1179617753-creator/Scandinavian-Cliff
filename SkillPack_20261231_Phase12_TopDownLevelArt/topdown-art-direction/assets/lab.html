@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雾渡关 | 俯视关卡验收台</title>
+<style>
+:root{--ink:#133638;--ink2:#245657;--muted:#506f6e;--paper:#f8f5e9;--gold:#ffc260;--alert:#a23d28;--line:#d1d8c9;--ok:#096d63;--mint:#9ae4c5;--white:#fffdf6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--ok);text-underline-offset:4px}b,strong{font-weight:750}
+main,header>div{width:min(1540px,94%);margin:auto}
+header{background:var(--ink);color:var(--white);border-bottom:4px solid var(--gold)}header>div{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 0;flex-wrap:wrap}header small,.eyebrow{font:700 12px/1.4 ui-monospace,"DejaVu Sans Mono",monospace;letter-spacing:.09em;color:var(--muted)}header small{color:var(--mint)}h1,h2,h3,p{margin:0}h1{font-size:clamp(21px,3vw,30px);letter-spacing:.05em}h2{font-size:clamp(20px,2vw,26px)}h3{font-size:17px}nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:var(--white);text-decoration:none;font-size:15px}a:hover{text-decoration:underline}
+section{padding:22px 0;border-bottom:1px solid var(--line)}section:last-child{border:0}
+label,select,button,input{font:inherit}label{font-size:14px}select,button{background:var(--white);color:var(--ink);border:1px solid #9dafa6;border-radius:5px;padding:7px;cursor:pointer;max-width:100%}button:disabled{opacity:.38;cursor:default}button:not(:disabled):hover,.pressed{background:var(--ink);border-color:var(--ink);color:var(--white)}
+input{accent-color:var(--ok)}:focus-visible{outline:3px solid #d38615;outline-offset:2px}.bar{display:flex;align-items:center;gap:9px 14px;flex-wrap:wrap;margin:12px 0}.bar label{display:inline-flex;align-items:center;gap:5px}.bar>h2{margin-right:auto}.bar:first-child{margin-top:0}#pair{font-weight:bold}
+#choice{font-size:15px;color:var(--muted);margin-bottom:14px}.dossier{display:grid;grid-template-columns:minmax(0,1fr) 335px;gap:20px;align-items:start}
+.frame{position:relative;isolation:isolate;overflow:hidden;background:#243e39;aspect-ratio:16/9;max-height:77vh;margin:auto;max-width:100%;border-radius:8px}
+#stack{display:flex;justify-content:center;align-items:start;background:#1d3936;border-radius:8px}
+.layer,.layer img,.layer svg,.divider{position:absolute;inset:0;height:100%;width:100%;display:block;user-select:none}
+.layer svg{pointer-events:none}.layer svg circle,.layer svg path{pointer-events:auto;cursor:help}
+.divider{width:2px;left:50%;background:#fcf9ec;box-shadow:0 0 5px #122a28;pointer-events:none}
+.divider{cursor:ew-resize;pointer-events:auto;touch-action:none}.divider::before{content:"";position:absolute;left:-9px;width:20px;height:100%}.divider::after{content:"◀  ▶";display:block;background:var(--ink);color:white;border:1px solid white;position:absolute;left:-20px;top:3%;border-radius:6px;font-size:12px;padding:2px 0;width:40px;text-align:center}
+.id{position:absolute;bottom:9px;left:11px;background:#102e30dd;color:white;font:700 14px/1.6 monospace;padding:3px 8px;border-radius:5px}#rtag{left:auto;right:11px}
+.range{display:flex;gap:10px;align-items:center;margin-top:10px}#wipe{width:auto;min-width:25px;flex:1}#percent{min-width:44px;font-family:monospace}#legend,.secondary,.foot{font-size:14px;color:var(--muted)}#legend{display:flex;gap:6px 13px;flex-wrap:wrap;margin:7px 0 4px}.dot{display:inline-block;border:1px solid var(--ink);width:12px;height:12px;vertical-align:-1px;border-radius:50%;margin-right:4px}
+.panel{padding:15px;background:var(--white);border:1px solid var(--line);border-radius:8px}.panel+.panel{margin-top:10px}.panel p{font-size:14px;margin:5px 0 0}.data{width:100%;font-size:13px;border-collapse:collapse;font-variant-numeric:tabular-nums}.data td,.data th{border-bottom:1px solid var(--line);text-align:right;padding:4px 2px;white-space:nowrap}.data th:first-child,.data td:first-child{text-align:left}.data th{color:var(--muted)}.data td:first-child{font-size:14px}.bad{color:var(--alert)}.good{color:var(--ok)}.data tr:last-child td{border:none}
+.stats{display:grid;gap:13px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:9px}.stats .panel{margin:0}.stats strong{font-size:20px;display:block;line-height:1.4;margin:6px 0}.label{display:inline-block;margin-right:8px;background:var(--ink);color:var(--gold);padding:0 6px;border-radius:3px;font:700 15px/1.7 monospace}
+.track{display:grid;grid-template-columns:40px repeat(20,minmax(25px,1fr));gap:4px;align-items:center;min-width:686px;font-size:15px;font-variant-numeric:tabular-nums;text-align:center;margin:4px 0}
+.cell{border-radius:4px;padding:5px 1px}.cell:hover,.cell:focus{outline:2px solid #163735}.all{background:#167365;color:white}.none{background:#a53b29;color:white}.partial{background:#f0bd65;color:var(--ink)}.scroll{overflow-x:auto;padding:6px 2px}
+#figure{display:block;width:100%;height:auto;max-height:74vh;object-fit:contain;margin:14px auto;background:var(--paper)}
+.links{display:flex;gap:6px 20px;flex-wrap:wrap;margin:8px auto}.foot{margin:16px 0 40px}.error{background:#ffe4aa;color:#7c351e;padding:8px;border:1px solid #b07a34}
+@media(max-width:1060px){.dossier{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel+.panel{margin:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){nav{gap:8px 14px}.bar{gap:9px}.bar label{max-width:100%}select,button{font-size:14px}aside,.stats{display:block}aside .panel+.panel,.stats .panel+.panel{margin-top:10px}.panel{padding:12px}.id{font-size:11px}.range{gap:5px}.range button{padding:5px}.bar h2{width:100%}header>div{padding:12px 0;gap:6px}.bar input{margin:2px 0}.frame{max-height:65vh}}
+.silpair{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0}.silframe{position:relative;overflow:hidden;aspect-ratio:1;background:#132f32;border-radius:8px;contain:paint}.silframe img{position:absolute;max-width:none;image-rendering:pixelated}.silframe svg{display:block;width:100%;height:100%}.silcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:5px 0 12px;font-size:14px}#silchart{width:100%;display:block;background:#142f32;border-radius:7px;margin-bottom:8px}#silhouette .dossier>*{min-width:0}#silhouette input[type="range"]{accent-color:#076c5e}#silvalue{min-width:55px;text-align:right;font-weight:bold;font-variant-numeric:tabular-nums}.silcaption span{color:var(--muted)}@media(max-width:660px){.silpair{gap:6px}.silcaption{font-size:12px}.silcaption>*{display:block}.silframe{border-radius:5px}}
+</style>
+<header><div><div><small>MISTFORD　/　FIELD LAB　12</small><h1>雾渡关 · 俯视关卡验收台</h1></div><nav>
+<a href="#compare">同景对照</a><a href="Picking.html">点选与行动</a><a href="#routes">路线</a><a href="#approach">选路前</a><a href="#compass">四向地标</a><a href="#sweepturn">逐度扫描</a><a href="#coverage">旋转压力</a><a href="#silhouette">人物轮廓</a><a href="#floor">楼层图</a><a href="#ecology">生态预览</a><a href="#maps">图解</a><a href="#records">原始记录</a></nav></div></header>
+<main>
+<noscript>浏览器需要允许本地 JavaScript。静态内容可查看同目录的视图、图解与 PDF 报告。</noscript>
+<section id="compare">
+<div class="bar"><h2>同景对照</h2><select id="pair" aria-label="场景对照"></select><button id="prev" title="上一个对照">上一组</button><button id="next" title="下一个对照">下一组</button></div>
+<p id="choice"></p>
+<div class="dossier">
+<div>
+<div id="stack"><div class="frame" id="frame">
+<div class="layer" id="right"><img id="rightimg" alt=""><svg id="rightsvg" aria-hidden="true"></svg></div>
+<div class="layer" id="left"><img id="leftimg" alt=""><svg id="leftsvg" aria-hidden="true"></svg></div>
+<div class="divider" id="divider"></div><span id="ltag" class="id"></span><span id="rtag" class="id"></span>
+</div></div>
+<div id="missing" hidden class="error">有图像未载入。请先将整个 ZIP 解压，保留 views 与 figures 文件夹。</div>
+<div class="range" id="slide"><button id="onlyleft">只看左图</button><input id="wipe" type="range" min="0" max="100" value="50" aria-label="左图宽度百分比"><output id="percent" for="wipe">50%</output><button id="onlyright">只看右图</button><button id="reset">居中</button></div>
+<div class="bar">
+<label><input type="checkbox" id="points" checked>探针</label>
+<label><input type="checkbox" id="hud">HUD 区</label>
+<label title="仅限已测的 O0 图"><input type="checkbox" id="rois">颜色与纹理窗</label>
+<label>对象 <select id="filter" aria-label="筛选探针对象"></select></label>
+<a id="openl" target="_blank" rel="noopener">左原图</a><a id="openr" target="_blank" rel="noopener">右原图</a>
+</div>
+<div id="legend"></div>
+<p class="secondary">拖动画面分界线或使用滑杆。取样窗只覆盖已测 O0 图。圆点表示几何采样，叉号表示受阻。指向标记可查看命中物。隐藏 HUD 图层不会改写已记录的遮挡判定。单图模式可查看未配对的角度与分屏。</p>
+</div>
+<aside>
+<div class="panel">
+<div class="eyebrow">VISIBILITY　/　V</div><h3>最终清晰点数</h3>
+<table class="data"><thead><tr><th>对象</th><th id="lname"></th><th id="rname"></th></tr></thead><tbody id="counts"></tbody></table>
+<p class="secondary">各图按自己的完整画幅统计。九点探针和 32 点危险边缘都只覆盖离散位置。空白表示该对象未测。</p>
+</div>
+<div class="panel">
+<div class="eyebrow">CAMERA NOTES</div><h3 id="shot"></h3><p id="config"></p><p id="blame"></p><p class="secondary" id="limits"></p>
+</div>
+</aside>
+</div>
+</section>
+<section id="routes">
+<div class="bar"><h2>同一画面，三种判断</h2>
+<label>角色<select id="agent" aria-label="通行角色"></select></label><label>目的地<select id="route" aria-label="目的路线"><option value="main">北门</option><option value="west">西祠</option><option value="east">东铺</option></select></label><label>暖色取样<select id="radius" aria-label="暖色窗口半径"><option>27</option><option selected>37</option><option>47</option></select>px</label>
+</div>
+<p class="secondary">下表跟随上方图组。R 从南侧入口出发，包含台阶与阻挡。V 取当前镜头的人物与门牌。G 仅从各版 O0 同机位的七个局部窗口比较，不随视角或目的地变化。</p>
+<div class="stats" id="routecards" aria-live="polite"></div>
+</section>
+<section id="approach">
+<div class="bar"><h2>在选择前看清门牌和来路</h2><label>实渲镜头<select id="arrival" aria-label="接近镜头"></select></label>
+<label><input type="checkbox" id="arrivalhud" checked>显示 HUD</label><label><input type="checkbox" id="arrivalmarks" checked>四个目标</label></div>
+<p class="secondary" id="arrivalnote"></p>
+<div class="dossier" style="margin-top:14px">
+<div>
+ <div style="position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px"><img style="width:100%;display:block" id="arrivalimg" alt=""><svg id="arrivalsvg" style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 1440 810"></svg></div>
+ <div class="bar"><a target="_blank" rel="noopener" id="openarrival">打开原图</a><div id="arrivaltally"></div></div>
+ <p class="secondary">HUD 为同一个假想遮挡区，开关只影响图层。数字为本帧四组九点的最终清晰数，颜色同上。探针计算忽略移动角色自身对其他探针的遮挡。</p>
+</div>
+<div>
+ <div class="panel">
+ <div class="eyebrow">SCREEN FIT　/　O0</div><h3>有哪些组合能同时放进画面</h3>
+ <div class="bar"><label>安全留白<select id="padding" aria-label="估算留白"><option>0</option><option selected>12</option><option>24</option></select>px</label></div>
+ <svg id="sweep" viewBox="0 0 306 206" style="width:100%;display:block" aria-label="不同宽度与前移量的可行集合"></svg>
+ <p id="sweepnote"></p>
+ <p class="secondary">绿格只查出画和 HUD。金圈为该档最小水平视宽，视宽相同时取较小前移。上方实景对照只渲染了中间档的候选。</p>
+ </div>
+ <div class="panel">
+ <h3>实体复核 · 12 px 候选</h3>
+ <div class="bar"><label>相机<select id="validation" aria-label="候选复核角度"></select></label></div>
+ <p id="refit"></p>
+ <p class="secondary">31 个前进位置 × 3 个横向偏移 × 4 个目标 × 9 点。这里统计不加额外留白时的最终清晰点。与上图的单帧分别阅读。</p>
+ </div>
+</div>
+</div>
+</section>
+<section id="compass">
+<div class="bar"><h2>转到门后，靠什么认出北门</h2>
+<label>实渲镜头<select id="cuepic" aria-label="四向地标实渲镜头"></select></label>
+<label>叠加<select id="cuefilter" aria-label="地标叠加"><option value="signal">门牌和同纹标记</option>
+<option value="ring">危险边界</option><option value="walker">人物</option><option value="neck">墩间地面</option>
+<option value="all">全部</option><option value="none">隐藏</option></select></label></div>
+<div class="dossier">
+<div>
+ <div style="position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px"><img style="width:100%;display:block" id="cueimg" alt=""><svg id="cuesvg" style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 1440 810"></svg></div>
+ <div class="bar"><a target="_blank" rel="noopener" id="opencrest">打开原图</a><div id="cuetally" aria-live="polite"></div></div>
+ <p id="cuecomment"></p><p class="secondary">绿色点可见，红色点受实体阻挡，紫色点被移动角色遮挡，黄色点落入 HUD，空白包括出画。圈内黑十字专指新增遮挡。可悬停查看原因。相机固定向世界北方前移 1.1 m，水平视宽 25.2 m。</p>
+</div>
+<div>
+ <div class="panel">
+  <div class="eyebrow">VISIBILITY　/　四向试验</div>
+  <h3>各组有多少机位能看到完整线索</h3>
+  <div class="bar"><label>复测组<select id="cueset" aria-label="地标复测组"></select></label></div>
+  <table class="data"><thead><tr><th>方案</th><th>全见</th><th>去角色</th><th>新增损失</th></tr></thead><tbody id="cuetable"></tbody></table>
+  <p id="cuedenom"></p><p id="cuefailures"></p><p class="secondary">全见指原牌或任一个新增纹章的九个点同时清晰。去角色仅移除角色对线索的遮挡。新增损失按人物 / 路面 / 危险边界的点次排列。不能将三列相减或视作玩家成功率。</p>
+ </div>
+ <div class="panel"><h3>观测范围</h3>
+ <p>表格可单独切换。左边的实渲图始终是标准组。正交与透视各有三种画幅参数，另有改变俯角、偏航与站位的两组复查。X0 是路口中心，N4、N6 位于其北 1 和 1.5 米。</p>
+ <p><a href="data/compass_summary.csv">分组结果</a>　<a href="data/compass_views.csv">逐机位明细</a>　<a href="data/compass_shots.csv">图上探针</a>　<a href="data/compass_failures.csv">贴面失败位置</a></p></div>
+</div>
+</div>
+</section>
+<section id="sweepturn">
+<div class="bar"><h2>八个方向都通过，中间仍可能漏看</h2>
+<label>站位<select id="turnsite" aria-label="旋转站位"></select></label>
+<label>投影<select id="turnproj"><option value="O">正交</option><option value="P">透视</option></select></label>
+<label>俯角<select id="turnpitch"><option>38</option><option selected>48</option><option>58</option></select>°</label>
+<label>间隔<select id="turnstep"><option>45</option><option>30</option><option>15</option><option>10</option><option>5</option><option>2</option><option>1</option></select>°</label>
+<label>起点<select id="turnoffset"></select>°</label></div>
+<p class="secondary">固定比较原牌加西墩贴面。下条中的黑点是当前间隔实际检查的位置，竖线是下方选中的角度。点击色带或用方向键查看该角度的实体遮挡。每个整数角只有一处数据，不能保证相邻度数之间也可见。</p>
+<div class="scroll"><svg id="turnband" viewBox="0 0 1280 148" style="display:block;min-width:680px;width:100%;cursor:crosshair" aria-label="旋转可见性与稀疏采样位置"></svg></div>
+<div class="range"><label for="turnangle">角度</label><input type="range" id="turnangle" min="0" max="359" step="1" value="186" style="flex:1;min-width:14px"><output id="turnvalue" for="turnangle"></output></div>
+<div class="stats"><article class="panel"><h3>参考组 · 逐度扫描</h3><strong id="turntruth"></strong><p id="turnrun"></p></article>
+<article class="panel"><h3>当前起点与间隔</h3><strong id="turnsparse"></strong><p id="turnbias"></p></article>
+<article class="panel"><h3>当前角度的九点计数</h3><strong id="turncounts"></strong><p id="turnwhy"></p></article></div>
+<p class="secondary" style="margin-top:10px">“漏报”特指参考组有不完整的方向，但当前稀疏取样全部通过。一次发现问题不意味着找全区间。原因后的数值为该标记九个探针中处于这一状态的数量。<a href="data/yaw_intervals.csv">跨零角区间表</a>　<a href="data/yaw_sampling.csv">起点敏感性</a>　<a href="data/yaw_sweep.csv">逐度结果</a></p>
+</section>
+<section id="coverage">
+<div class="bar"><h2>换个角度再查一次</h2><label>基础跟随镜头<select id="yaw" aria-label="跟随镜头"></select></label></div>
+<p class="secondary">下表固定比较 B、R、S、T。每列一个跟随站位，列号 0–13 为主路，14–16 为西路，17–19 为东路。数字为角色九点中的清晰数。使用 Tab 或指针查看坐标。</p>
+<div class="scroll" id="follow"></div>
+<p class="secondary" id="status" aria-live="polite"></p>
+<div class="stats" id="stress"></div>
+<p class="secondary" style="margin-top:10px">压力组使用八个半档偏航、两个俯角、三个横向偏移和二十个站位，每版 960 帧位。这里的帧位为采样相机，没有播放真实移动动画。T 已看过 S 的失败点。</p>
+</section>
+<section id="silhouette">
+ <div class="bar"><h2>九点都在，帽檐还在吗？</h2>
+ <label>主镜头 <select id="silview" aria-label="人物轮廓镜头"></select></label>
+ <label>实渲局部 <select id="silphoto"><option value="47">孔半径 47 cm</option><option value="94">原图</option></select></label>
+ <label><input id="sildots" type="checkbox" checked>九点</label>
+ </div>
+ <p class="secondary">左侧固定显示所选实渲图。右侧按人物本体与脚圈网格逐像素中心复算。K 版可拖动孔径，只有 47 和 94 cm 两档有对应实渲图。</p>
+ <div class="dossier" style="margin-top:14px">
+  <div>
+   <div class="silpair">
+    <div><div class="silframe"><img id="silimage" alt="实渲人物局部"></div><div class="silcaption"><b id="silcaption"></b><a id="siloriginal" target="_blank" rel="noopener">打开原图</a></div></div>
+    <div><div class="silframe"><svg id="silshape" role="img" aria-label="人物本体与脚圈可见区域"></svg></div><div class="silcaption"><b id="sillabel"></b><span>几何预测</span></div></div>
+   </div>
+   <div id="sildial"><div class="bar"><label style="flex:1;min-width:230px">剖切半径 <input id="silrange" type="range" min="0" max="120" value="47" step="1" style="min-width:80px;flex:1"> <output id="silvalue">47 cm</output></label>
+   <button id="sil047">47 cm</button><button id="sil094">94 cm</button><button id="sil100">100 cm</button></div>
+   <svg id="silchart" viewBox="0 0 900 144" role="img" aria-label="孔径变化时，九点、本体、脚圈清晰比例变化"></svg></div>
+   <p class="secondary">几何图的青色为可见本体，金色为可见脚圈，暗红为被挡区域。九点用白色或红色圆点表示。实渲有抗锯齿、间接光和滤波，像素中心分类不等于最终颜色。</p>
+  </div>
+  <aside>
+   <div class="panel"><div class="eyebrow">SILHOUETTE　/　几何覆盖</div><h3 id="siltop"></h3>
+   <table class="data"><thead><tr><th>目标</th><th>可见 / 总计</th><th>比例</th></tr></thead><tbody id="silvalues"></tbody></table>
+   <p id="silexplain"></p><p id="siltip" class="secondary"></p></div>
+   <div class="panel"><div class="eyebrow">BOUNDARY　/　实渲局部</div><h3>轮廓内外差</h3>
+   <table class="data"><thead><tr><th>间距</th><th>像素对</th><th>|ΔY|</th><th>|Δ(R−B)|</th></tr></thead><tbody id="silcontrast"></tbody></table>
+   <p class="secondary">数据跟随实渲图。取横竖轮廓内外像素对的线性亮度差、红减蓝差的绝对值中位数。空白为没有符合条件的点对。不能据此判定玩家是否认得出人物。</p></div>
+   <div class="panel"><h3>两处反例</h3><p>点按下方按钮，再观察实渲局部和几何图。</p>
+    <div class="bar" style="margin:8px 0 0"><button id="sildemo1">K 版小孔</button><button id="sildemo2">茶铺檐下</button></div>
+    <p><a href="data/silhouette.csv">本体与脚圈</a>　<a href="data/aperture_curve.csv">孔径曲线</a>　<a href="data/silhouette_contrast.csv">轮廓色差</a>　<a href="data/aperture_pixels.csv">实渲复核</a></p>
+   </div>
+  </aside>
+ </div>
+</section>
+<section id="floor">
+<div class="bar"><h2>一处坐标，三层目的地</h2><label>从<select id="origin" aria-label="室内起点"></select></label><button id="swap">往返互换</button><label>到<select id="destination" aria-label="室内目的地"></select></label></div>
+<p class="secondary">独立的室内逻辑夹具。前场、楼台、地窖的 XY 都是 (8.8, 0)。切换门、楼梯和钥匙，观察有向路径。起点可以位于上层。地面单向落点没有反向跃升能力。</p>
+<div class="bar">
+<label><input type="checkbox" id="door">前门打开</label>
+<label><input type="checkbox" id="stairs">楼梯开放</label>
+<label><input type="checkbox" id="key">取得钥匙</label>
+<label>小地图旋转<select id="mapyaw" aria-label="局部地图偏航"></select></label>
+</div>
+<div class="stats" id="floormaps"></div>
+<div class="panel" style="margin-top:13px" aria-live="polite"><h3 id="resultpath"></h3><p id="resultwhy"></p>
+<p class="secondary">蓝绿为可达，灰色为不可达，金色外圈为目的地。图内数字可在下方对照。边缘三角为当前窗口外的方向标记，只保留在前场层。不要用经夹持的图标坐标直接寻路。</p></div>
+</section>
+<section id="ecology">
+<div class="bar"><h2>生态与手摆覆盖</h2><label>环境<select id="biome" aria-label="生态"><option value="mist">晨雾</option><option value="drought">干季</option><option value="rain">雨季</option></select></label>
+<label>种子<select id="seed" aria-label="预览种子"></select></label>
+<button id="commit">应用预览</button><button id="undo">撤销</button><button id="redo">重做</button></div>
+<p class="secondary">选择 384 份经筛选的放置清单之一，查看与当前清单的差异。固定 m0，强制 v2，禁用 v0。切换生态只换资产选择。所有操作只在本页内存生效，刷新回到晨雾 17。</p>
+<div class="dossier" style="margin-top:14px"><div class="panel"><svg id="pcgmap" viewBox="0 0 680 520" style="display:block;width:100%;max-height:58vh" aria-label="平面候选区，非实际三维重建"></svg><p class="secondary">方形为选中，圆形为未用，朱红叉为安全检查拒绝，m_seam 的叉号以引线错开，金色为主标志与强制或固定项。点划线圈表示新增或换件，深灰为手工禁用。指向查看原因。</p></div>
+<div class="panel"><div class="eyebrow">PREVIEW　/　IN MEMORY</div><h3 id="summaryplan"></h3><p id="diff" aria-live="polite"></p><table class="data" style="margin-top:8px"><thead><tr><th>槽位</th><th>资产键</th><th>处理</th></tr></thead><tbody id="items"></tbody></table><p class="secondary">地标、路口与可走面在各套方案保持一致。预览不会改写顶端的 Blender 图片，也不代表已通过 UE 事务验证。</p></div>
+</div>
+</section>
+<section id="maps">
+<div class="bar"><h2>从平面到遮挡</h2><select id="diagram" aria-label="图解选择"></select><a id="openfig" target="_blank" rel="noopener">打开矢量原图</a></div>
+<img id="figure" alt="">
+</section>
+<section id="records">
+<h2>原始记录与证据</h2>
+<div class="links">
+<a href="data/pointer_cases.csv">点选与行动</a><a href="Mistford.blend" download>可编辑模型</a><a href="data/approach_summary.csv">接近路口</a><a href="data/framing_search.csv">画幅参数扫描</a><a href="data/framing_summary.csv">候选实测</a><a href="data/review_cases.json">33 个视图诊断</a><a href="data/floor_combinations.csv">楼层全组合</a><a href="data/seed_sweep.csv">生态变体</a><a href="data/traversal.csv">通行结果</a><a href="data/visibility.csv">逐镜头汇总</a><a href="data/screen_samples.csv">静态像素</a><a href="data/follow_samples.csv">跟随像素</a><a href="data/stress_views.csv">偏移复测</a><a href="data/ring_rays.csv">危险边缘</a>
+<a href="data/art_windows.csv">色彩窗口</a><a href="data/art_edges.csv">地面纹理</a><a href="data/combat_track.csv">战斗时序</a><a href="data/contract_tests.csv">布局测试</a><a href="../topdown-art-direction/references/Sources.csv">资料索引</a><a href="report/Mistford.pdf">图文报告</a></div>
+<p class="foot">研究夹具 · 原创几何与 Blender 渲染 · 使用本地相对路径 · 仅作方法验证。无 Unreal 实机、无商用游戏资产、无玩家人测。详细假设与适用范围见各技能的 references 目录。</p>
+</section>
+</main>
+<script id="records-json" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const d=JSON.parse(document.getElementById('records-json').textContent);
+const $=id=>document.getElementById(id);
+const pairs=[
+['A_O0','B_O0','原始与调整 · 固定正视','A 同时含临时棚、窄墩、碎纹和竞争灯组。B 并行调整四项。先看整体，再用其他组隔离主因。'],
+['A_O45','B_O45','原始与调整 · 旋转 45°','转动后观察北门、桥与竹墙在屏幕上的关系。可用同一组探针比较。'],
+['A_P0','B_P0','原始与调整 · 透视','镜头指向不变，透视会改变前景与远处的像素比例。'],
+['W_O0','B_O0','体块与着色 · 固定正视','W 保留基础体块与光照，不参加九点和通行计算。检查路口占地、平台和主去向。'],
+['W_O45','B_O45','体块与着色 · 旋转 45°','观察地标转为侧影时的识别线索。白盒只用于设计复核。'],
+['B_O0','C_O0','低棚 · 可走但看不见','只加高悬棚。对照角色、危险边与门牌，切换下方的通行角色来检查路线。'],
+['B_O45','C_O45','低棚 · 换到侧视','斜视时哪些位置从棚边露出，哪些仍受阻？隐藏标记可看实际渲染。'],
+['C_O0','K_O0','只给人物开孔','K 只在角色屏幕半径内跳过棚。九个角色点恢复后，检查危险边缘。'],
+['C_O45','K_O45','只给人物开孔 · 侧视','同一遮挡规则在斜向镜头复测。对照棚边和未处理目标。'],
+['K_O0','Q_O0','人物和危险分别开孔','Q 为危险区增加独立窗口。32 个边缘点对应预警半径 0.84 m，物理伤害时序另查。'],
+['B_O0','E_O0','明亮门楼 · 视觉与碰撞相反','E 只给路口增加不可见的路径阻挡。两幅图应相同。下方选择侦察员与北门，检查 R。'],
+['D_O0','B_O0','无棚情况下的整组调整','D 保留窄墩、碎纹和灯组，移走遮棚。用于确认角色重新可见之后的剩余问题。'],
+['F_O0','B_O0','碎纹 · 地面高频','F 只增加地面碎片。核对入口、广场和落脚窗的边缘变化，再决定保留多少叙事痕迹。'],
+['G_O0','B_O0','竞争灯组 · 暖色分布','G 额外加入六组完整灯具。该对照同时改变灯具轮廓和发光部件，不能拆出灯光单因素。'],
+['B_Walk12','R_Walk12','穿门 · 角色与徽记','在门后跟随。局部开孔可同时移走徽记。检查被救回与被切掉的对象。'],
+['B_Walk12Yaw','R_Walk12Yaw','门后横看 · 第一层遮挡','视角转向侧面。只切门楼无法解决竹叶。'],
+['R_Walk12Yaw','S_Walk12Yaw','门后横看 · 第二层遮挡','再准许屏幕小范围内的竹子和旗帜剖切。留意二次遮挡。'],
+['S_Walk16','T_Walk16','反看西祠 · 屋顶','站位 16。加入祠与茶铺的建筑组后，检查小范围破面是否破坏剪影。'],
+['S_Walk19','T_Walk19','反看东铺 · 屋顶','站位 19。同一策略用于东侧屋顶，点击仍需引擎验证。'],
+['B_O0','B_P0','正交与透视 · 同焦点','只在焦点处匹配像素尺度。远近两端的像素不可直接相减。'],
+['B_O0','B_Near','基础与近景','正交视宽从 30.2 m 收到 19.2 m。检查两侧支路和 HUD 遮挡。'],
+['B_Low','B_Top','俯角 34° 与 78°','低视角的正面信息和高视角的平面信息分开评审。'],
+['B_O0','B_O180','朝北与朝南','转到门背后，检查徽记正面是否仍朝向相机。']
+];
+const singleNote='此处展示一张原始视图。切换到双图可用滑杆比较。';
+Object.keys(d.views).forEach(key=>pairs.push([key,null,'单图 · '+key,singleNote]));
+const probes={hero:'角色',walker:'跟随角色',sun:'门牌',threat:'危险面',ring:'危险边',neck:'北侧夹口',bridge:'西桥',chest:'宝箱',east:'东路',south:'南路'};
+const colors={clear:'#40f6ca',solid:'#ff674a',hud:'#ffce47',back:'#bab1ff',masked:'#ff80db',clip:'#a6b3ad'};
+const captions={clear:'清晰',solid:'实体',hud:'界面',back:'背向',masked:'被剖切',clip:'出画'};
+const cast={runner:'轻装',scout:'侦察员',porter:'挑夫',cart:'手车'};
+const diagrams={plan:'十字路口与地标',sections:'主路净宽',rays:'低棚视线剖面',boundary:'危险边缘',heat:'跟随镜头覆盖',floors:'同位置的楼层',placement:'程序化过滤',yawband:'旋转盲区'};
+const select=(id,obj)=>Object.entries(obj).forEach(([key,label])=>$(id).add(new Option(label,key)));
+select('pair',Object.fromEntries(pairs.map((p,i)=>[i,(i+1).toString().padStart(2,'0')+'  '+p[2]])));
+select('agent',cast);$('agent').value='scout';
+select('yaw',Object.fromEntries(['O0','O45','O90','O135','O180','O225','O270','O315','Top','P0'].map(k=>[k,k])));
+select('diagram',diagrams);
+$('legend').innerHTML=Object.entries(captions).map(([key,lab])=>'<span><i class="dot" style="background:'+colors[key]+'"></i>'+lab+'</span>').join('');
+const current=()=>pairs[+$('pair').value];
+const meta=k=>{const [v,p]=k.split('_');return {v,p,...d.camera,yaw:0,...d.poses[p]}};
+const available=key=>Object.keys(d.views[key]||{});
+const count=(key,target)=>{const pts=(d.views[key]||{})[target];return pts?[pts.filter(p=>p[2]==='clear').length,pts.length]:null};
+function quality(pair){
+ if(!pair)return '—';
+ const [x,n]=pair;
+ return '<b class="'+(x===n?'good':x===0?'bad':'')+'">'+x+' / '+n+'</b>';
+}
+function options(){
+ const [l,r]=current(),old=$('filter').value;
+ $('filter').innerHTML='';
+ const targets=[...new Set([...available(l),...available(r)])];
+ select('filter',{all:'全部',...Object.fromEntries(targets.map(t=>[t,probes[t]]))});
+ $('filter').value=targets.includes(old)?old:'all';
+ $('counts').innerHTML=targets.map(t=>'<tr><td>'+probes[t]+'</td><td>'+quality(count(l,t))+'</td><td>'+(r?quality(count(r,t)):'')+'</td></tr>').join('');
+ if(!targets.length)$('counts').innerHTML='<tr><td colspan="3">体块图不参加量测</td></tr>';
+ $('lname').textContent=l;$('rname').textContent=r||'';
+}
+function overlay(key,side){
+ if(!key)return;
+ const svg=$(side+'svg'),[w,h]=meta(key).resolution;
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ let markup='';
+ if($('hud').checked){
+  for(const [label,[x1,y1,x2,y2]] of Object.entries(d.camera.hud)){
+   markup+='<rect x="'+x1*w+'" y="'+y1*h+'" width="'+(x2-x1)*w+'" height="'+(y2-y1)*h+'" fill="#142c33" fill-opacity=".69" stroke="#ffc260" stroke-width="2"/><text x="'+(x1*w+4)+'" y="'+(y1*h+22)+'" font-size="15" fill="#ffe8b7">'+label+'</text>';
+  }
+ }
+ if($('rois').checked&&meta(key).p==='O0'){
+  for(const a of d.windows.filter(a=>a.variant===meta(key).v&&a.r_px===$('radius').value)){
+   markup+='<circle class="window" cx="'+a.px+'" cy="'+a.py+'" r="'+a.r_px+'" fill="#ffc26010" stroke="#ffcc61" stroke-width="3"><title>'+a.window+' · 暖色量 '+a.warm+'</title></circle>';
+  }
+  for(const e of d.edges.filter(e=>e.variant===meta(key).v)){
+   markup+='<rect class="region" x="'+e.l+'" y="'+e.t+'" width="'+(e.r-e.l)+'" height="'+(e.b-e.t)+'" fill="#fff3" stroke="#fff" stroke-width="2" stroke-dasharray="5 3" style="pointer-events:auto"><title>'+e.roi+' · 平均边缘 '+e.mean_edge+'</title></rect>';
+  }
+ }
+ if($('points').checked)for(const [t,pts] of Object.entries(d.views[key])){
+  if($('filter').value!=='all' && $('filter').value!==t)continue;
+  pts.forEach(([x,y,s,hit,cut],i)=>{
+   if(s==='clip')return;
+   let title='<title>'+probes[t]+' #'+(i+1)+' · '+captions[s]+(hit?' / '+hit:'')+(cut?' · 已剖切 '+cut:'')+'</title>';
+   let r=t==='ring'?2.7:4.4;
+   if(s==='clear')markup+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="#102f31" stroke-width="1.3" fill="'+colors[s]+'">'+title+'</circle>';
+   else{
+    let path='M'+(x-r)+' '+(y-r)+'l'+2*r+' '+2*r+'m0 '+(-2*r)+'l'+(-2*r)+' '+2*r;
+    markup+='<path d="'+path+'" stroke="#072525" stroke-width="5"/><path d="'+path+'" stroke="'+colors[s]+'" stroke-width="2.6">'+title+'</path>';
+   }
+  });
+ }
+ svg.innerHTML=markup;
+}
+function rebuild(){
+ const [l,r,note,desc]=current();
+ $('choice').textContent=desc;
+ const single=!r;
+ $('missing').hidden=true;
+ for(const [side,key,id,open] of [['left',l,'ltag','openl'],['right',r,'rtag','openr']]){
+  $(side).style.display=key?'block':'none';
+  $(open).style.display=key?'inline':'none';
+  if(!key)continue;
+  let img=$(side+'img');
+  img.onerror=()=>$('missing').hidden=false;
+  img.src='views/'+key+'.png';img.alt=key+'，'+note;
+  $(open).href=img.src;
+  $(id).textContent=key;
+ }
+ $('openl').textContent=single?'原始图':'左原图';
+ $('slide').style.display=single?'none':'flex';
+ const [w,h]=meta(l).resolution;
+ $('frame').style.aspectRatio=w+'/'+h;
+ $('frame').style.width='min(100%, '+(w/h*64.5)+'vh)';
+ $('shot').textContent=note;
+ $('config').textContent=[l,r].filter(Boolean).map(k=>{
+   const m=meta(k);return k+' · '+(m.perspective?'透视':'正交')+' · 偏航 '+m.yaw+'° · 俯角 '+m.pitch+'° · '+m.width+' m · '+m.resolution.join(' × ');
+ }).join(' / ');
+ $('limits').textContent='夹具视锥的水平宽度取焦点处。W 为体块稿。';
+ options();refresh();drawRoutes();wipe();
+}
+function refresh(){
+ const [l,r]=current();
+ overlay(l,'left');overlay(r,'right');
+ $('blame').textContent=[l,r].filter(Boolean).map(key=>{
+   let tally={};
+   for(const [obj,pts] of Object.entries(d.views[key])){
+    if($('filter').value!=='all'&&$('filter').value!==obj)continue;
+    pts.forEach(p=>{if(p[2]!=='clear'){let h=p[3]||captions[p[2]];tally[h]=(tally[h]||0)+1}});
+   }
+   let hits=Object.entries(tally).map(([h,n])=>h+' × '+n);
+   return key+' 受阻点　'+(hits.join('，')||(available(key).length?'无':'未测'));
+ }).join(' / ');
+}
+function wipe(){
+ const [,r]=current(),x=r?+$('wipe').value:100;
+ $('left').style.clipPath='inset(0 '+(100-x)+'% 0 0)';
+ $('divider').style.left=x+'%';
+ $('divider').style.display=x===0||x===100?'none':'block';
+ $('ltag').hidden=x<12;$('rtag').hidden=x>88;
+ $('percent').textContent=x+'%';
+}
+function drawRoutes(){
+ const [l,r]=current(),agent=$('agent').value,route=$('route').value,profile=d.profiles[agent];
+ let keys=[l,r].filter(Boolean);
+ const lines=fn=>keys.map(k=>'<p><b>'+k+'</b>　'+fn(k)+'</p>').join('');
+ const card=(id,title,rows,body)=>'<article class="panel"><h3><span class="label">'+id+'</span>'+title+'</h3>'+rows+'<p class="secondary">'+body+'</p></article>';
+ $('routecards').innerHTML=card('R','目的地可达',lines(k=>{
+  let row=d.routes[meta(k).v+'_'+agent+'_'+route];
+  if(!row)return '未测';
+  return (row[0]?'<b class="good">通</b>':'<b class="bad">断</b>')+' · 最窄 '+row[1].toFixed(2)+' m';
+ }),cast[agent]+'直径 '+(profile.radius*2).toFixed(2)+' m，最大单级 '+profile.step.toFixed(2)+' m。净宽取该支路的截面，连通仍从南入口起算。')
+ +card('V','相机清晰点',lines(k=>'人 '+quality(count(k,'hero')||count(k,'walker'))+' · 牌 '+quality(count(k,'sun'))),'背向、出画、被剖切的门牌都不能当成完整提示。')
+ +card('G','暖色窗口份额',lines(k=>{
+  const m=d.proxy.find(x=>x.variant===meta(k).v&&x.r_px===$('radius').value);
+  return m?'<b>'+ (100*Number(m.gate_fraction)).toFixed(1)+'%</b> · O0':'未测';
+ }),'按七个固定圆窗中北门暖色量的占比计算。它无法证明玩家的注视或决策。');
+}
+function drawTrack(){
+ const p=$('yaw').value;
+ const wrap=(v,s)=>'<div class="track"><b>'+v+'</b>'+s.join('')+'</div>';
+ const tracks=['B','R','S','T'];
+ $('follow').innerHTML=wrap('站',d.stations.map((xy,i)=>'<span>'+i+'</span>'))+tracks.map(v=>wrap(v,d.follow[v+'_'+p].map((n,i)=>{
+  const hint=v+' / '+p+' · 站 '+i+'，地面坐标 ('+d.stations[i].join(', ')+') m · 清晰 '+n+'/9';
+  return '<span tabindex="0" class="cell '+(n===9?'all':n===0?'none':'partial')+'" title="'+hint+'" aria-label="'+hint+'">'+n+'</span>';
+ }))).join('');
+ $('follow').querySelectorAll('.cell').forEach(cell=>{
+  cell.onfocus=cell.onmouseenter=()=>$('status').textContent=cell.title;
+ });
+ $('status').textContent='青绿为全清晰，橙黄为部分受阻，朱红为全部受阻。B 基础，R 门楼，S 加竹与旗，T 加两处建筑。';
+ $('stress').innerHTML=['B','S','T'].map(v=>{
+  const [n,hidden,clear,total,imperfect]=d.stress[v];
+  return '<article class="panel"><span class="label">'+v+'</span>偏移复测<strong>'+clear+' / '+total+' 点清晰</strong><p>'+n+' 个机位中，全部遮挡 '+hidden+' 个，部分遮挡 '+(imperfect-hidden)+' 个。</p></article>';
+ }).join('');
+}
+function drawDiagram(){
+ const k=$('diagram').value;
+ $('figure').src='figures/'+k+'.svg';$('figure').alt=diagrams[k];$('openfig').href=$('figure').src;
+}
+$('pair').onchange=()=>{$('wipe').value=50;rebuild()};
+for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>{$('pair').value=(+$('pair').value+delta+pairs.length)%pairs.length;$('pair').onchange()};
+for(const id of ['points','hud','filter','rois'])$(id).onchange=refresh;
+$('wipe').oninput=wipe;
+$('divider').onpointerdown=e=>{e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId)};
+$('divider').onpointermove=e=>{
+ if(!e.currentTarget.hasPointerCapture(e.pointerId))return;
+ let box=$('frame').getBoundingClientRect();
+ $('wipe').value=Math.max(0,Math.min(100,Math.round(100*(e.clientX-box.left)/box.width)));
+ wipe();
+};
+for(const [id,x] of [['onlyleft',100],['onlyright',0],['reset',50]])$(id).onclick=()=>{$('wipe').value=x;wipe()};
+for(const id of ['route','agent','radius'])$(id).onchange=()=>{drawRoutes();refresh()};
+$('yaw').onchange=drawTrack;$('diagram').onchange=drawDiagram;
+const approaches={
+ fixed:'接近 · 居中 17.2 m',
+ lead:'接近 · 前移 3.8 m',
+ wide:'接近 · 拉宽至 26 m',
+ blend:'接近 · 24 m ＋ 前移 2.2 m',
+ fit:'接近 · 25.2 m ＋ 前移 1.1 m',
+ blend_fork:'路口 · 24 m ＋ 前移 2.2 m',
+ fit_fork:'路口 · 25.2 m ＋ 前移 1.1 m'
+};
+select('arrival',approaches);
+select('validation',{O0:'正交 0°',O45:'正交 45°',O90:'正交 90°',O180:'正交 180°',P0:'透视 0°'});
+function arrival(){
+ let k=$('arrival').value,pts=d.guide[k],layer='';
+ $('arrivalnote').textContent=(k.endsWith('_fork')?'站位 5，正处路口。':'站位 4，沿南路距选择点 1.5 m。')+'比较 7 帧同场景实渲。前移量沿世界北向测量。';
+ $('arrivalimg').src='guidance/B_'+k+'.png';$('arrivalimg').alt=approaches[k];
+ $('openarrival').href=$('arrivalimg').src;
+ if($('arrivalhud').checked)for(const [name,[x,y,u,v]] of Object.entries(d.camera.hud)){
+  layer+='<rect x="'+x*1440+'" y="'+y*810+'" width="'+(u-x)*1440+'" height="'+(v-y)*810+'" fill="#142c33ab" stroke="#ffc260" stroke-width="2"/><text x="'+(x*1440+5)+'" y="'+(y*810+24)+'" fill="white" font-size="16">'+name+'</text>';
+ }
+ if($('arrivalmarks').checked)for(const [t,x,y,s] of pts){
+  layer+='<circle cx="'+x+'" cy="'+y+'" r="5.5" stroke="#103434" stroke-width="1.5" fill="'+colors[s]+'"><title>'+probes[t]+' · '+captions[s]+'</title></circle>';
+ }
+ $('arrivalsvg').innerHTML=layer;
+ $('arrivaltally').innerHTML=['walker','sun','south','threat'].map(t=>probes[t]+' '+quality([pts.filter(p=>p[0]===t&&p[3]==='clear').length,9])).join('　');
+}
+function sweep(){
+ const pad=$('padding').value,[w,l,n,bins]=d.sweeps[pad];
+ const x=w=>39+(w-17.2)*23.5,y=l=>163-l*38;
+ let s='<rect x="36" y="8" width="260" height="158" fill="#efe9d9"/>';
+ for(const [ww,ll] of bins)s+='<rect x="'+(x(ww)-2.25)+'" y="'+(y(ll)-1.8)+'" width="4.5" height="3.6" fill="#19786d"><title>宽 '+ww+' m · 前移 '+ll+' m</title></rect>';
+ for(const z of [0,1,2,3,4])s+='<text x="28" y="'+(y(z)+4)+'" text-anchor="end" font-size="11" fill="#245657">'+z+'</text>';
+ for(const z of [17.2,20,22,24,26,28])s+='<text x="'+x(z)+'" y="181" text-anchor="middle" font-size="11" fill="#245657">'+z+'</text>';
+ s+='<circle cx="'+x(+w)+'" cy="'+y(+l)+'" r="5" fill="none" stroke="#da7921" stroke-width="3"/><text x="163" y="202" fill="#245657" text-anchor="middle" font-size="12">水平视宽 m</text><text x="11" y="88" transform="rotate(-90 11 88)" text-anchor="middle" font-size="12" fill="#245657">前移 m</text>';
+ $('sweep').innerHTML=s;
+ $('sweepnote').textContent=n+' / 2255 组可行。所选宽 '+w+' m，前移 '+l+' m。';
+}
+function refit(){
+ const parts=['blend','fit'].map(conf=>{
+  const n=d.framings.filter(q=>q.config===conf&&q.pose===$('validation').value);
+  const sum=key=>n.reduce((s,x)=>s+Number(x[key]),0);
+  return (conf==='blend'?'24 m 原案　':'25.2 m 候选　')+quality([sum('clear'),sum('samples')]);
+ });
+ $('refit').innerHTML=parts.join('<br>');
+}
+for(const id of ['arrival','arrivalhud','arrivalmarks'])$(id).onchange=arrival;
+$('padding').onchange=sweep;$('validation').onchange=refit;
+arrival();sweep();refit();
+// The miniature uses declared floor IDs. Screen-space overlap never creates a link.
+const names={tea:'前场',counter:'柜台',landing:'楼梯口',balcony:'楼台',stash:'地窖',escape:'落点'};
+const groups={yard:'前场层',loft:'楼上层',cellar:'地窖层'};
+const order=Object.keys(names);
+const floorOf=id=>d.anchors.find(a=>a.id===id).floor;
+const places=Object.fromEntries(order.map((id,i)=>[id,(i+1)+' · '+names[id]]));
+select('origin',places);select('destination',places);$('destination').value='balcony';
+for(const y of [0,35,90,180,270])$('mapyaw').add(new Option(y+'°',y));
+function routeGraph(mask,start){
+ const open=new Set(['unlatched','stairs_open','key'].filter((s,i)=>(mask & (1<<i))!==0));
+ const adj=Object.fromEntries(order.map(n=>[n,[]]));
+ let locked=[];
+ for(const e of d.links){
+   if(e.state&&!open.has(e.state)){locked.push(e);continue}
+   adj[e.a].push(e.b);if(e.bidir)adj[e.b].push(e.a);
+ }
+ const paths={[start]:[start]},todo=[start];
+ while(todo.length){
+   const a=todo.shift();
+   for(const b of adj[a])if(!paths[b]){paths[b]=paths[a].concat(b);todo.push(b)}
+ }
+ return {paths,locked};
+}
+const graphCheck=()=>d.truth.filter(([mask,a,b,reachable])=>Number(Boolean(routeGraph(mask,a).paths[b]))!==reachable);
+function drawFloor(){
+ const [a,b]=[$('origin').value,$('destination').value];
+ const mask=Number($('door').checked)+2*Number($('stairs').checked)+4*Number($('key').checked);
+ const {paths,locked}=routeGraph(mask,a);
+ const path=paths[b];
+ const currentYaw=$('mapyaw').value;
+ let label=path?path.map(id=>names[id]).join(' → '):names[a]+' ↛ '+names[b];
+ const l={door:'前门锁闭',stair:'楼梯未开放',hatch:'缺少钥匙'};
+ $('resultpath').textContent=(path?'可达　':'不可达　')+label;
+ $('resultpath').className=path?'good':'bad';
+ const frontier=locked.filter(e=>!!paths[e.a]!==!!paths[e.b]).map(e=>l[e.id]);
+ $('resultwhy').textContent='起点 '+floorOf(a)+'/'+a+'　目的地 '+floorOf(b)+'/'+b+'　'+(path?'最少 '+(path.length-1)+' 条显式边。':'从当前可达区跨出的条件边有阻断。'+frontier.join('、')+'。');
+ $('floormaps').innerHTML=Object.entries(groups).map(([floor,title])=>{
+  const items=d.mini.filter(r=>r.yaw===currentYaw&&r.floor===floor);
+  const coords=id=>items.find(x=>x.anchor===id);
+  let grid='';
+  for(let i=14;i<298;i+=20)grid+='<path d="M'+i+' 14v202" stroke="#d9ddcd" stroke-width=".7"/>';
+  for(let i=15;i<216;i+=20)grid+='<path d="M12 '+i+'h284" stroke="#d9ddcd" stroke-width=".7"/>';
+  for(const e of d.links)if(coords(e.a)&&coords(e.b)){
+    const l=coords(e.a),r=coords(e.b),off=locked.includes(e);
+    grid+='<line x1="'+l.px+'" y1="'+l.py+'" x2="'+r.px+'" y2="'+r.py+'" stroke="'+(off?'#b13d2a':'#498278')+'" stroke-width="3" '+(off?'stroke-dasharray="4 3"':'')+'/>';
+  }
+  let icons=items.map(it=>{
+   const id=it.anchor,x=Number(it.icon_x),y=Number(it.icon_y);
+   if(+it.off_map){
+    let angle=Math.atan2(Number(it.py)-115,Number(it.px)-154)*180/Math.PI;
+    const caption=id==='far_west'?'西祠':'来路';
+    return '<g><path transform="translate('+x+' '+y+') rotate('+angle+')" d="M8 0l-14 -6v12Z" fill="#8b4d28"/><text text-anchor="middle" x="'+(154+.77*(x-154))+'" y="'+(115+.77*(y-115)+4)+'" font-size="10" fill="#834723">'+caption+'</text></g>';
+   }
+   let edge=id===b?'#c97e21':id===a?'#103434':'#fff';
+   return '<g><title>'+floor+'/'+id+'　x='+it.x+' y='+it.y+'</title><circle cx="'+x+'" cy="'+y+'" r="10.5" fill="'+(paths[id]?'#147265':'#747e78')+'" stroke="'+edge+'" stroke-width="3"/><text x="'+x+'" y="'+(y+4)+'" font-size="12" font-weight="bold" fill="white" text-anchor="middle">'+(order.indexOf(id)+1)+'</text></g>';
+  }).join('');
+  return '<div class="panel"><h3>'+title+' · '+floor+'</h3><svg viewBox="0 0 308 230" style="width:100%;max-height:265px;display:block" aria-label="'+title+'"><rect x="12" y="14" width="284" height="202" rx="5" stroke="#637a69" fill="#eeefdc"/>'+grid+icons+'</svg><p>'+items.filter(r=>+r.off_map===0).map(r=>places[r.anchor]).join('　')+'</p></div>';
+ }).join('');
+}
+for(const i of ['origin','destination','door','stairs','key','mapyaw'])$(i).onchange=drawFloor;
+$('swap').onclick=()=>{let a=$('origin').value;$('origin').value=$('destination').value;$('destination').value=a;drawFloor()};
+if(graphCheck().length)throw Error('楼层图与离线测试数据不符');
+drawFloor();
+// Prevalidated placements. Undo tracks the selected plan and never writes a file.
+for(let n=0;n<128;n++)$('seed').add(new Option(n,n));
+$('seed').value='17';
+const previewKey=()=>$('biome').value+'-'+$('seed').value;
+let committed='mist-17',rev=0;
+const undoList=[],redoList=[];
+const difference=(a,b)=>({add:Object.keys(b).filter(k=>!a[k]),remove:Object.keys(a).filter(k=>!b[k]),
+ replace:Object.keys(b).filter(k=>a[k]&&b[k]!==a[k])});
+function drawPCG(){
+ const candidate=previewKey(),assets=d.assets[candidate],base=d.assets[committed];
+ const {add,remove,replace}=difference(base,assets);
+ const colors={mist:'#18766a',drought:'#b8752e',rain:'#456983'};
+ const x=v=>340+v*22,y=v=>260-v*22;
+ const cd=colors[$('biome').value];
+ let drawing='<rect x="0" y="0" width="680" height="520" fill="#e6ebdc" rx="6"/><rect x="164" y="0" width="70" height="520" fill="#87b4ab" rx="4"/>';
+ for(const [name,[x0,y0,x1,y1]] of Object.entries(d.walk)){
+  drawing+='<rect x="'+x(x0)+'" y="'+y(y1)+'" width="'+(x1-x0)*22+'" height="'+(y1-y0)*22+'" fill="'+(name==='island'?'#dee2cc':'#fff5d8')+'"/>';
+ }
+ drawing+='<path d="M340 488V19M103 260H546" stroke="#c4a875" stroke-width="2" stroke-dasharray="6 5" fill="none"/>';
+ for(const s of d.mask){
+  const k=s.id,xx=x(+s.x),yy=y(+s.y);
+  const denied=!['ok','authored_anchor'].includes(s.verdict),locked=['gate','v2','m0'].includes(k),selected=!!assets[k];
+  const title=k+' · '+(assets[k]||s.verdict);
+  drawing+='<g transform="translate('+xx+' '+yy+')"><title>'+title+'</title>';
+  if(k==='m_seam')drawing+='<line x1="1" y1="0" x2="13" y2="-19" stroke="#b53f22" stroke-width="1.6"/><g transform="translate(13,-19)">';
+  if(denied)drawing+='<path d="M-7 -7L7 7M-7 7L7 -7" stroke="#b53f22" stroke-width="4"/>';
+  else if(selected)drawing+='<rect x="-9" y="-9" width="18" height="18" rx="3" fill="'+(locked?'#db932c':cd)+'" stroke="#fff" stroke-width="2"/>';
+  else drawing+='<circle r="6.5" fill="'+(k==='v0'?'#444':'#fff')+'" stroke="#416160" stroke-width="2"/>';
+  if(add.includes(k)||replace.includes(k))drawing+='<circle r="15" fill="none" stroke="#213a37" stroke-width="2" stroke-dasharray="5 3"/>';
+  if(k==='m_seam')drawing+='</g>';
+  const right=['m_seam','m2','m4','m6','m9','trunk'].includes(k);
+  drawing+='<text x="'+(k==='m_seam'?24:right?13:-13)+'" y="'+(k==='m_seam'?-21:k==='m9'?-9:k==='v4'?8:5)+'" font-weight="600" font-size="13" text-anchor="'+(right?'start':'end')+'" fill="#123334">'+k+'</text></g>';
+ }
+ drawing+='<text x="25" y="35" fill="#28544e" font-size="16" font-weight="bold">N ↑</text><path d="M30 485h110m-110 -5v10m110 -10v10" fill="none" stroke="#28544e" stroke-width="2"/><text x="75" y="477" font-size="14" fill="#28544e">5 m</text>';
+ $('pcgmap').innerHTML=drawing;
+ $('summaryplan').textContent='当前 '+committed+' · 修订 '+rev;
+ $('summaryplan').dataset.current=committed;
+ $('diff').textContent='预览 '+candidate+'。新增 '+(add.join('、')||'无')+'，移除 '+(remove.join('、')||'无')+'，换件 '+(replace.join('、')||'无')+'。';
+ $('items').innerHTML=Object.entries(assets).map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td><td>'+(add.includes(k)?'新增':replace.includes(k)?'换件':k==='m0'?'固定':k==='v2'?'强制':'保留')+'</td></tr>').join('');
+ $('commit').disabled=committed===candidate;
+ $('undo').disabled=!undoList.length;
+ $('redo').disabled=!redoList.length;
+}
+$('commit').onclick=()=>{undoList.push(committed);committed=previewKey();redoList.length=0;rev++;drawPCG()};
+function historyStep(from,to){
+ if(from.length){to.push(committed);committed=from.pop();rev++;const [biome,n]=committed.split('-');$('biome').value=biome;$('seed').value=n;drawPCG()}
+}
+$('undo').onclick=()=>historyStep(undoList,redoList);
+$('redo').onclick=()=>historyStep(redoList,undoList);
+$('seed').onchange=$('biome').onchange=drawPCG;
+drawPCG();
+// The overview, single-image evidence and sweep denominator are kept separate.
+const crestShots={
+ base_X0_180:['中心 · 180° 原门牌','门牌被门楼挡住。切换双墩和屋脊，对照同一反向机位。'],
+ pair_X0_180:['中心 · 180° 双墩','两处肩标都能看到。北门本身的正面牌仍在门背后。'],
+ crown_X0_180:['中心 · 180° 屋脊','在高处补一枚水平纹章。试着再往北走 1.5 米，看它在画面上与谁重叠。'],
+ crown_N6_180:['北 1.5 米 · 180° 屋脊','切换“人物”查看屋脊件新增的遮挡。远处地标在这台镜头里成了前景。'],
+ pair_X0_90:['中心 · 90° 双墩','检查侧望时具体可见哪一段路面。近侧石墩和角色都可能挡住地面。'],
+ pair_X0_135:['中心 · 135° 双墩','同样高的东、西标记在该方向出现差异。使用悬停读出拦截它的几何组。'],
+ paving_N4_0:['北 1 米 · 0° 铺地','人物脚下的纹章被角色网格压住一部分。紫色点只在移除角色后清晰。'],
+ pair_N4_0:['北 1 米 · 0° 双墩','把同纹记号放在路肩，给中央留出行走的位置。检查路面时仍然能看到角色自己的遮挡。'],
+ pair_X0_180_P:['透视中心 · 180° 双墩','切换“危险边界”。黑色十字标记原本清晰、被新增西墩纹章挡住的边界点。'],
+ thin_X0_180_P:['透视中心 · 180° 西墩贴面','只留下一个低矮西墩标记。切换“危险边界”与上一镜比较。原来被石墩挡住的点仍然保持红色。']
+};
+const cueKind={base:'原牌',paving:'铺地',crown:'屋脊',west:'西墩',east:'东墩',pair:'双墩',thin:'西贴面',sun:'门牌',walker:'人物',ring:'危险边',neck:'墩间'};
+const cueColors={clear:'#64ffe0',solid:'#ff644c',actor:'#ef9eff',hud:'#ffde57',back:'#99a3ff'};
+const cueLabels={clear:'清晰',solid:'实体',actor:'移动角色',hud:'界面',back:'背面'};
+const cueSets={fit:'标准 25.2 m',near:'近景 17.2 m',half:'半屏 12.6 m',tilt38:'复查 38°',tilt58:'复查 58°'};
+for(const [k,v] of Object.entries(crestShots))$('cuepic').add(new Option(v[0],k));
+for(const [k,v] of Object.entries(cueSets))for(const type of ['O','P'])$('cueset').add(new Option(v+(type==='O'?' · 正交':' · 透视'),k+'_'+type));
+function cuePicture(){
+ const key=$('cuepic').value, target=$('cuefilter').value;
+ const url='compass/'+key+'.png',meta=crestShots[key];
+ $('cueimg').alt=meta[0];$('cueimg').src=url;$('opencrest').href=url;
+ $('cuecomment').textContent=meta[1];
+ const count={},src=d.cues[key];let dots='';
+ for(const [label,u,v,st,hit,extra] of src){
+   let c=count[label]||[0,0];c[0]+=st==='clear'?1:0;c[1]++;count[label]=c;
+   if(st==='clip'||!(target==='all'||target===label||(target==='signal'&&!['walker','ring','neck'].includes(label))))continue;
+   const why=cueKind[label]+' · '+cueLabels[st]+' '+(hit||'');
+   dots+='<g transform="translate('+u+','+v+')"><circle r="5.25" fill="'+cueColors[st]+'" stroke="#132e31" stroke-width="1.8"><title>'+why+'</title></circle>';
+   if(extra)dots+='<path d="M-4 0H4 M0 -4V4" fill="none" stroke="#122b25" stroke-width="2.1" pointer-events="none"/>';
+   dots+='</g>';
+ }
+ $('cuesvg').innerHTML=dots;
+ $('cuetally').textContent=Object.keys(count).map(t=>cueKind[t]+' '+count[t].join('/')).join('　');
+}
+function cueSummary(){
+ const [profile,proj]=$('cueset').value.split('_');
+ const items=d.cueGroups.filter(r=>r.profile===profile&&r.projection===proj);
+ $('cuetable').innerHTML=items.map(r=>'<tr><td>'+cueKind[r.kind]+'</td><td>'+r.full+'</td><td>'+r.without_actor+'</td><td class="'+(+r.walker_lost + +r.neck_lost + +r.ring_lost?'bad':'good')+'">'+[r.walker_lost,r.neck_lost,r.ring_lost].join(' / ')+'</td></tr>').join('');
+ const failed=d.cueFailures.filter(r=>r.profile===profile&&r.projection===proj);
+ const byYaw={};for(const r of failed)byYaw[r.yaw]=(byYaw[r.yaw]||0)+1;
+ $('cuefailures').textContent=failed.length?'西贴面仍有 '+failed.length+' 处未全见。'+Object.entries(byYaw).map(([a,n])=>a+'° × '+n).join('，')+'。':'西贴面在这一组没有丢失完整线索。';
+ $('cuedenom').textContent='每方案分母 '+items[0].n+' 个机位。'+(profile.startsWith('tilt')?'24 个半档站位 × 8 个半档偏航。':'25 个独立站位 × 8 个偏航。');
+}
+$('cuepic').onchange=$('cuefilter').onchange=cuePicture;
+$('cueset').onchange=cueSummary;
+cuePicture();cueSummary();
+const turns=d.turns;
+for(const [k,v] of Object.entries({X0:'路口中心',S3:'南 0.75 m',S6:'南 1.50 m',N3:'北 0.75 m',N6:'北 1.50 m',E3:'东 0.75 m',E6:'东 1.50 m',W3:'西 0.75 m',W6:'西 1.50 m'}))$('turnsite').add(new Option(v,k));
+function turnSamples(){
+ const prev=+$('turnoffset').value;
+ $('turnoffset').innerHTML='';
+ for(let i=0;i<+$('turnstep').value;i++)$('turnoffset').add(new Option(i,i));
+ $('turnoffset').value=String(prev%(+$('turnstep').value));
+ paintAngles();
+}
+function paintAngles(){
+ const code=[$('turnpitch').value,$('turnproj').value,$('turnsite').value].join('_');
+ const seq=turns[code],a=+$('turnangle').value,step=+$('turnstep').value,off=+$('turnoffset').value;
+ const x=k=>43+3.3*k;
+ const colors=['#185752','#6fc3a4','#efb953','#b83d28'];
+ const category=i=>seq.s[i]==='9'?0:seq.t[i]==='9'?1:Math.max(+seq.s[i],+seq.t[i])>0?2:3;
+ let missing=0,failed=0,selected=0,longest=0,run=0;
+ let art=['原牌全见','仅贴面全见','只有部分点可见','两处均为零'].map((v,i)=>'<rect x="'+(43+i*283)+'" y="7" width="19" height="19" rx="3" fill="'+colors[i]+'"/><text y="24" x="'+(74+i*283)+'" fill="#153939" font-size="21">'+v+'</text>').join('');
+ for(let i=0;i<360;i++){
+   const c=category(i);
+   missing+=c>1?1:0;
+   art+='<rect x="'+x(i)+'" y="48" width="3.42" height="40" fill="'+colors[c]+'"/>';
+   if(i%step===off){
+     selected++;failed+=c>1?1:0;
+     art+='<circle cx="'+x(i+.5)+'" cy="97" r="'+(step<=2?1.5:4.2)+'" fill="#102c28"/>';
+   }
+ }
+ for(let i=0;i<720;i++){run=category(i%360)>1?run+1:0;longest=Math.min(360,Math.max(longest,run))}
+ for(let i=0;i<=360;i+=45)art+='<text font-size="20" text-anchor="middle" x="'+x(i)+'" y="134" fill="#143732">'+i+'°</text>';
+ art+='<path d="M'+x(a+.5)+' 37v55" stroke="#fffcf1" stroke-width="6"/><path d="M'+x(a+.5)+' 35v58" stroke="#132c2d" stroke-width="2.5"/>';
+ $('turnband').innerHTML=art;
+ $('turnvalue').textContent=a+'°';
+ $('turntruth').textContent=(360-missing)+' / 360 全见';
+ $('turnrun').textContent='未全见 '+missing+' 处，最长连续 '+longest+' 个整数角。';
+ $('turnsparse').textContent=(selected-failed)+' / '+selected+' 全见';
+ let falsePass=missing>0&&failed===0;
+ $('turnbias').textContent=(falsePass?'漏报。':failed?'已发现不完整角度。':'本组无失败。')+'未全见占比误差 '+(100*(failed/selected-missing/360)).toFixed(2)+' 个百分点。';
+ $('turnbias').className=falsePass?'bad':'';
+ $('turncounts').textContent='原牌 '+seq.s[a]+' · 贴面 '+seq.t[a];
+ let names={gate:'门楼',bamboo:'竹叶',actor:'人物',clip:'画外',hud:'界面',back:'背向',standards:'旗帜',rubble_l:'西墩',rubble_r:'东墩',cue_thin:'贴面'};
+ const explain=s=>s?s.split('|').map(t=>{let [k,n]=t.split('=');return (names[k]||k)+' '+n}).join('，'):'清晰';
+ let reasons=d.turnCauses[seq.c[a]];
+ $('turnwhy').textContent='原牌 '+explain(reasons[0])+'。贴面 '+explain(reasons[1])+'。';
+}
+$('turnstep').onchange=turnSamples;
+for(const k of ['turnsite','turnproj','turnpitch','turnoffset'])$(k).onchange=paintAngles;
+$('turnangle').oninput=paintAngles;
+$('turnband').onclick=(ev)=>{
+ const box=$('turnband').getBoundingClientRect(),x=1280*(ev.clientX-box.left)/box.width;
+ $('turnangle').value=Math.min(359,Math.max(0,Math.floor((x-43)/3.3)));paintAngles();
+};
+turnSamples();
+
+
+function maskCounts(id,cm,paint=false){
+ const mask=d.silMasks[id], [x,y]=mask.center, [a,b,s]=mask.second, radius=cm*.01*mask.ppm;
+ const stats=[0,0,0,0],paths=['','','',''];
+ for(const [j,l,h,part,status] of mask.runs){
+   let start=l,last=-1;
+   for(let i=l;i<=h+1;i++){
+    const open=status===0 || (status===1 && ((i+.5-x)**2+(j+.5-y)**2<radius**2 || (i+.5-a)**2+(j+.5-b)**2<s*s));
+    const slot=i>h?-1:2*part+Number(open);
+    if(slot>=0)stats[slot]++;
+    if(slot!==last && paint){
+     if(last>=0)paths[last]+='M'+start+' '+j+'h'+(i-start)+'v1H'+start+'z';
+     start=i;last=slot;
+    }
+   }
+ }
+ const samples=mask.samples?mask.samples.map(([u,v])=>[u,v,Math.hypot(u-x,v-y)<radius]):
+      (d.views[id].hero||d.views[id].walker).map(([u,v,state])=>[u,v,state==='clear']);
+ return {n:samples.filter(a=>a[2]).length,body:stats[1],foot:stats[3],all:stats[0]+stats[1],ring:stats[2]+stats[3],paths,samples};
+}
+function drawSilhouette(){
+ const id=$('silview').value, m=d.silMasks[id], [x,y]=m.center, movable=!!m.samples;
+ $('silphoto').disabled=!movable;
+ $('sildial').hidden=!movable;
+ const cm=movable?Number($('silrange').value):94;
+ const p=movable?Number($('silphoto').value):94;
+ const piece=p===47?id+'_047':id;
+ const path=(p===47?'aperture/':'views/')+piece+'.png';
+ const img=$('silimage');
+ if(img.getAttribute('src')!==path)img.src=path;
+ $('siloriginal').href=path;
+ const side=Math.ceil(Math.max(2.65*m.ppm,86)),left=x-side/2,top=y-side/2;
+ img.style.width=(100*m.res[0]/side)+'%';img.style.height=(100*m.res[1]/side)+'%';
+ img.style.left=(-left*100/side)+'%';img.style.top=(-top*100/side)+'%';
+ $('silcaption').textContent=id+(movable?' · '+p+' cm':' · 原图');
+ $('sillabel').textContent=movable?'孔半径 '+cm+' cm':'对应原图';
+ $('silvalue').textContent=cm+' cm';
+ const v=maskCounts(id,cm,true);
+ const svg=$('silshape');
+ svg.setAttribute('viewBox',[left,top,side,side].join(' '));
+ const colors=['#ae574b','#70eed2','#ac5749','#ffcd65'];
+ let markup=v.paths.map((a,i)=>'<path d="'+a+'" fill="'+colors[i]+'" shape-rendering="crispEdges"/>').join('');
+ if(movable)markup+='<circle cx="'+x+'" cy="'+y+'" r="'+cm*.01*m.ppm+'" stroke="#fff8e9" stroke-width=".6" stroke-dasharray="2 2" fill="none"/>';
+ if($('sildots').checked){
+  for(const [u,w,show] of v.samples)markup+='<circle cx="'+u+'" cy="'+w+'" r="'+side*.013+'" fill="'+(show?'#fffbe8':'#ff493b')+'" stroke="#0b1e21" stroke-width="'+side*.006+'"/>';
+ }
+ svg.innerHTML=markup;
+ $('siltop').textContent=id+'　'+(movable?p===cm?'同孔径':'孔径不同':'固定观察');
+ const groups=[['探针',v.n,9],['人物本体',v.body,v.all],['脚圈',v.foot,v.ring]];
+ $('silvalues').innerHTML=groups.map(([title,u,z])=>'<tr><td>'+title+'</td><td>'+u+' / '+z+'</td><td>'+(100*u/z).toFixed(2)+'%</td></tr>').join('');
+ $('silexplain').textContent=v.n===9 && v.body<v.all?'九点全部可见，人物本体仍有 '+(v.all-v.body)+' 个像素中心受挡。':
+  v.n===0 && v.body>0?'九点都受挡，几何上仍有 '+v.body+' 个人物像素中心露出。':
+  v.body===v.all && v.foot<v.ring?'人物本体完整，脚圈仍被覆盖了一部分。':'三项分母不同。人物本体不包括脚圈。';
+ $('siltip').textContent=movable?'滑动只更新右侧预测。两个实渲样本可在上方选择。':'这是已测机位。选择 K_O0 或 K_O45 可调节半径。';
+ const fmt=t=>t===''?'—':Number(t).toFixed(4);
+ $('silcontrast').innerHTML=d.silEdges.filter(r=>r.frame===piece).map(r=>'<tr><td>'+r.separation_px+' px</td><td>'+r.pairs+'</td><td>'+fmt(r.median_abs_y)+'</td><td>'+fmt(r.median_abs_red_minus_blue)+'</td></tr>').join('');
+ if(movable){
+  const series=d.silCurve.filter(r=>r.view===id);
+  const line=(f,col,label,start)=>'<text x="'+start+'" y="20" font-size="15" fill="'+col+'">'+label+'</text><polyline fill="none" stroke="'+col+'" stroke-width="2.6" points="'+series.map(r=>(62+6.8*Number(r.radius_cm))+','+(115-82*f(r))).join(' ')+'"/>';
+  const cx=62+6.8*cm;
+  $('silchart').innerHTML='<path d="M62 33H878M62 74H878M62 115H878" stroke="#365456"/>'+
+    '<g fill="#eee9dc" font-size="13"><text x="10" y="39">100%</text><text x="20" y="119">0%</text>'+
+    [0,20,40,60,80,100,120].map(i=>'<text x="'+(62+6.8*i)+'" y="135" text-anchor="middle">'+i+'</text>').join('')+'</g>'+
+    line(r=>r.nine/9,'#fff5e2','九点',78)+line(r=>r.body_visible/r.body,'#70eed2','人物本体',155)+line(r=>r.foot_visible/r.foot,'#ffcd65','脚圈',266)+
+    '<path d="M'+cx+' 28V120" stroke="#ff8d73" stroke-width="2"/><text x="875" y="20" text-anchor="end" font-size="14" fill="#f7f4e8">半径（厘米）</text>';
+ }
+}
+for(const k of Object.keys(d.silMasks))$('silview').add(new Option(k,k));
+function useSil(id,cm){
+ $('silview').value=id;$('silphoto').value=String(cm);$('silrange').value=String(cm);drawSilhouette();
+}
+$('silview').onchange=()=>useSil($('silview').value,$('silview').value.startsWith('K_')?47:94);
+$('sildemo1').onclick=()=>useSil('K_O0',47);
+$('sildemo2').onclick=()=>useSil('S_Walk19',94);
+$('silrange').oninput=drawSilhouette;
+$('silphoto').onchange=()=>useSil($('silview').value,Number($('silphoto').value));
+$('sildots').onchange=drawSilhouette;
+$('sil047').onclick=()=>useSil($('silview').value,47);
+$('sil094').onclick=()=>useSil($('silview').value,94);
+$('sil100').onclick=()=>{$('silrange').value='100';drawSilhouette()};
+useSil('K_O0',47);
+
+rebuild();drawTrack();drawDiagram();
+</script>
+</html>

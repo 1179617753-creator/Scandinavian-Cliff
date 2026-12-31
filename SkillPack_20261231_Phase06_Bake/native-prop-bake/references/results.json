@@ -1,0 +1,25 @@
+{
+  "version": "4.3.2",
+  "high_triangles": 32768,
+  "low_triangles": 2,
+  "intended_hit": 1.0,
+  "short_hit": 0.0,
+  "cross_hit": 0.9472771418661117,
+  "cross_red": 0.05272285813388831,
+  "normal_rms_deg": 0.3018277997934954,
+  "normal_p95_deg": 0.5486364148252106,
+  "ao": [
+    0.874509871006012,
+    0.9959627985954285,
+    1.0
+  ],
+  "png_sha256": {
+    "07_AO.png": "c6a2d4d9475e920aae2b8e16022ee685c765b6c89e483ff3bffea3d1da6b4f47",
+    "06_ID_Pad8.png": "ce7c6792123210169ce68ea60fa12a3fa34f2eac144ffa375ca68d2349c10e4a",
+    "05_N_DX.png": "e796d38019271e8ac99580f695934a83d0a3c4bc95a3f50600600f1d3e622a7b",
+    "04_N_GL.png": "60f8bcbde34a88ab334549be877fd5d19b33ed20d05423030cfe26865d22eb6c",
+    "03_ID_CrossBake.png": "c80ff3e333c45709f20ba61938be8f14175df0298c1596d35e4461ae25aa3ac6",
+    "02_ID_TooShort.png": "646ea18c9b52a22d4735ee016bae8196a82db7add9b817afa032098f964e0d67",
+    "01_ID_Correct.png": "297cda7238b7f30662cc6ed27f36bd4442f4d3beea4767d96758a21517b817d1"
+  }
+}

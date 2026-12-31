@@ -1,0 +1,225 @@
+{
+  "version": "4.3.2",
+  "reference_triangles": 18624,
+  "source_data_sha256": "c2896304ff9beb6c6a50f570c1dbdad252bed2a6c220c1e7aa719960159e1549",
+  "source_material_area_fractions": [
+    0.939245441699876,
+    0.06075455830012413
+  ],
+  "candidates": [
+    {
+      "triangles": 4656,
+      "vertices": 2330,
+      "boundary": 0,
+      "nonmanifold": 0,
+      "components": 1,
+      "degenerate": 0,
+      "uv_degenerate": 0,
+      "uv_outside": 0,
+      "sampled_RMS_m": 0.00021085277162012078,
+      "sampled_p95_m": 0.00043576905591180526,
+      "sampled_max_m": 0.0009862981969490647,
+      "min_silhouette_IoU": 0.9987789987789988,
+      "silhouette_IoU": [
+        0.999561403508772,
+        0.9995636998254799,
+        0.9993377483443708,
+        0.9991803278688525,
+        0.9987789987789988,
+        0.9991863303498779
+      ],
+      "visible_material_mismatch_max": 0.008957654723127036,
+      "material_area_fractions": [
+        0.9340712859962147,
+        0.06592871400378553
+      ],
+      "material_area_drift": 0.0051741557036614,
+      "ratio": 0.25,
+      "passes_fixture_gate": true
+    },
+    {
+      "triangles": 1488,
+      "vertices": 746,
+      "boundary": 0,
+      "nonmanifold": 0,
+      "components": 1,
+      "degenerate": 0,
+      "uv_degenerate": 0,
+      "uv_outside": 0,
+      "sampled_RMS_m": 0.0007234333683314392,
+      "sampled_p95_m": 0.0015150574152357874,
+      "sampled_max_m": 0.0037840718869119883,
+      "min_silhouette_IoU": 0.9954954954954955,
+      "silhouette_IoU": [
+        0.999561403508772,
+        0.998256320836966,
+        0.9966865473823724,
+        0.9954954954954955,
+        0.9955284552845528,
+        0.995530272247054
+      ],
+      "visible_material_mismatch_max": 0.03224489795918367,
+      "material_area_fractions": [
+        0.9206176372967831,
+        0.079382362703217
+      ],
+      "material_area_drift": 0.01862780440309287,
+      "ratio": 0.08,
+      "passes_fixture_gate": false
+    },
+    {
+      "triangles": 464,
+      "vertices": 234,
+      "boundary": 0,
+      "nonmanifold": 0,
+      "components": 1,
+      "degenerate": 0,
+      "uv_degenerate": 0,
+      "uv_outside": 0,
+      "sampled_RMS_m": 0.0025876098325222294,
+      "sampled_p95_m": 0.00555358368437737,
+      "sampled_max_m": 0.016257183626294136,
+      "min_silhouette_IoU": 0.9825416159155501,
+      "silhouette_IoU": [
+        0.992153443766347,
+        0.9909012131715771,
+        0.985459352280238,
+        0.9869494290375204,
+        0.9825416159155501,
+        0.986212489862125
+      ],
+      "visible_material_mismatch_max": 0.0492091388400703,
+      "material_area_fractions": [
+        0.913867677808508,
+        0.08613232219149218
+      ],
+      "material_area_drift": 0.025377763891368053,
+      "ratio": 0.025,
+      "passes_fixture_gate": false
+    },
+    {
+      "triangles": 92,
+      "vertices": 48,
+      "boundary": 0,
+      "nonmanifold": 0,
+      "components": 1,
+      "degenerate": 0,
+      "uv_degenerate": 0,
+      "uv_outside": 0,
+      "sampled_RMS_m": 0.020603072644341427,
+      "sampled_p95_m": 0.048315164819359754,
+      "sampled_max_m": 0.06987946480512619,
+      "min_silhouette_IoU": 0.9054706355591311,
+      "silhouette_IoU": [
+        0.9245446660884649,
+        0.9146029035012809,
+        0.9156862745098039,
+        0.9054706355591311,
+        0.9147819063004846,
+        0.9097083499800239
+      ],
+      "visible_material_mismatch_max": 0.09052532833020638,
+      "material_area_fractions": [
+        0.916710077810327,
+        0.08328992218967304
+      ],
+      "material_area_drift": 0.02253536388954902,
+      "ratio": 0.005,
+      "passes_fixture_gate": false
+    }
+  ],
+  "weighted_candidates": [
+    {
+      "triangles": 1488,
+      "vertices": 746,
+      "boundary": 0,
+      "nonmanifold": 0,
+      "components": 1,
+      "degenerate": 0,
+      "uv_degenerate": 0,
+      "uv_outside": 0,
+      "sampled_RMS_m": 0.0008937180882450646,
+      "sampled_p95_m": 0.00186676894663833,
+      "sampled_max_m": 0.004735257942229509,
+      "min_silhouette_IoU": 0.9938999593330622,
+      "silhouette_IoU": [
+        0.9973730297723292,
+        0.9969512195121951,
+        0.9946984758117959,
+        0.9954936501433839,
+        0.9938999593330622,
+        0.9943089430894309
+      ],
+      "visible_material_mismatch_max": 0.0,
+      "material_area_fractions": [
+        0.9393809047410082,
+        0.06061909525899189
+      ],
+      "material_area_drift": 0.00013546304113223884,
+      "ratio": 0.08,
+      "protected_boundary_vertices": 192,
+      "invert_group": false,
+      "passes_fixture_gate": true
+    },
+    {
+      "triangles": 18290,
+      "vertices": 9147,
+      "boundary": 0,
+      "nonmanifold": 0,
+      "components": 1,
+      "degenerate": 0,
+      "uv_degenerate": 0,
+      "uv_outside": 0,
+      "sampled_RMS_m": 0.0005799077613712918,
+      "sampled_p95_m": 2.5019082113430176e-05,
+      "sampled_max_m": 0.012878947891294956,
+      "min_silhouette_IoU": 0.999561403508772,
+      "silhouette_IoU": [
+        0.999561403508772,
+        0.9995636998254799,
+        1.0,
+        0.9995903318312167,
+        1.0,
+        1.0
+      ],
+      "visible_material_mismatch_max": 0.013024013024013023,
+      "material_area_fractions": [
+        0.9372446840876656,
+        0.0627553159123345
+      ],
+      "material_area_drift": 0.002000757612210413,
+      "ratio": 0.08,
+      "protected_boundary_vertices": 192,
+      "invert_group": true,
+      "passes_fixture_gate": false
+    }
+  ],
+  "negative_control": {
+    "triangles": 18624,
+    "vertices": 9314,
+    "boundary": 0,
+    "nonmanifold": 0,
+    "components": 1,
+    "degenerate": 0,
+    "uv_degenerate": 0,
+    "uv_outside": 0,
+    "sampled_RMS_m": 0.034738238476123964,
+    "sampled_p95_m": 0.05601131170988083,
+    "sampled_max_m": 0.05998759716749191,
+    "min_silhouette_IoU": 0.7758496023138105,
+    "silhouette_IoU": [
+      1.0,
+      0.7822360732372419,
+      0.7925089179548157,
+      0.8297074268567142,
+      0.8252138341390851,
+      0.7758496023138105
+    ],
+    "visible_material_mismatch_max": 0.04146011716989635,
+    "material_area_fractions": [
+      0.9392454412801867,
+      0.060754558719813265
+    ],
+    "material_area_drift": 4.1968928332636324e-10
+  }
+}

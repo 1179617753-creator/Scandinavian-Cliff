@@ -1,0 +1,26 @@
+{
+  "both_dry": {
+    "shared_mesh": true,
+    "shared_material": false,
+    "object_slots": [
+      "OBJECT",
+      "OBJECT"
+    ]
+  },
+  "only_left": {
+    "shared_mesh": true,
+    "shared_material": false,
+    "object_slots": [
+      "OBJECT",
+      "OBJECT"
+    ]
+  },
+  "shared_error": {
+    "shared_mesh": true,
+    "shared_material": true,
+    "object_slots": [
+      "OBJECT",
+      "OBJECT"
+    ]
+  }
+}

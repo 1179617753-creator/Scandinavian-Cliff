@@ -1,0 +1,93 @@
+{
+  "version": "4.3.2",
+  "render": "CYCLES",
+  "device": "CPU",
+  "W": 768,
+  "H": 512,
+  "samples": 1,
+  "seed": 901,
+  "filter": "BOX",
+  "max_bounces": 0,
+  "active_view": "AgX",
+  "sampling": "1:1 UV Closest, RGB EXR float32 before display transforms",
+  "cases": [
+    "dry",
+    "local",
+    "global",
+    "edited",
+    "dry_file",
+    "rough_only",
+    "normal_only",
+    "no_wear",
+    "no_oxide",
+    "linear",
+    "bad_height",
+    "bad_wear",
+    "bad_stain",
+    "bad_scope",
+    "bad_gamma",
+    "bad_color",
+    "bad_average",
+    "bad_y",
+    "flat_detail",
+    "flat_base",
+    "repeat"
+  ],
+  "nodes": 41,
+  "groups": {
+    "01 | Coat and wear": 32,
+    "02 | Steel enamel oxide": 25,
+    "03 | Tangent reorientation": 38,
+    "04 | Rain finish": 22
+  },
+  "inputs": {
+    "effects / DATA": [
+      "Non-Color",
+      "CHANNEL_PACKED"
+    ],
+    "limits / DATA": [
+      "Non-Color",
+      "CHANNEL_PACKED"
+    ],
+    "surface / DATA": [
+      "Non-Color",
+      "CHANNEL_PACKED"
+    ],
+    "enamel / RGB": [
+      "sRGB",
+      "CHANNEL_PACKED"
+    ],
+    "steel / RGB": [
+      "sRGB",
+      "CHANNEL_PACKED"
+    ],
+    "steel_n / DATA": [
+      "Non-Color",
+      "CHANNEL_PACKED"
+    ],
+    "enamel_n / DATA": [
+      "Non-Color",
+      "CHANNEL_PACKED"
+    ],
+    "detail_n / DATA": [
+      "Non-Color",
+      "CHANNEL_PACKED"
+    ],
+    "edited / DATA": [
+      "Non-Color",
+      "CHANNEL_PACKED"
+    ],
+    "dry / DATA": [
+      "Non-Color",
+      "CHANNEL_PACKED"
+    ],
+    "effects / RGB": [
+      "sRGB",
+      "CHANNEL_PACKED"
+    ],
+    "enamel / DATA": [
+      "Non-Color",
+      "CHANNEL_PACKED"
+    ]
+  }
+}

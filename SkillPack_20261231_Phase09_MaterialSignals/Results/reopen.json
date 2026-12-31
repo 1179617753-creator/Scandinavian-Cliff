@@ -1,0 +1,26 @@
+{
+  "packed_images": 10,
+  "scripts": 0,
+  "packed": true,
+  "all_bytes_match": true,
+  "all_paths_relative": true,
+  "engine": "CYCLES",
+  "images": [
+    "cedar / RGB",
+    "cedar_n / DATA",
+    "detail_n / DATA",
+    "effects / DATA",
+    "enamel / RGB",
+    "enamel_n / DATA",
+    "limits / DATA",
+    "steel / RGB",
+    "steel_n / DATA",
+    "surface / DATA"
+  ],
+  "groups": [
+    "01 | Coat and wear",
+    "02 | Steel enamel oxide",
+    "03 | Tangent reorientation",
+    "04 | Rain finish"
+  ]
+}

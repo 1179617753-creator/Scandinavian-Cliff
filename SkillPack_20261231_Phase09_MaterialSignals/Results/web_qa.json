@@ -1,0 +1,777 @@
+{
+  "total": 120,
+  "failed": [],
+  "metrics": {
+    "browser": "158.0.8127.0",
+    "device": {
+      "renderer": "WebGL2 · ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "float": true,
+      "unpack": false,
+      "error": 0
+    },
+    "float_mask_bytes_mismatch_values": 0,
+    "low_A_0_mismatch_values": 0,
+    "low_A_1_mismatch_values": 0,
+    "canvas_negative": {
+      "rgb_changed": 335517,
+      "alpha_0_rgb_changed": 311498,
+      "alpha_1_rgb_changed": 761,
+      "alpha_changed": 0
+    },
+    "local_weights": {
+      "max_abs": 2.384185791015625e-07,
+      "mae": 5.950263294238201e-10,
+      "threshold": 3e-06,
+      "over_threshold": 0
+    },
+    "local_stain": {
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "threshold": 3e-06,
+      "over_threshold": 0
+    },
+    "local_rmh": {
+      "max_abs": 2.384185791015625e-07,
+      "mae": 2.8733166463407794e-10,
+      "threshold": 3e-06,
+      "over_threshold": 0
+    },
+    "local_rain": {
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "threshold": 3e-06,
+      "over_threshold": 0
+    },
+    "local_nts": {
+      "max_abs": 1.1920928955078125e-07,
+      "mae": 2.7966962079517543e-11,
+      "threshold": 3e-06,
+      "over_threshold": 0
+    },
+    "local_bc": {
+      "max_abs": 3.5762786865234375e-07,
+      "mae": 2.726916179437063e-08,
+      "threshold": 3e-06,
+      "over_threshold": 0
+    },
+    "zip_mask_exact_mismatch_values": 0,
+    "zip_basecolor_codes": {
+      "max_abs": 1.0,
+      "mae": 3.3908420138888887e-06,
+      "threshold": 1,
+      "over_threshold": 0
+    },
+    "zip_roughness_metallic_codes": {
+      "max_abs": 1.0,
+      "mae": 1.1444091796875e-05,
+      "threshold": 1,
+      "over_threshold": 0
+    },
+    "zip_normal_codes": {
+      "max_abs": 1.0,
+      "mae": 3.5603841145833336e-05,
+      "threshold": 1,
+      "over_threshold": 0
+    },
+    "zip_dx_unaffected_mismatch_values": 0,
+    "zip_dx_inversion_mismatch_values": 0,
+    "zip_relief_u16_codes": {
+      "max_abs": 1.0,
+      "mae": 0.00022633870442708334,
+      "threshold": 1,
+      "over_threshold": 0
+    },
+    "web_scope_dry": {
+      "max_abs": 2.384185791015625e-07,
+      "mae": 2.880264175312656e-10,
+      "threshold": 3e-06,
+      "over_threshold": 0
+    },
+    "web_scope_global": {
+      "max_abs": 2.384185791015625e-07,
+      "mae": 2.6838385834714196e-10,
+      "threshold": 3e-06,
+      "over_threshold": 0
+    },
+    "preview_no_data_write_mismatch_values": 0,
+    "bad_gamma_shader": {
+      "max_abs": 8.344650268554688e-07,
+      "mae": 2.650276435064721e-09,
+      "threshold": 4e-06,
+      "over_threshold": 0
+    },
+    "linear_shader": {
+      "max_abs": 5.960464477539063e-08,
+      "mae": 7.1875345181777245e-12,
+      "threshold": 4e-06,
+      "over_threshold": 0
+    },
+    "bad_wear_shader": {
+      "max_abs": 1.1920928955078125e-07,
+      "mae": 1.0070759041506487e-10,
+      "threshold": 4e-06,
+      "over_threshold": 0
+    },
+    "bad_stain_shader": {
+      "max_abs": 3.5762786865234375e-07,
+      "mae": 2.6520708050944048e-08,
+      "threshold": 4e-06,
+      "over_threshold": 0
+    },
+    "bad_average_shader": {
+      "max_abs": 1.1920928955078125e-07,
+      "mae": 1.513298128783289e-11,
+      "threshold": 4e-06,
+      "over_threshold": 0
+    },
+    "bad_y_shader": {
+      "max_abs": 1.1920928955078125e-07,
+      "mae": 2.7057467377744615e-11,
+      "threshold": 4e-06,
+      "over_threshold": 0
+    },
+    "bad_scope_shader": {
+      "max_abs": 2.384185791015625e-07,
+      "mae": 2.8718008218378244e-10,
+      "threshold": 4e-06,
+      "over_threshold": 0
+    },
+    "variant_no_write_mismatch_values": 0,
+    "brush_R_changed": 14693,
+    "brush_R_other_channels_mismatch_values": 0,
+    "brush_R_undo_mismatch_values": 0,
+    "brush_R_redo_mismatch_values": 0,
+    "brush_G_changed": 4173,
+    "brush_G_other_channels_mismatch_values": 0,
+    "brush_G_undo_mismatch_values": 0,
+    "brush_G_redo_mismatch_values": 0,
+    "brush_B_changed": 17199,
+    "brush_B_other_channels_mismatch_values": 0,
+    "brush_B_undo_mismatch_values": 0,
+    "brush_B_redo_mismatch_values": 0,
+    "brush_A_changed": 23669,
+    "brush_A_other_channels_mismatch_values": 0,
+    "brush_A_undo_mismatch_values": 0,
+    "brush_A_redo_mismatch_values": 0,
+    "locked_lighthouse_unchanged_mismatch_values": 0,
+    "selection_bounds": [
+      438,
+      261,
+      525,
+      329
+    ],
+    "stroke_changed_bytes": 5828,
+    "mips": [
+      {
+        "lod": 0,
+        "mode": "nearest",
+        "inside": 5828,
+        "spill": 0,
+        "guard": 0,
+        "badInside": 0,
+        "peak": 0
+      },
+      {
+        "lod": 1,
+        "mode": "nearest",
+        "inside": 5842,
+        "spill": 218,
+        "guard": 0,
+        "badInside": 0,
+        "peak": 128
+      },
+      {
+        "lod": 2,
+        "mode": "nearest",
+        "inside": 5850,
+        "spill": 614,
+        "guard": 0,
+        "badInside": 0,
+        "peak": 191
+      },
+      {
+        "lod": 3,
+        "mode": "nearest",
+        "inside": 5890,
+        "spill": 1534,
+        "guard": 0,
+        "badInside": 0,
+        "peak": 155
+      },
+      {
+        "lod": 4,
+        "mode": "nearest",
+        "inside": 5916,
+        "spill": 1764,
+        "guard": 0,
+        "badInside": 0,
+        "peak": 201
+      },
+      {
+        "lod": 0,
+        "mode": "bilinear",
+        "inside": 5828,
+        "spill": 0,
+        "guard": 0,
+        "badInside": 0,
+        "peak": 0
+      },
+      {
+        "lod": 1,
+        "mode": "bilinear",
+        "inside": 5867,
+        "spill": 505,
+        "guard": 0,
+        "badInside": 0,
+        "peak": 96
+      },
+      {
+        "lod": 2,
+        "mode": "bilinear",
+        "inside": 5890,
+        "spill": 1235,
+        "guard": 0,
+        "badInside": 0,
+        "peak": 120
+      },
+      {
+        "lod": 3,
+        "mode": "bilinear",
+        "inside": 5916,
+        "spill": 2904,
+        "guard": 0,
+        "badInside": 0,
+        "peak": 126
+      },
+      {
+        "lod": 4,
+        "mode": "bilinear",
+        "inside": 5916,
+        "spill": 4764,
+        "guard": 0,
+        "badInside": 0,
+        "peak": 133
+      }
+    ],
+    "selection_preserves_outside_mismatch_values": 0,
+    "selection_preserves_rgb_mismatch_values": 0,
+    "shader_offscope_rmh_mismatch_values": 0,
+    "shader_offscope_normal_mismatch_values": 0,
+    "shader_bc_protected_mismatch_values": 0,
+    "shader_mh_protected_mismatch_values": 0,
+    "other_instance_clean_mismatch_values": 0,
+    "return_preserves_stroke_mismatch_values": 0,
+    "clear_selection_preserves_bytes_mismatch_values": 0,
+    "download_rgba_exact_mismatch_values": 0,
+    "reset_original_mismatch_values": 0,
+    "reimport_exported_png_mismatch_values": 0,
+    "reimport_filtered_png_mismatch_values": 0,
+    "reject_corrupt_png_no_change_mismatch_values": 0,
+    "requests_by_scheme": [
+      "file"
+    ],
+    "errors": [],
+    "native_replay_rmh": {
+      "max_abs": 2.384185791015625e-07,
+      "mae": 2.8738219211750976e-10,
+      "threshold": 3e-06,
+      "over_threshold": 0
+    },
+    "native_replay_nts": {
+      "max_abs": 1.1920928955078125e-07,
+      "mae": 2.821959949667669e-11,
+      "threshold": 3e-06,
+      "over_threshold": 0
+    },
+    "native_replay_rgba_mismatch_values": 0,
+    "native_replay_bc_mismatch_values": 0,
+    "native_replay_offscope_RMH_mismatch_values": 0,
+    "native_replay_offscope_NTS_mismatch_values": 0,
+    "native_replay_offscope_WorldN_mismatch_values": 0,
+    "native_replay_offscope_Image_mismatch_values": 0,
+    "native_replay_image_changed": 5828,
+    "native_replay_angle_max_deg": 9.651564519559956e-06
+  },
+  "checks": [
+    [
+      "float_readback",
+      true
+    ],
+    [
+      "unpack_is_straight",
+      true
+    ],
+    [
+      "fits_1390",
+      true
+    ],
+    [
+      "fits_1024",
+      true
+    ],
+    [
+      "fits_800",
+      true
+    ],
+    [
+      "fits_390",
+      true
+    ],
+    [
+      "fits_360",
+      true
+    ],
+    [
+      "float_mask_bytes",
+      true
+    ],
+    [
+      "low_A_0",
+      true
+    ],
+    [
+      "low_A_1",
+      true
+    ],
+    [
+      "canvas_negative_detected",
+      true
+    ],
+    [
+      "local_weights",
+      true
+    ],
+    [
+      "local_stain",
+      true
+    ],
+    [
+      "local_rmh",
+      true
+    ],
+    [
+      "local_rain",
+      true
+    ],
+    [
+      "local_nts",
+      true
+    ],
+    [
+      "local_bc",
+      true
+    ],
+    [
+      "ggx_finite_and_varied",
+      true
+    ],
+    [
+      "zip_integrity",
+      true
+    ],
+    [
+      "no_fake_ao",
+      true
+    ],
+    [
+      "zip_mask_exact",
+      true
+    ],
+    [
+      "zip_basecolor_codes",
+      true
+    ],
+    [
+      "zip_ao_placeholder",
+      true
+    ],
+    [
+      "zip_roughness_metallic_codes",
+      true
+    ],
+    [
+      "zip_normal_codes",
+      true
+    ],
+    [
+      "zip_dx_unaffected",
+      true
+    ],
+    [
+      "zip_dx_inversion",
+      true
+    ],
+    [
+      "zip_height_precision",
+      true
+    ],
+    [
+      "zip_relief_u16_codes",
+      true
+    ],
+    [
+      "web_scope_dry",
+      true
+    ],
+    [
+      "dry_export_guard",
+      true
+    ],
+    [
+      "web_scope_global",
+      true
+    ],
+    [
+      "global_export_guard",
+      true
+    ],
+    [
+      "preview_no_data_write",
+      true
+    ],
+    [
+      "bad_gamma_shader",
+      true
+    ],
+    [
+      "bad_gamma_no_pbr",
+      true
+    ],
+    [
+      "linear_shader",
+      true
+    ],
+    [
+      "linear_no_pbr",
+      true
+    ],
+    [
+      "bad_wear_shader",
+      true
+    ],
+    [
+      "bad_wear_no_pbr",
+      true
+    ],
+    [
+      "bad_stain_shader",
+      true
+    ],
+    [
+      "bad_stain_no_pbr",
+      true
+    ],
+    [
+      "bad_average_shader",
+      true
+    ],
+    [
+      "bad_average_no_pbr",
+      true
+    ],
+    [
+      "bad_y_shader",
+      true
+    ],
+    [
+      "bad_y_no_pbr",
+      true
+    ],
+    [
+      "bad_scope_shader",
+      true
+    ],
+    [
+      "bad_scope_no_pbr",
+      true
+    ],
+    [
+      "variant_no_write",
+      true
+    ],
+    [
+      "comparison_no_pbr",
+      true
+    ],
+    [
+      "local_export_ready",
+      true
+    ],
+    [
+      "brush_R_nonempty",
+      true
+    ],
+    [
+      "brush_R_other_channels",
+      true
+    ],
+    [
+      "brush_R_gate",
+      true
+    ],
+    [
+      "brush_R_undo",
+      true
+    ],
+    [
+      "brush_R_redo",
+      true
+    ],
+    [
+      "brush_G_nonempty",
+      true
+    ],
+    [
+      "brush_G_other_channels",
+      true
+    ],
+    [
+      "brush_G_gate",
+      true
+    ],
+    [
+      "brush_G_undo",
+      true
+    ],
+    [
+      "brush_G_redo",
+      true
+    ],
+    [
+      "brush_B_nonempty",
+      true
+    ],
+    [
+      "brush_B_other_channels",
+      true
+    ],
+    [
+      "brush_B_gate",
+      true
+    ],
+    [
+      "brush_B_undo",
+      true
+    ],
+    [
+      "brush_B_redo",
+      true
+    ],
+    [
+      "brush_A_nonempty",
+      true
+    ],
+    [
+      "brush_A_other_channels",
+      true
+    ],
+    [
+      "brush_A_gate",
+      true
+    ],
+    [
+      "brush_A_undo",
+      true
+    ],
+    [
+      "brush_A_redo",
+      true
+    ],
+    [
+      "locked_lighthouse_unchanged",
+      true
+    ],
+    [
+      "mip_0_nearest_guard",
+      true
+    ],
+    [
+      "mip_0_nearest_sensitivity",
+      true
+    ],
+    [
+      "mip_1_nearest_guard",
+      true
+    ],
+    [
+      "mip_1_nearest_sensitivity",
+      true
+    ],
+    [
+      "mip_2_nearest_guard",
+      true
+    ],
+    [
+      "mip_2_nearest_sensitivity",
+      true
+    ],
+    [
+      "mip_3_nearest_guard",
+      true
+    ],
+    [
+      "mip_3_nearest_sensitivity",
+      true
+    ],
+    [
+      "mip_4_nearest_guard",
+      true
+    ],
+    [
+      "mip_4_nearest_sensitivity",
+      true
+    ],
+    [
+      "mip_0_bilinear_guard",
+      true
+    ],
+    [
+      "mip_0_bilinear_sensitivity",
+      true
+    ],
+    [
+      "mip_1_bilinear_guard",
+      true
+    ],
+    [
+      "mip_1_bilinear_sensitivity",
+      true
+    ],
+    [
+      "mip_2_bilinear_guard",
+      true
+    ],
+    [
+      "mip_2_bilinear_sensitivity",
+      true
+    ],
+    [
+      "mip_3_bilinear_guard",
+      true
+    ],
+    [
+      "mip_3_bilinear_sensitivity",
+      true
+    ],
+    [
+      "mip_4_bilinear_guard",
+      true
+    ],
+    [
+      "mip_4_bilinear_sensitivity",
+      true
+    ],
+    [
+      "selected_stroke",
+      true
+    ],
+    [
+      "selection_preserves_outside",
+      true
+    ],
+    [
+      "selection_preserves_rgb",
+      true
+    ],
+    [
+      "shader_offscope_rmh",
+      true
+    ],
+    [
+      "shader_offscope_normal",
+      true
+    ],
+    [
+      "shader_bc_protected",
+      true
+    ],
+    [
+      "shader_mh_protected",
+      true
+    ],
+    [
+      "other_instance_clean",
+      true
+    ],
+    [
+      "separate_undo",
+      true
+    ],
+    [
+      "separate_selection",
+      true
+    ],
+    [
+      "return_preserves_stroke",
+      true
+    ],
+    [
+      "clear_selection_preserves_bytes",
+      true
+    ],
+    [
+      "download_rgba_exact",
+      true
+    ],
+    [
+      "reset_original",
+      true
+    ],
+    [
+      "reimport_exported_png",
+      true
+    ],
+    [
+      "reimport_filtered_png",
+      true
+    ],
+    [
+      "reject_corrupt_png_no_change",
+      true
+    ],
+    [
+      "runtime_errors",
+      true
+    ],
+    [
+      "offline_only",
+      true
+    ],
+    [
+      "native_replay_rmh",
+      true
+    ],
+    [
+      "native_replay_nts",
+      true
+    ],
+    [
+      "native_replay_rgba",
+      true
+    ],
+    [
+      "native_replay_bc",
+      true
+    ],
+    [
+      "native_replay_offscope_RMH",
+      true
+    ],
+    [
+      "native_replay_offscope_NTS",
+      true
+    ],
+    [
+      "native_replay_offscope_WorldN",
+      true
+    ],
+    [
+      "native_replay_offscope_Image",
+      true
+    ],
+    [
+      "native_replay_visible",
+      true
+    ]
+  ]
+}

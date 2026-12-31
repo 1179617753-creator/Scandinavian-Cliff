@@ -1,0 +1,16 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux",
+  "quick_studio": true,
+  "web_requested": true,
+  "threads": 6,
+  "python_packages": {
+    "Pillow": "13.0.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "playwright": "1.62.0"
+  },
+  "seconds": 178.6,
+  "note": "This record is the independent quick replay. See studio.json for the delivered 96 spp studio settings.",
+  "browser_package": "@sparticuz/chromium 158.0.1 in temporary cloud directory; not redistributed"
+}

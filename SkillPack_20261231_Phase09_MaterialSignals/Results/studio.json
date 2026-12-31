@@ -1,0 +1,21 @@
+{
+  "objects": 59,
+  "material_count": 9,
+  "version": "4.3.2",
+  "device": "CPU",
+  "samples": 96,
+  "resolution": [
+    1440,
+    1066
+  ],
+  "max_bounces": 4,
+  "denoise": false,
+  "seed": 901,
+  "view": "AgX",
+  "texture_filter": "Linear",
+  "render_cases": [
+    "local",
+    "dry",
+    "global"
+  ]
+}

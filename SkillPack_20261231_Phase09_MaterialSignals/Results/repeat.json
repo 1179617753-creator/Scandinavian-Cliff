@@ -1,0 +1,16 @@
+{
+  "conditions": "Full and fresh quick run, identical 768 x 512 signal settings. Excludes studio images, HTML and .blend containers.",
+  "input_png": 13,
+  "raw_float_npy": 250,
+  "compared_additional_artifacts": 7,
+  "sha256_mismatch": [
+    "proof/data/local_RMH.exr"
+  ],
+  "exr_changed_header_fields": [
+    "Date",
+    "RenderTime"
+  ],
+  "exr_payload_byte_equal": true,
+  "exr_max_float_abs_delta": 0.0,
+  "exr_payload_sha256": "63b524f0ff7ee68a10fa14ab8825c8815e5028fd1990abe660b18b22c2d0775e"
+}

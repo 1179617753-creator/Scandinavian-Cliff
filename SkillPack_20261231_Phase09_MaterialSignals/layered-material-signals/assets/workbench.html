@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'">
+<title>北岬 · 材质工作台  /  07</title>
+<style>
+:root{color-scheme:dark;--bg:#11181c;--panel:#1b252a;--edge:#34434a;--ink:#edf3ef;--muted:#acc0c5;--sea:#77dec7;--coral:#ff9c72}
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1290px;margin:auto;padding:25px 30px 32px}header,.row,footer,.line,.toolbar,.readout{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin-bottom:20px}h1{font-size:23px;line-height:1.3;letter-spacing:.08em;margin:0;font-weight:650}h2{font-size:14px;margin:0 0 10px;font-weight:650;letter-spacing:.05em}p{margin:0}
+small,.hint,footer,.label,.readout{font-size:12px;color:var(--muted)}.caps{font:600 11px/1.4 monospace;letter-spacing:.16em;color:var(--sea)}.emblem{border:1px solid var(--sea);border-radius:50%;width:43px;height:43px;display:grid;place-items:center;color:var(--sea);font:24px Georgia,serif}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 303px;gap:16px}.stage{min-width:0}.panel{background:var(--panel);border:1px solid var(--edge);border-radius:13px}
+.toolbar{padding:14px 16px;flex-wrap:wrap}.line{justify-content:flex-start;flex-wrap:wrap}.toolbar .line{gap:6px}.group{display:flex;gap:4px;background:#10191d;padding:4px;border-radius:9px}.group button{flex:1;border:0;background:transparent}
+button,select,.upload{border:1px solid #43545a;background:#26343b;font:inherit;line-height:1.4;color:var(--ink);border-radius:7px;padding:8px 11px;cursor:pointer;text-align:center;white-space:nowrap}
+button:hover,select:hover,.upload:hover{border-color:var(--sea);background:#36494d}button[aria-pressed=true],button.primary{background:var(--sea);color:#0b2925;font-weight:650}
+button:disabled{opacity:.35;cursor:default}button:focus-visible,select:focus-visible,.upload:focus-within{outline:2px solid #ffd6ae;outline-offset:2px}
+input[type=range]{min-width:0;width:100%;accent-color:var(--sea);height:14px;margin:5px 0 10px}
+.stage>*+*{margin-top:14px}.screen{position:relative;aspect-ratio:3/2;background:#0d1518;overflow:hidden;touch-action:none;cursor:crosshair;isolation:isolate}
+canvas{display:block;width:100%;height:100%;touch-action:none}#ring,#box,#cut{position:absolute;pointer-events:none;display:none}#ring{border:1px solid #fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #0018}
+#box{border:1px dashed white;box-shadow:0 0 0 5000px #060d105c}#cut{width:2px;background:#fffff0;top:0;bottom:0;box-shadow:0 0 3px #000}
+.readout{padding:11px 16px;flex-wrap:wrap}.readout output,output{font:12px/1.5 ui-monospace,monospace;color:var(--sea);font-variant-numeric:tabular-nums}
+.lights{padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:23px}
+.controls{padding:0 16px;align-self:start}.controls section{padding:15px 0}.controls section+section{border-top:1px solid var(--edge)}
+.controls select{width:100%}.tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tools button,.tools .upload{font-size:13px}.channels{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.channels button{padding:6px 2px;font-size:12px}
+.channels strong{display:block;font:600 16px/1.4 monospace}.channels button:not([aria-pressed=true]) strong{color:var(--coral)}.hint{margin:9px 0 0;line-height:1.7}.slider{margin-top:10px}.tag{color:var(--coral);font-size:12px}
+#state{padding:13px 16px;min-height:48px;color:var(--muted)}#state.warn{color:var(--coral)}footer{margin-top:17px;align-items:flex-start}
+#device{max-width:53%;text-align:right;overflow-wrap:anywhere}.upload{position:relative}.upload input{width:1px;height:1px;opacity:0;position:absolute}
+#loading{position:absolute;inset:0;display:grid;place-items:center;padding:18px;text-align:center;color:#cfdfdf}
+@media(max-width:950px){main{padding:17px}.layout{grid-template-columns:minmax(0,1fr) 274px;gap:11px}button,select{font-size:13px;padding:8px 9px}.toolbar{padding:10px}.controls{padding:0 13px}}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.controls section:nth-child(2){border:0}footer{display:block}#device{margin-top:5px;text-align:left;max-width:100%}}
+@media(max-width:530px){main{padding:11px}.controls{display:block}.controls section:nth-child(2){border-top:1px solid var(--edge)}header{margin:9px 0 14px}.brandnote{display:none}h1{font-size:19px}.lights{gap:11px;padding:10px}.readout{gap:6px;padding:10px;font-size:11px}.toolbar{gap:6px}}
+</style></head><body>
+<main>
+<header><div class="line"><div class="emblem">07</div><div><div class="caps">NORTH QUAY / MATERIAL LAB</div><h1>北岬 · 材质工作台</h1></div></div>
+<div class="brandnote"><p class="caps">RGBA  /  768 × 512</p><small>本地演示　独立遮罩　无联网请求</small></div></header>
+<div class="layout"><div class="stage">
+<div class="panel">
+<div class="toolbar">
+<div class="line"><span class="label">铭牌</span><div class="group" id="target"><button data-v="0" aria-pressed="true">实例 01</button><button data-v="1" aria-pressed="false">实例 02</button></div></div>
+<div class="line"><label for="pass" class="label">查看</label>
+<select id="pass"><option value="0">受光预览</option><option value="1">底色</option><option value="2">粗糙度</option><option value="3">金属度</option><option value="4">切线法线</option><option value="5">相对高度</option><option value="6">原始通道</option><option value="7">生效权重</option><option value="8">允许范围</option></select></div>
+</div>
+<div class="screen" id="screen"><canvas id="view" width="768" height="512" aria-label="材质预览与绘制面板"></canvas><div id="box"></div><div id="cut"></div><div id="ring"></div><div id="loading">正在解压原始通道…</div></div>
+<div class="readout"><output id="probe">移动光标查看 RGBA 原始字节</output><span id="selectinfo">未框选</span></div>
+</div>
+<div class="panel lights">
+<label><span class="row">主光位置<output id="lightValue">0.23</output></span><input type="range" id="light" min="-85" max="85" value="23"></label>
+<label><span class="row">左侧干燥对照<output id="splitValue">0%</output></span><input type="range" id="split" min="0" max="100" value="0"></label>
+</div>
+<p id="state" role="status" aria-live="polite" class="panel">选择 A 通道，在 07 字样附近画雨痕。拖动光源看高光如何变化。</p>
+</div>
+<aside class="panel controls">
+<section><div class="row"><h2>写入通道</h2><small id="modeinfo">独立数据</small></div><div class="channels" id="channel">
+<button data-v="0" aria-pressed="false"><strong>R</strong>釉漆</button><button data-v="1" aria-pressed="false"><strong>G</strong>磨损</button><button data-v="2" aria-pressed="false"><strong>B</strong>污斑</button><button data-v="3" aria-pressed="true"><strong>A</strong>湿润</button>
+</div><p class="hint" id="channelhint">只改粗糙度和法线。左侧灯塔区域已锁定。</p></section>
+<section><h2>画笔与选区</h2><div id="tool" class="group"><button data-v="0" aria-pressed="true">绘制</button><button data-v="1" aria-pressed="false">擦除</button><button data-v="2" aria-pressed="false">框选</button></div>
+<div class="slider"><label for="radius" class="row">半径<output id="radiusValue">40 px</output></label><input type="range" id="radius" min="2" max="128" value="40"></div>
+<label for="strength" class="row">强度<output id="strengthValue">85%</output></label><input type="range" id="strength" min="1" max="100" value="85">
+<div class="tools"><button id="undo" disabled>撤销</button><button id="redo" disabled>重做</button><button id="clear">取消框选</button><button id="reset">还原本实例</button></div></section>
+<section><div class="row"><h2>湿润预览</h2><small>不写入贴图</small></div>
+<div class="group" id="scope"><button data-v="0" aria-pressed="false">干燥</button><button data-v="1" aria-pressed="true">局部</button><button data-v="2" aria-pressed="false">整板</button></div>
+<div class="slider"><label class="label" for="variant">算法与误用对照</label><select id="variant"><option value="0">标准分层 · 高度 + RNM</option><option value="1">误用 · 遮罩按 sRGB 解码</option><option value="2">比较 · 线性替换釉漆</option><option value="3">误用 · 全面磨损</option><option value="4">误用 · 污斑越界</option><option value="5">比较 · 平均细节法线</option><option value="6">误用 · 法线 Y 反向</option><option value="7">误用 · 湿润越界</option></select></div>
+</section>
+<section><div class="tools"><label class="upload">载入遮罩<input id="load" type="file" accept="image/png"></label><button class="primary" id="save">导出 RGBA</button></div><button id="pbr" style="width:100%;margin-top:7px">导出 PBR 贴图包</button><p class="hint" id="pbrhelp">标准算法、局部湿润、无分屏时可导出 PBR。</p><p class="hint">仅导入 768 × 512、8 位 RGBA、非交错 PNG。导出保留 A＝0 时的 RGB。刷新前请保存。</p></section>
+</aside></div>
+<footer><div>原创潮位站铭牌　·　WebGL2 近似受光　·　GL 切线法线 +Y</div><div id="device"></div></footer>
+</main>
+<script id="frag" type="text/plain">__FRAGMENT__</script>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>__SCRIPT__</script></body></html>

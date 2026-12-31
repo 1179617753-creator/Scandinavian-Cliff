@@ -1,0 +1,10 @@
+agent,radius_mm,full_height_mm,slope_deg,climb_mm
+standard,300,1800,35,250
+wide,550,1800,35,250
+tall,300,2300,35,250
+gentle,300,1800,20,250
+shortstep,300,1800,35,150
+borderline,300,1800,35,120
+limited,300,1800,20,120
+small,150,1300,40,250
+service,500,2100,20,120

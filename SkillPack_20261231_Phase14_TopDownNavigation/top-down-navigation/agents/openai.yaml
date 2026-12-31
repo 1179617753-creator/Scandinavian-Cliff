@@ -1,0 +1,5 @@
+interface:
+  display_name: "俯视角导航验证"
+  short_description: "核验多层地图的角色通行、错层点击、拐角净空、动作链接与动态封路"
+  brand_color: "#087F75"
+  default_prompt: "用 $top-down-navigation 对比指定角色在桥面与桥下的实际路线，检查封路和错误楼层，输出只读诊断及尚待 UE 实测的项目。"

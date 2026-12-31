@@ -1,0 +1,129 @@
+{
+  "date_utc": "2026-12-31",
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "engine": "upstream Recast / Detour v1.6.0",
+  "ue_run": false,
+  "source": {
+    "archive_bytes": 1280501,
+    "archive_sha256": "d48ca0121962fa0639502c0f56c4e3ae72f98e55d88727225444f500775c0074",
+    "archive_source": "https://codeload.github.com/recastnavigation/recastnavigation/tar.gz/refs/tags/v1.6.0",
+    "commit": "6dc1667f580357e8a2154c28b7867bea7e8ad3a7",
+    "driver_sha256": "87be5aa3571be18aa47c47964060da4c9288cb81ac88f6df4670afe4e11e6999",
+    "flags": [
+      "-std=c++17",
+      "-ffp-contract=off",
+      "-O2"
+    ],
+    "tag": "v1.6.0",
+    "toolchain": "g++ (Debian 14.2.0-19) 14.2.0",
+    "vendor_units": [
+      "Detour/Source/DetourAlloc.cpp",
+      "Detour/Source/DetourAssert.cpp",
+      "Detour/Source/DetourCommon.cpp",
+      "Detour/Source/DetourNavMesh.cpp",
+      "Detour/Source/DetourNavMeshBuilder.cpp",
+      "Detour/Source/DetourNavMeshQuery.cpp",
+      "Detour/Source/DetourNode.cpp",
+      "Recast/Source/Recast.cpp",
+      "Recast/Source/RecastAlloc.cpp",
+      "Recast/Source/RecastArea.cpp",
+      "Recast/Source/RecastAssert.cpp",
+      "Recast/Source/RecastContour.cpp",
+      "Recast/Source/RecastFilter.cpp",
+      "Recast/Source/RecastLayers.cpp",
+      "Recast/Source/RecastMesh.cpp",
+      "Recast/Source/RecastMeshDetail.cpp",
+      "Recast/Source/RecastRasterization.cpp",
+      "Recast/Source/RecastRegion.cpp"
+    ]
+  },
+  "runs": [
+    {
+      "scope": "原生固定归档",
+      "flags": [
+        "-std=c++17",
+        "-ffp-contract=off",
+        "-O2"
+      ],
+      "assertions_passed": 131,
+      "assertions_total": 131,
+      "raw_ndjson_process_digests": [
+        "1e9932acd851ddc499a22ec930942bdc94c57cd91623b36499c43ea20f497687",
+        "1e9932acd851ddc499a22ec930942bdc94c57cd91623b36499c43ea20f497687"
+      ],
+      "compared_result_files": 21,
+      "matched_result_files": 21,
+      "different_files": [],
+      "diagnostics_jsonl_sha256": "17ec40dce7e1f801b715c063714a08b3179410346be781735c4d61f3b7577a4a"
+    },
+    {
+      "scope": "独立新目录重新下载和编译",
+      "flags": [
+        "-std=c++17",
+        "-ffp-contract=off",
+        "-O2"
+      ],
+      "assertions_passed": 131,
+      "assertions_total": 131,
+      "raw_ndjson_process_digests": [
+        "1e9932acd851ddc499a22ec930942bdc94c57cd91623b36499c43ea20f497687",
+        "1e9932acd851ddc499a22ec930942bdc94c57cd91623b36499c43ea20f497687"
+      ],
+      "compared_result_files": 21,
+      "matched_result_files": 21,
+      "different_files": [],
+      "diagnostics_jsonl_sha256": "17ec40dce7e1f801b715c063714a08b3179410346be781735c4d61f3b7577a4a"
+    },
+    {
+      "scope": "地址与未定义行为检查",
+      "flags": [
+        "-std=c++17",
+        "-ffp-contract=off",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-no-pie"
+      ],
+      "assertions_passed": 131,
+      "assertions_total": 131,
+      "raw_ndjson_process_digests": [
+        "1e9932acd851ddc499a22ec930942bdc94c57cd91623b36499c43ea20f497687"
+      ],
+      "compared_result_files": 21,
+      "matched_result_files": 19,
+      "different_files": [
+        "checks.csv",
+        "summary.json"
+      ],
+      "diagnostics_jsonl_sha256": "17ec40dce7e1f801b715c063714a08b3179410346be781735c4d61f3b7577a4a"
+    }
+  ],
+  "sanitizers": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+    "stderr_bytes": 0,
+    "leak_check": "UNVERIFIED",
+    "reason": "LeakSanitizer reported that it cannot operate under ptrace.",
+    "different_check_evidence": [
+      "process_replay"
+    ],
+    "note": "一次检测器运行和两次普通进程回放的次数不同。构建参数不同。原始输出流 SHA-256 相同。"
+  },
+  "schema": {
+    "draft": "2020-12",
+    "validated_rows": 2778,
+    "invalid_control_rows_rejected": 5
+  },
+  "additional_geometry": {
+    "ray_policies": 12,
+    "linked_diagnostics": 4,
+    "oblique_xy_offset_m": 1.92
+  },
+  "limits": [
+    "未运行 UE、PIE、物理角色、智能链接回调或 World Partition。",
+    "摘要相等只代表同一工具链和固定输入下的输出。"
+  ]
+}

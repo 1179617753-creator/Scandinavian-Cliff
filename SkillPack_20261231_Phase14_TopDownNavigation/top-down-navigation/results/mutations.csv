@@ -1,0 +1,9 @@
+id,op,tile,old,new,old_valid,stale_status
+A,patch,2_2,188416,319488,0,2147483656
+AB,patch,2_3,212992,344064,0,2147483656
+A_again,patch,2_3,344064,475136,0,2147483656
+restored,patch,2_2,319488,450560,0,2147483656
+missing_A,drop,2_2,188416,0,0,2147483656
+missing_AB,drop,2_3,212992,0,0,2147483656
+return_B,restore,2_3,0,344064,0,0
+return_A,restore,2_2,0,319488,0,0

@@ -1,0 +1,491 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "潮汐档案馆 · 第14批原生查询记录 v1",
+  "description": "每行一条上游 Detour v1.6.0 实验记录。坐标为米，Z 向上。case 的首段对应 builds.csv 的 id。缺少可选证据仅表示该检查未执行。UE 引擎枚举应另设适配器。",
+  "type": "object",
+  "properties": {
+    "case": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+$"
+    },
+    "input": {
+      "$ref": "#/$defs/input"
+    },
+    "intent": {
+      "$ref": "#/$defs/intent"
+    },
+    "raw": {
+      "$ref": "#/$defs/raw"
+    },
+    "decision": {
+      "$ref": "#/$defs/decision"
+    }
+  },
+  "required": [
+    "case",
+    "input",
+    "intent",
+    "raw",
+    "decision"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "xyz": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "alias": {
+      "type": "string",
+      "pattern": "^[0-9]+_[0-9]+_[0-9]+$"
+    },
+    "aliasOrMissing": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/alias"
+        },
+        {
+          "const": "-"
+        }
+      ]
+    },
+    "status": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "group": {
+          "type": "string",
+          "minLength": 1
+        },
+        "route": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requested": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/xyz"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "extents": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "wet_cost": {
+          "type": "number",
+          "minimum": 1
+        },
+        "exclude": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cap": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "straight_cap": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "nodes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sliced": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "frame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "visible": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "nav": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "src": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dst": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected": {
+          "type": "boolean"
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "group",
+        "route",
+        "requested",
+        "extents",
+        "wet_cost",
+        "exclude",
+        "cap",
+        "straight_cap",
+        "nodes",
+        "sliced"
+      ],
+      "additionalProperties": false
+    },
+    "intent": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/xyz"
+        },
+        "to": {
+          "$ref": "#/$defs/xyz"
+        },
+        "xy_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "z_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "allow_actions": {
+          "$ref": "#/$defs/actions"
+        },
+        "require_actions": {
+          "$ref": "#/$defs/actions"
+        },
+        "transition_ok": {
+          "type": "boolean"
+        },
+        "profile_match": {
+          "type": "boolean"
+        },
+        "requested_agent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fresh": {
+          "type": "boolean"
+        },
+        "resident": {
+          "type": "boolean"
+        },
+        "step_ok": {
+          "type": "boolean"
+        },
+        "slope_ok": {
+          "type": "boolean"
+        },
+        "continuous_support": {
+          "type": "boolean"
+        },
+        "clearance_m": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "xy_m",
+        "z_m"
+      ],
+      "additionalProperties": false
+    },
+    "raw": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/status"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "over": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "start": {
+          "$ref": "#/$defs/aliasOrMissing"
+        },
+        "end": {
+          "$ref": "#/$defs/aliasOrMissing"
+        },
+        "ps": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/xyz"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pe": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/xyz"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/status"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "init_status": {
+          "$ref": "#/$defs/status"
+        },
+        "slices": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "corridor": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/alias"
+          }
+        },
+        "actions": {
+          "$ref": "#/$defs/actions"
+        },
+        "wet": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "straight": {
+          "$ref": "#/$defs/status"
+        },
+        "corners": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/xyz"
+          }
+        },
+        "corner_flags": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "ray_status": {
+          "$ref": "#/$defs/status"
+        },
+        "ray_obstructed": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "ray_last": {
+          "$ref": "#/$defs/aliasOrMissing"
+        },
+        "height_fallbacks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_snap_m": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "project",
+        "over",
+        "start",
+        "end",
+        "ps",
+        "pe",
+        "status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "start": {
+                "const": "-"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "ps": {
+                "type": "null"
+              },
+              "status": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "ps": {
+                "$ref": "#/$defs/xyz"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "end": {
+                "const": "-"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "pe": {
+                "type": "null"
+              },
+              "status": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "pe": {
+                "$ref": "#/$defs/xyz"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "type": "integer"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "init_status",
+              "slices",
+              "corridor",
+              "actions",
+              "wet"
+            ]
+          }
+        }
+      ],
+      "dependentRequired": {
+        "straight": [
+          "corners",
+          "corner_flags"
+        ],
+        "ray_status": [
+          "ray_obstructed",
+          "ray_last",
+          "height_fallbacks",
+          "max_snap_m"
+        ]
+      }
+    },
+    "decision": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "ERROR",
+            "DEFER",
+            "REJECT",
+            "NO_PROJECTION",
+            "INCONCLUSIVE",
+            "PARTIAL",
+            "FULL"
+          ]
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "endpoint_error_xy_z_m": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "state",
+        "code",
+        "endpoint_error_xy_z_m"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

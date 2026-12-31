@@ -1,0 +1,156 @@
+{
+  "build": {
+    "archive_bytes": 1280501,
+    "archive_sha256": "d48ca0121962fa0639502c0f56c4e3ae72f98e55d88727225444f500775c0074",
+    "archive_source": "https://codeload.github.com/recastnavigation/recastnavigation/tar.gz/refs/tags/v1.6.0",
+    "commit": "6dc1667f580357e8a2154c28b7867bea7e8ad3a7",
+    "driver_sha256": "87be5aa3571be18aa47c47964060da4c9288cb81ac88f6df4670afe4e11e6999",
+    "flags": [
+      "-std=c++17",
+      "-ffp-contract=off",
+      "-O2"
+    ],
+    "tag": "v1.6.0",
+    "toolchain": "g++ (Debian 14.2.0-19) 14.2.0",
+    "vendor_units": [
+      "Detour/Source/DetourAlloc.cpp",
+      "Detour/Source/DetourAssert.cpp",
+      "Detour/Source/DetourCommon.cpp",
+      "Detour/Source/DetourNavMesh.cpp",
+      "Detour/Source/DetourNavMeshBuilder.cpp",
+      "Detour/Source/DetourNavMeshQuery.cpp",
+      "Detour/Source/DetourNode.cpp",
+      "Recast/Source/Recast.cpp",
+      "Recast/Source/RecastAlloc.cpp",
+      "Recast/Source/RecastArea.cpp",
+      "Recast/Source/RecastAssert.cpp",
+      "Recast/Source/RecastContour.cpp",
+      "Recast/Source/RecastFilter.cpp",
+      "Recast/Source/RecastLayers.cpp",
+      "Recast/Source/RecastMesh.cpp",
+      "Recast/Source/RecastMeshDetail.cpp",
+      "Recast/Source/RecastRasterization.cpp",
+      "Recast/Source/RecastRegion.cpp"
+    ]
+  },
+  "checks": 131,
+  "contracts": {
+    "bad_landing.missing": 7,
+    "borderline.missing": 28,
+    "injected.unapproved": 12
+  },
+  "counts": {
+    "codes": {
+      "ARRIVED_ON_MESH": 1638,
+      "BEST_REACHABLE_ONLY": 914,
+      "CORNERS_TRUNCATED": 1,
+      "CORRIDOR_TRUNCATED": 1,
+      "NAV_DATA_PENDING": 3,
+      "NEGATIVE_CLEARANCE": 17,
+      "NO_END_POLY": 31,
+      "NO_START_POLY": 1,
+      "OUT_OF_NODES": 1,
+      "REQUIRED_LINK_SKIPPED": 1,
+      "SLOPE_LIMIT": 1,
+      "SNAP_XY_END": 1,
+      "STALE_GENERATION": 1,
+      "STEP_EXCEEDED": 40,
+      "UNDECLARED_LINK": 15,
+      "UNSUPPORTED_GAP": 78,
+      "WRONG_AGENT_DATA": 4,
+      "WRONG_FLOOR_END": 29,
+      "WRONG_FLOOR_START": 1
+    },
+    "groups": {
+      "corner": 54,
+      "cost": 5,
+      "coupon": 836,
+      "dynamic": 20,
+      "frames": 300,
+      "full_rebuild": 6,
+      "guard": 174,
+      "interaction": 45,
+      "link": 50,
+      "optical": 4,
+      "pairs": 1008,
+      "profile": 4,
+      "projection": 5,
+      "scene": 153,
+      "status": 5,
+      "stream": 9,
+      "weight": 10,
+      "zscan": 90
+    },
+    "invalid_ref_probes": 6,
+    "main_ground_polys": 159,
+    "main_polys": 160,
+    "main_tiles": 24,
+    "main_triangles": 864,
+    "native_builds": 1097,
+    "paired_frames": 150,
+    "path_calls": 2746,
+    "path_requests": 2778,
+    "states": {
+      "DEFER": 4,
+      "FULL": 1638,
+      "INCONCLUSIVE": 3,
+      "NO_PROJECTION": 32,
+      "PARTIAL": 914,
+      "REJECT": 187
+    },
+    "tile_events": 8
+  },
+  "coupons": {
+    "gap": {
+      "agree": 60,
+      "leak": 78
+    },
+    "height": {
+      "agree": 125,
+      "loss": 13
+    },
+    "slope": {
+      "agree": 90,
+      "leak": 1,
+      "loss": 11
+    },
+    "step": {
+      "agree": 208,
+      "leak": 40
+    },
+    "width": {
+      "agree": 145,
+      "loss": 65
+    }
+  },
+  "failed": [],
+  "guard_results": {
+    "corner": {
+      "count": 18,
+      "full_after": 18,
+      "full_before": 18,
+      "min_margin_after_m": 0.031378
+    },
+    "gap": {
+      "count": 132,
+      "full_after": 0,
+      "full_before": 78,
+      "min_margin_after_m": null
+    },
+    "width": {
+      "count": 24,
+      "full_after": 10,
+      "full_before": 17,
+      "min_margin_after_m": null
+    }
+  },
+  "native_ndjson_sha256": [
+    "1e9932acd851ddc499a22ec930942bdc94c57cd91623b36499c43ea20f497687",
+    "1e9932acd851ddc499a22ec930942bdc94c57cd91623b36499c43ea20f497687"
+  ],
+  "passed": 131,
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "scope": "Native upstream Recast/Detour, original metre/Z-up fixtures; no UE runtime",
+  "unsafe_elbows": 17
+}

@@ -1,0 +1,132 @@
+check,passed,evidence
+standalone_classifier,1,20
+queries_accounted_for,1,2778
+configuration_rows,1,1097
+process_replay,1,2
+standard/under,1,FULL / ARRIVED_ON_MESH
+standard/over,1,FULL / ARRIVED_ON_MESH
+standard/same_xy,1,FULL / ARRIVED_ON_MESH
+standard/reverse_xy,1,FULL / ARRIVED_ON_MESH
+standard/west,1,FULL / ARRIVED_ON_MESH
+standard/east,1,FULL / ARRIVED_ON_MESH
+standard/door,1,FULL / ARRIVED_ON_MESH
+standard/arch,1,FULL / ARRIVED_ON_MESH
+standard/stairs,1,FULL / ARRIVED_ON_MESH
+standard/ramp,1,FULL / ARRIVED_ON_MESH
+standard/lift_down,1,FULL / ARRIVED_ON_MESH
+two_way/lift_up,1,FULL / ARRIVED_ON_MESH
+two_way/lift_down,1,FULL / ARRIVED_ON_MESH
+standard/sliced_xy,1,FULL / ARRIVED_ON_MESH
+standard/soft_wet,1,FULL / ARRIVED_ON_MESH
+standard/exclude_wet,1,FULL / ARRIVED_ON_MESH
+only_direct/expensive,1,FULL / ARRIVED_ON_MESH
+null_zone/market,1,FULL / ARRIVED_ON_MESH
+gentle/stairs,1,FULL / ARRIVED_ON_MESH
+gentle/same_xy,1,FULL / ARRIVED_ON_MESH
+shortstep/ramp,1,FULL / ARRIVED_ON_MESH
+shortstep/same_xy,1,FULL / ARRIVED_ON_MESH
+short_fine/ramp,1,FULL / ARRIVED_ON_MESH
+small_fine/slit,1,FULL / ARRIVED_ON_MESH
+standard/slit,1,PARTIAL / BEST_REACHABLE_ONLY
+standard/void,1,PARTIAL / BEST_REACHABLE_ONLY
+wide/door,1,PARTIAL / BEST_REACHABLE_ONLY
+tall/arch,1,PARTIAL / BEST_REACHABLE_ONLY
+gentle/ramp,1,PARTIAL / BEST_REACHABLE_ONLY
+shortstep/stairs,1,PARTIAL / BEST_REACHABLE_ONLY
+limited/same_xy,1,PARTIAL / BEST_REACHABLE_ONLY
+borderline/ramp,1,PARTIAL / BEST_REACHABLE_ONLY
+standard/lift_up,1,PARTIAL / BEST_REACHABLE_ONLY
+without_link/lift_down,1,PARTIAL / BEST_REACHABLE_ONLY
+standard/forbid_lift,1,PARTIAL / BEST_REACHABLE_ONLY
+isolated/same_xy,1,PARTIAL / BEST_REACHABLE_ONLY
+isolated/reverse_xy,1,PARTIAL / BEST_REACHABLE_ONLY
+only_stair_lost/same_xy,1,PARTIAL / BEST_REACHABLE_ONLY
+bad_landing/lift_down,1,PARTIAL / BEST_REACHABLE_ONLY
+only_direct/excluded,1,PARTIAL / BEST_REACHABLE_ONLY
+AB/market,1,PARTIAL / BEST_REACHABLE_ONLY
+missing_A/market,1,DEFER / NAV_DATA_PENDING
+missing_AB/market,1,DEFER / NAV_DATA_PENDING
+standard/stale_result,1,DEFER / STALE_GENERATION
+standard/no_anchor,1,NO_PROJECTION / NO_END_POLY
+standard/empty_origin,1,NO_PROJECTION / NO_START_POLY
+standard/flat_click,1,WRONG_FLOOR_END
+standard/flat_start,1,WRONG_FLOOR_START
+standard/wide_snap,1,SNAP_XY_END
+standard/bad_corridor_cap,1,CORRIDOR_TRUNCATED
+standard/bad_corner_cap,1,CORNERS_TRUNCATED
+standard/exhausted_nodes,1,OUT_OF_NODES
+injected/same_xy,1,UNDECLARED_LINK
+standard/requested_link_absent,1,REQUIRED_LINK_SKIPPED
+standard/wrong_capsule_nav,1,
+standard/wrong_height_nav,1,
+standard/wrong_slope_nav,1,
+standard/wrong_step_nav,1,
+portal standard/same_xy,1,east
+portal gentle/same_xy,1,west
+portal shortstep/same_xy,1,east
+portal stairs_removed/west,1,east
+portal shortstep/west,1,east
+portal gentle/east,1,west
+2D ray is not proof of arrival,1,
+sliced path,1,76
+no anchor is success plus null,1,
+injected link observed,1,
+direction and ID,1,
+bad landing partial despite action,1,
+continuous upper and lower independent,1,
+all trace corrections within 1 mm,1,
+all full archive samples supported in XY,1,
+soft cost obeyed with alternative,1,
+soft cost not prohibition,1,
+BFS equals native reachability,1,1008
+directed design exceptions localized,1,"{('borderline', 'missing'): 28, ('injected', 'unapproved'): 12, ('bad_landing', 'missing'): 7}"
+all undeclared directed shortcuts rejected,1,
+optical independence,1,
+unaffected by optical state 0,1,
+unaffected by optical state 1,1,
+tile_set_sha256 open restored,1,57001b24569610879daf3182f6e7000f52304c006e2d3d74021b04c553b72f1b
+topology_sha256 open restored,1,b8d9aefd28ca5a946618a69b40c27a3d519939d5106a54817e8c35528f2c4a18
+route restored open restored,1,
+tile_set_sha256 A A_again,1,78d18e9743a6e3fba11d11c56f4d85ee4c012e30a1bd223143c0a24cb1ea745b
+topology_sha256 A A_again,1,317431425e542ef6ddd3901169fb46308323673c21ed7d8cdb481c49bf9e228a
+route restored A A_again,1,
+tile_set_sha256 A full_A,1,78d18e9743a6e3fba11d11c56f4d85ee4c012e30a1bd223143c0a24cb1ea745b
+topology_sha256 A full_A,1,317431425e542ef6ddd3901169fb46308323673c21ed7d8cdb481c49bf9e228a
+route restored A full_A,1,
+tile_set_sha256 AB full_AB,1,8a7408af36b77f1fd534edbe5895d91b4052f593e3a6e06ac95c0a665e52e395
+topology_sha256 AB full_AB,1,ca7de9c5c923b46122672308cf7c309da3db00655a8ab25f6f1c48306d6ce553
+route restored AB full_AB,1,
+tile_set_sha256 resident return_A,1,57001b24569610879daf3182f6e7000f52304c006e2d3d74021b04c553b72f1b
+topology_sha256 resident return_A,1,b8d9aefd28ca5a946618a69b40c27a3d519939d5106a54817e8c35528f2c4a18
+route restored resident return_A,1,
+tile delta A,1,['2_2']
+stale ref A,1,0x80000008
+tile delta AB,1,['2_3']
+stale ref AB,1,0x80000008
+tile delta A_again,1,['2_3']
+stale ref A_again,1,0x80000008
+tile delta restored,1,['2_2']
+stale ref restored,1,0x80000008
+tile delta missing_A,1,['2_2']
+stale ref missing_A,1,0x80000008
+tile delta missing_AB,1,['2_3']
+stale ref missing_AB,1,0x80000008
+tile delta return_B,1,['2_3']
+tile delta return_A,1,['2_2']
+all 150 paired frames,1,
+unique state routes market,1,3
+frame by frame market,1,
+unique state routes remote,1,1
+frame by frame remote,1,
+slope occupied after raster,1,
+ledge loss,1,
+erosion disconnect,1,
+smaller cs alone recovers ramp,1,
+positive gap leaks observed,1,
+all policy violations intercepted,1,
+null strip removes gap routes,1,
+radius padding has a cost,1,
+elbow hazard detected,1,
+straight shortcut crosses wall,1,
+padded low simplification comparison,1,
+sweep case keys unique,1,

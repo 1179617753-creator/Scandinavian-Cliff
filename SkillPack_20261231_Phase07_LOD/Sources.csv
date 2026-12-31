@@ -1,0 +1,15 @@
+id,source,url,usage
+LOD01,Blender decimate 4.3,https://docs.blender.org/manual/ca/4.3/modeling/modifiers/generate/decimate.html,collapse planar and vertex groups
+LOD02,Blender DecimateModifier API,https://docs.blender.org/api/4.5/bpy.types.DecimateModifier.html,group weighting and inversion
+LOD03,Blender BVHTree API,https://docs.blender.org/api/current/mathutils.bvhtree.html?highlight=ray,ray and nearest search
+LOD04,meshoptimizer source API,https://github.com/zeux/meshoptimizer/blob/master/src/meshoptimizer.h,attribute aware and vertex locking capabilities
+LOD05,meshoptimizer original README,https://github.com/zeux/meshoptimizer/blob/master/README.md?plain=1,attribute error and seams
+LOD06,Epic automatic LOD,https://dev.epicgames.com/documentation/en-us/unreal-engine/static-mesh-automatic-lod-generation-in-unreal-engine,quadratic simplification screen size
+LOD07,Epic LOD blueprint python,https://dev.epicgames.com/documentation/unreal-engine/creating-levels-of-detail-in-blueprints-and-python-in-unreal-engine?lang=en-US,automated LOD generation
+LOD08,Epic LOD use,https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-and-using-lods-in-unreal-engine,screen footprint and collision
+LOD09,Epic per-platform LOD,https://dev.epicgames.com/documentation/unreal-engine/optimizing-lod-screen-size-per-platform-in-unreal-engine?lang=en-US,platform thresholds
+LOD10,Epic Nanite technical,https://dev.epicgames.com/documentation/unreal-engine/nanite-technical-details,details fallback and proxies
+LOD11,Epic Nanite overview,https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.9,cluster virtualized geometry
+LOD12,Epic Nanite content,https://dev.epicgames.com/documentation/unreal-engine/working-with-naniteenabled-content,overdraw and stacked thin geometry
+LOD13,Epic mesh partition,https://dev.epicgames.com/documentation/en-us/unreal-engine/mesh-partition-definition-in-unreal-engine,error and screen-size relation
+LOD14,Epic Dataprep,https://dev.epicgames.com/documentation/en-us/unreal-engine/dataprep-operation-reference-in-unreal-engine,mesh LOD batch operations

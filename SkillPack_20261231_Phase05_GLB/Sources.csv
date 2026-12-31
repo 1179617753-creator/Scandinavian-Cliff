@@ -1,0 +1,10 @@
+id,source,url,usage
+GLB01,Khronos glTF 2.0,https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html,format transform linear channels
+GLB02,Blender glTF 4.3,https://docs.blender.org/manual/en/4.3/addons/import_export/scene_gltf2.html,actual importer node setup
+GLB03,Khronos validator,https://github.com/KhronosGroup/glTF-Validator,official format checker
+GLB04,Khronos sample assets,https://github.com/KhronosGroup/glTF-Sample-Assets,legally documented sample model options
+GLB05,Epic glTF file support,https://dev.epicgames.com/documentation/unreal-engine/gltf-file-format-support-in-unreal-engine,format extension and scope
+GLB06,Epic content handling,https://dev.epicgames.com/documentation/en-us/unreal-engine/how-the-gltf-exporter-handles-unreal-engine-content,mesh data baking limitations
+GLB07,Epic GLTF Python exporter,https://dev.epicgames.com/documentation/unreal-engine/scripting-gltf-exports-in-unreal-engine?application_version=5.9,editor runtime boundary
+GLB08,Epic glTF proxy,https://dev.epicgames.com/documentation/unreal-engine/gltf-proxy-materials-in-unreal-engine?lang=en-US,proxy material need
+GLB09,Epic Interchange,https://dev.epicgames.com/documentation/en-us/unreal-engine/importing-assets-using-interchange-in-unreal-engine,pipeline stack factory

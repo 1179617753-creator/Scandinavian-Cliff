@@ -1,0 +1,5 @@
+﻿method,total,visible,calls,triangles,submitted,instanceBytes,imageMatch
+individual,1098,102,1099,278894,1098,0,True
+global,1098,102,2,278894,1098,35136,True
+tile12,1098,102,32,44960,177,35136,True
+compact,1098,102,2,29212,115,35136,True

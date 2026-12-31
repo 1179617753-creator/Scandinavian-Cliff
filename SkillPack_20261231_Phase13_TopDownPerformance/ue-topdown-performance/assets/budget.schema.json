@@ -1,0 +1,1116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "俯视生态预算报告 · 独立 WebGL 测量",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "kind": {
+      "const": "webgl_fixture"
+    },
+    "scene": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runUtc": {
+      "type": "string",
+      "minLength": 1
+    },
+    "smoke": {
+      "type": "boolean"
+    },
+    "renderer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chromium": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resolution": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "worldInstances": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "hero": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "caseCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "strictImageComparisons": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cameraChecks": {
+      "type": "object",
+      "minProperties": 1,
+      "required": [
+        "main"
+      ],
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "conservative": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "visible": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reference": {
+            "type": "object",
+            "properties": {
+              "camera": {
+                "type": "string",
+                "minLength": 1
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1
+              },
+              "visibleIds": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "calls": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "triangles": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "submitted": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "instanceBufferBytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "streamedBytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "changedRgbPx": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "idDeltaPx": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "identical": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "camera",
+              "method",
+              "visibleIds",
+              "calls",
+              "triangles",
+              "submitted",
+              "instanceBufferBytes",
+              "streamedBytes",
+              "changedRgbPx",
+              "idDeltaPx",
+              "identical"
+            ],
+            "additionalProperties": true
+          },
+          "candidate": {
+            "type": "object",
+            "properties": {
+              "camera": {
+                "type": "string",
+                "minLength": 1
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1
+              },
+              "visibleIds": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "calls": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "triangles": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "submitted": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "instanceBufferBytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "streamedBytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "changedRgbPx": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "idDeltaPx": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "identical": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "camera",
+              "method",
+              "visibleIds",
+              "calls",
+              "triangles",
+              "submitted",
+              "instanceBufferBytes",
+              "streamedBytes",
+              "changedRgbPx",
+              "idDeltaPx",
+              "identical"
+            ],
+            "additionalProperties": true
+          },
+          "compact": {
+            "type": "object",
+            "properties": {
+              "camera": {
+                "type": "string",
+                "minLength": 1
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1
+              },
+              "visibleIds": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "calls": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "triangles": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "submitted": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "instanceBufferBytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "streamedBytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "changedRgbPx": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "idDeltaPx": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "identical": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "camera",
+              "method",
+              "visibleIds",
+              "calls",
+              "triangles",
+              "submitted",
+              "instanceBufferBytes",
+              "streamedBytes",
+              "changedRgbPx",
+              "idDeltaPx",
+              "identical"
+            ],
+            "additionalProperties": true
+          },
+          "wrongMissingIds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "byMeshGroup": {
+            "type": "object",
+            "properties": {
+              "camera": {
+                "type": "string",
+                "minLength": 1
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1
+              },
+              "visibleIds": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "calls": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "triangles": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "submitted": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "instanceBufferBytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "streamedBytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "changedRgbPx": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "idDeltaPx": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "identical": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "camera",
+              "method",
+              "visibleIds",
+              "calls",
+              "triangles",
+              "submitted",
+              "instanceBufferBytes",
+              "streamedBytes",
+              "changedRgbPx",
+              "idDeltaPx",
+              "identical"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "conservative",
+          "visible",
+          "reference",
+          "candidate",
+          "compact",
+          "wrongMissingIds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "singleMesh": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "visible": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "calls": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "triangles": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "submitted": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "instanceBytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "imageMatch": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "method",
+          "total",
+          "visible",
+          "calls",
+          "triangles",
+          "submitted",
+          "instanceBytes",
+          "imageMatch"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 4
+    },
+    "route": {
+      "type": "object",
+      "properties": {
+        "positions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rgbDeltaPx": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "idDeltaPx": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "positions",
+        "rgbDeltaPx",
+        "idDeltaPx"
+      ],
+      "additionalProperties": false
+    },
+    "timing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "p50WallMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "p95WallMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minWallMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "maxWallMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "p50IssueMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "p50SyncMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "throughputSyncHz": {
+            "type": "number",
+            "minimum": 0
+          },
+          "pairedMedianDeltaMs": {
+            "type": "number"
+          },
+          "pairedResampleLowMs": {
+            "type": "number"
+          },
+          "pairedResampleHighMs": {
+            "type": "number"
+          },
+          "sessionP50Ms": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "method",
+          "n",
+          "p50WallMs",
+          "p95WallMs",
+          "minWallMs",
+          "maxWallMs",
+          "p50IssueMs",
+          "p50SyncMs",
+          "throughputSyncHz",
+          "pairedMedianDeltaMs",
+          "pairedResampleLowMs",
+          "pairedResampleHighMs",
+          "sessionP50Ms"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "memory": {
+      "type": "object",
+      "properties": {
+        "allGeometryBufferBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sharedLod0MeshBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hypotheticalUnsharedLod0Bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cpuPackedPosePayloadBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "batchPoseBufferBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "individualInstanceBufferBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "textureBaseBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "textureMipTailBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "textureLogicalRgba8Bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hypotheticalBC7Bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "frameColorDepthLogicalBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "allGeometryBufferBytes",
+        "sharedLod0MeshBytes",
+        "hypotheticalUnsharedLod0Bytes",
+        "cpuPackedPosePayloadBytes",
+        "batchPoseBufferBytes",
+        "individualInstanceBufferBytes",
+        "textureBaseBytes",
+        "textureMipTailBytes",
+        "textureLogicalRgba8Bytes",
+        "hypotheticalBC7Bytes",
+        "frameColorDepthLogicalBytes",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "overlay": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "enum": [
+              "loose",
+              "tight",
+              "stress",
+              "mask"
+            ]
+          },
+          "trim": {
+            "type": "number",
+            "minimum": 0
+          },
+          "copies": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cards": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "calls": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "triangles": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "instanceBytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "changedRgbPx": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "maxChannelDelta": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "maeRgb8": {
+            "type": "number",
+            "minimum": 0
+          },
+          "channels": {
+            "type": "object",
+            "required": [
+              "depthTested",
+              "nonzeroAlpha",
+              "thresholdSupport"
+            ],
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "pixelTotal": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "coveredPx": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "sampleSum": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "overOnePx": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "atLeast4Px": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "atLeast8Px": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "peak": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "p95Covered": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "meanCovered": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "meanFrame": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "histogram": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "required": [
+                "pixelTotal",
+                "coveredPx",
+                "sampleSum",
+                "overOnePx",
+                "atLeast4Px",
+                "atLeast8Px",
+                "peak",
+                "p95Covered",
+                "meanCovered",
+                "meanFrame",
+                "histogram"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "mode",
+          "trim",
+          "copies",
+          "cards",
+          "calls",
+          "triangles",
+          "instanceBytes",
+          "changedRgbPx",
+          "maxChannelDelta",
+          "maeRgb8",
+          "channels"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 4
+    },
+    "isolation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "changedKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "changedCells": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "cellsTotal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "views": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "key",
+        "changedKey",
+        "changedCells",
+        "cellsTotal",
+        "views"
+      ],
+      "additionalProperties": true
+    },
+    "selector": {
+      "type": "object",
+      "properties": {
+        "classification": {
+          "const": "computed_selector_only"
+        },
+        "threshold": {
+          "type": "number",
+          "minimum": 0
+        },
+        "band": {
+          "type": "number",
+          "minimum": 0
+        },
+        "steps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "switchesNoBand": {
+          "type": "number",
+          "minimum": 0
+        },
+        "switchesWithBand": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "classification",
+        "threshold",
+        "band",
+        "steps",
+        "switchesNoBand",
+        "switchesWithBand"
+      ],
+      "additionalProperties": false
+    },
+    "limitsExampleOnly": {
+      "type": "object",
+      "properties": {
+        "mainMaxCalls": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mainMaxTriangles": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxMeanAbsRgb8": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxIdDeltaFraction": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minNearHeroIoU": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxAlphaMeanOverCovered": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxAlphaPeak": {
+          "type": "number",
+          "minimum": 0
+        },
+        "targetHzExample": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "mainMaxCalls",
+        "mainMaxTriangles",
+        "maxMeanAbsRgb8",
+        "maxIdDeltaFraction",
+        "minNearHeroIoU",
+        "maxAlphaMeanOverCovered",
+        "maxAlphaPeak",
+        "targetHzExample"
+      ],
+      "additionalProperties": false
+    },
+    "mainBudget": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "examplePass": {
+            "type": "boolean"
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "calls": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "triangles": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "streamedBytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "imageEqual": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "method",
+          "examplePass",
+          "flags",
+          "calls",
+          "triangles",
+          "streamedBytes",
+          "imageEqual"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "alerts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "triggered": {
+            "type": "boolean"
+          },
+          "evidence": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "code",
+          "triggered",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "current": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "minItems": 1
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rollback": {
+            "type": [
+              "number",
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "current",
+          "choices",
+          "action",
+          "rollback"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "hardwareStatus": {
+      "type": "object",
+      "properties": {
+        "UE": {
+          "const": "pending"
+        },
+        "RTX4060": {
+          "const": "pending"
+        },
+        "Nanite": {
+          "const": "pending"
+        },
+        "GPUms": {
+          "type": "null"
+        },
+        "residentVRAMBytes": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "UE",
+        "RTX4060",
+        "Nanite",
+        "GPUms",
+        "residentVRAMBytes"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "views": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rgbAndIds": {
+          "type": "string",
+          "minLength": 1
+        },
+        "perId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timing": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mips": {
+          "type": "string",
+          "minLength": 1
+        },
+        "overlay": {
+          "type": "string",
+          "minLength": 1
+        },
+        "buffers": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runtime": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "views",
+        "rgbAndIds",
+        "perId",
+        "timing",
+        "mips",
+        "overlay",
+        "buffers",
+        "runtime"
+      ],
+      "additionalProperties": false
+    },
+    "detailStudy": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "method": {
+          "type": "string"
+        },
+        "sessions": {
+          "type": "integer"
+        },
+        "views": {
+          "type": "object"
+        },
+        "timedFrames": {
+          "type": "integer"
+        },
+        "timing": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "routePositions": {
+          "type": "integer"
+        },
+        "raw": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "sessions",
+        "views",
+        "timedFrames",
+        "timing",
+        "routePositions",
+        "raw",
+        "scope"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "kind",
+    "scene",
+    "runUtc",
+    "smoke",
+    "renderer",
+    "chromium",
+    "resolution",
+    "seed",
+    "worldInstances",
+    "hero",
+    "caseCount",
+    "strictImageComparisons",
+    "cameraChecks",
+    "singleMesh",
+    "route",
+    "timing",
+    "memory",
+    "overlay",
+    "isolation",
+    "selector",
+    "limitsExampleOnly",
+    "mainBudget",
+    "alerts",
+    "controls",
+    "hardwareStatus",
+    "evidence",
+    "detailStudy"
+  ],
+  "additionalProperties": false
+}

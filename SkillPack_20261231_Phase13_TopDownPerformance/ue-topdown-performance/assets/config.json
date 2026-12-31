@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0.0",
+  "scene": "rush-delta",
+  "seed": 130731,
+  "width": 960,
+  "height": 576,
+  "grid": [
+    64,
+    56
+  ],
+  "spacing": 2.88,
+  "terrainMetres": 288,
+  "terrainTexels": 1024,
+  "tileMetres": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "mainTileMetres": 12,
+  "cameras": [
+    {
+      "name": "main",
+      "x": 0,
+      "z": 0,
+      "width": 62,
+      "yaw": 24,
+      "elevation": 56
+    },
+    {
+      "name": "near",
+      "x": 0,
+      "z": 0,
+      "width": 18,
+      "yaw": 24,
+      "elevation": 56
+    },
+    {
+      "name": "far",
+      "x": 0,
+      "z": 0,
+      "width": 142,
+      "yaw": 24,
+      "elevation": 56
+    },
+    {
+      "name": "seam",
+      "x": 12.02,
+      "z": -11.98,
+      "width": 51,
+      "yaw": 71,
+      "elevation": 41
+    },
+    {
+      "name": "bank",
+      "x": -29,
+      "z": 35,
+      "width": 70,
+      "yaw": -38,
+      "elevation": 68
+    }
+  ],
+  "lodThresholdsPx": [
+    10,
+    16,
+    24,
+    36
+  ],
+  "lodMainPx": 16,
+  "overlayCards": 92,
+  "stressLayers": 8,
+  "budget": {
+    "mainMaxCalls": 130,
+    "mainMaxTriangles": 112000,
+    "maxMeanAbsRgb8": 1.5,
+    "maxIdDeltaFraction": 0.012,
+    "minNearHeroIoU": 0.995,
+    "maxAlphaMeanOverCovered": 3,
+    "maxAlphaPeak": 10,
+    "targetHzExample": 60
+  },
+  "timing": {
+    "methods": [
+      "individual",
+      "global",
+      "tile12",
+      "compact",
+      "micro"
+    ],
+    "rounds": 20,
+    "warmups": 3,
+    "sessions": 2
+  }
+}

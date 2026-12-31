@@ -1,0 +1,11 @@
+﻿name,vertexBytes,indexBytes,totalBytes,triangles,vertexStride,indexStride,baseInstanceCount
+ground,96,12,108,2,24,2,0
+card,32,12,44,2,8,2,0
+alder0,3456,1524,4980,254,24,2,961
+alder1,1032,348,1380,58,24,2,0
+fir0,3408,1524,4932,254,24,2,1098
+fir1,960,336,1296,56,24,2,0
+rush0,2160,324,2484,54,24,2,675
+rush1,576,48,624,8,24,2,0
+slate0,2112,840,2952,140,24,2,442
+slate1,792,270,1062,45,24,2,0

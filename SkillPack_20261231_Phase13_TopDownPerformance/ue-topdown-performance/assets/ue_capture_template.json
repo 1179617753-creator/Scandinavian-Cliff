@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "source": "UE_target_manual_export",
+  "runId": null,
+  "variant": null,
+  "conditions": {
+    "ueVersionAndCL": null,
+    "build": null,
+    "platform": null,
+    "deviceModel": null,
+    "cpu": null,
+    "gpu": null,
+    "dedicatedMiB": null,
+    "driver": null,
+    "rhi": null,
+    "shaderModel": null,
+    "featureLevel": null,
+    "outputWidth": null,
+    "outputHeight": null,
+    "screenPercentage": null,
+    "aaUpscaler": null,
+    "vsyncAndCap": null,
+    "dynamicResolution": null,
+    "qualityPreset": null,
+    "rendererAndLighting": null,
+    "mapRevision": null,
+    "cameraPathHash": null,
+    "seed": null,
+    "pcgMode": null,
+    "cacheAndWarmup": null,
+    "profilerChannels": null,
+    "clockAndPower": null
+  },
+  "experiment": {
+    "factor": null,
+    "setting": null
+  },
+  "artifacts": {
+    "traceLabel": null,
+    "statLogLabel": null,
+    "resourceSnapshotLabel": null,
+    "imageReviewLabel": null
+  },
+  "targetHz": null
+}

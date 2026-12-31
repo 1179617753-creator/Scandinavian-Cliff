@@ -1,0 +1,35 @@
+{
+  "result": "pass",
+  "meaning": "Data integrity and image controls. Budget flags and hardware acceptance are independent.",
+  "fixedCases": 95,
+  "strictImagePairs": 60,
+  "travelPairs": 13,
+  "confirmedNegativeControls": [
+    "bad-cell-center",
+    "one-instance-per-batch",
+    "alpha-stack",
+    "near-forced-lod"
+  ],
+  "primaryTimedFrames": 200,
+  "detailTimedFrames": 288,
+  "detailTravelPairs": 13,
+  "uniqueStableIds": 3176,
+  "changedCells": [
+    "0,0"
+  ],
+  "repeatedMainCases": 18,
+  "maskCalibration": {
+    "expected": 7,
+    "center": [
+      7,
+      7,
+      7
+    ],
+    "corner": [
+      0,
+      0,
+      0
+    ]
+  },
+  "queryStatus": "No GPU timer counters, UE build or RTX data used."
+}

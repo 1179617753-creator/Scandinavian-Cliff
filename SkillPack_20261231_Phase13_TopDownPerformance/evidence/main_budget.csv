@@ -1,0 +1,12 @@
+﻿method,examplePass,flags,calls,triangles,streamedBytes,imageEqual
+global,False,['TRIANGLE_CAP'],5,621318,0,True
+tile4,False,['CALL_CAP'],316,73218,0,True
+tile8,False,['CALL_CAP'],216,91030,0,True
+tile12,False,"['CALL_CAP', 'TRIANGLE_CAP']",147,112690,0,True
+tile16,False,['TRIANGLE_CAP'],97,125412,0,True
+tile24,False,['TRIANGLE_CAP'],57,157114,0,True
+tile32,False,['TRIANGLE_CAP'],41,208518,0,True
+tile48,False,['TRIANGLE_CAP'],33,341148,0,True
+tile64,False,['TRIANGLE_CAP'],21,369606,0,True
+compact,True,[],5,67994,11584,True
+group12,True,[],115,96450,0,True

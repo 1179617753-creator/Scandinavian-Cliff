@@ -1,0 +1,153 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "fixture_plan_only",
+  "projectMutation": false,
+  "targetAcceptance": "pending",
+  "evidenceSha256": {
+    "budget.json": "9faedc447e57d42a799275291eb6a77fb5847f67d41ec9e00e76389b76220707",
+    "views.csv": "af931be87a6bd33b06c82da6d8a51734083d174395db0cbeebaf1b4e2b6345e8"
+  },
+  "views": [
+    "main"
+  ],
+  "limits": {
+    "calls": 130,
+    "triangles": 112000,
+    "streamedBytes": 16384
+  },
+  "priority": "triangles",
+  "evaluated": [
+    {
+      "method": "compact",
+      "calls": 5,
+      "triangles": 67994,
+      "streamedBytes": 11584,
+      "rejectedFor": []
+    },
+    {
+      "method": "global",
+      "calls": 5,
+      "triangles": 621318,
+      "streamedBytes": 0,
+      "rejectedFor": [
+        "triangles"
+      ]
+    },
+    {
+      "method": "group12",
+      "calls": 115,
+      "triangles": 96450,
+      "streamedBytes": 0,
+      "rejectedFor": []
+    },
+    {
+      "method": "tile12",
+      "calls": 147,
+      "triangles": 112690,
+      "streamedBytes": 0,
+      "rejectedFor": [
+        "calls",
+        "triangles"
+      ]
+    },
+    {
+      "method": "tile16",
+      "calls": 97,
+      "triangles": 125412,
+      "streamedBytes": 0,
+      "rejectedFor": [
+        "triangles"
+      ]
+    },
+    {
+      "method": "tile24",
+      "calls": 57,
+      "triangles": 157114,
+      "streamedBytes": 0,
+      "rejectedFor": [
+        "triangles"
+      ]
+    },
+    {
+      "method": "tile32",
+      "calls": 41,
+      "triangles": 208518,
+      "streamedBytes": 0,
+      "rejectedFor": [
+        "triangles"
+      ]
+    },
+    {
+      "method": "tile4",
+      "calls": 316,
+      "triangles": 73218,
+      "streamedBytes": 0,
+      "rejectedFor": [
+        "calls"
+      ]
+    },
+    {
+      "method": "tile48",
+      "calls": 33,
+      "triangles": 341148,
+      "streamedBytes": 0,
+      "rejectedFor": [
+        "triangles"
+      ]
+    },
+    {
+      "method": "tile64",
+      "calls": 21,
+      "triangles": 369606,
+      "streamedBytes": 0,
+      "rejectedFor": [
+        "triangles"
+      ]
+    },
+    {
+      "method": "tile8",
+      "calls": 216,
+      "triangles": 91030,
+      "streamedBytes": 0,
+      "rejectedFor": [
+        "calls"
+      ]
+    }
+  ],
+  "selection": {
+    "method": "compact",
+    "calls": 5,
+    "triangles": 67994,
+    "streamedBytes": 11584,
+    "rejectedFor": []
+  },
+  "state": {
+    "submission": "tile12"
+  },
+  "patch": [
+    {
+      "op": "test",
+      "path": "/submission",
+      "value": "tile12"
+    },
+    {
+      "op": "replace",
+      "path": "/submission",
+      "value": "compact"
+    }
+  ],
+  "rollback": [
+    {
+      "op": "test",
+      "path": "/submission",
+      "value": "compact"
+    },
+    {
+      "op": "replace",
+      "path": "/submission",
+      "value": "tile12"
+    }
+  ],
+  "decision": "review_change",
+  "caution": "Worst submitted counts over selected views. Limits exclude overlay. Counts are not timing or UE predictions."
+}

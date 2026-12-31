@@ -1,0 +1,22 @@
+id,source,url,usage
+USD01,OpenUSD glossary,https://openusd.org/release/glossary.html,composition arcs model kind
+USD02,OpenUSD introduction,https://openusd.org/26.08/intro.html,layering reference payload variant
+USD03,OpenUSD linear units,https://openusd.org/release/api/group___usd_geom_linear_units__group.html,explicit metric correction
+USD04,OpenUSD geometry overview,https://www.forum.openusd.org/release/user_guides/schemas/usdGeom/overview.html,up axis instancing transforms
+USD05,OpenUSD xformable,https://openusd.org/release/api/class_usd_geom_xformable.html,transform operation order
+USD06,OpenUSD performance,https://openusd.org/release/maxperf.html,payload and layer counts
+USD07,OpenUSD references tutorial,https://openusd.org/release/tut_referencing_layers.html,flatten semantics
+USD08,OpenUSD variants tutorial,https://openusd.org/release/tut_authoring_variants.html,local opinions overriding variant
+USD09,OpenUSD Stage API,https://openusd.org/release/api/class_usd_stage.html,edit target session layer load unload
+USD10,OpenUSD Material API,https://openusd.org/release/api/class_usd_shade_material.html,render contexts
+USD11,OpenUSD Material Binding API,https://openusd.org/release/api/class_usd_shade_material_binding_a_p_i.html,material binding
+USD12,OpenUSD dependency API,https://openusd.org/release/api/dependencies_8h.html,recursive dependency scan
+USD13,OpenUSD rendering guide,https://openusd.org/release/user_guides/render_user_guide.html,preview and full purpose
+USD14,Pixar usd-core package,https://pypi.org/project/usd-core/,core SDK version
+USD15,Epic UE5.9 USD,https://dev.epicgames.com/documentation/unreal-engine/universal-scene-description-in-unreal-engine?application_version=5.9,stage vs native assets and lightmaps
+USD16,Epic UE USD quick start,https://dev.epicgames.com/documentation/unreal-engine/usd-stage-editor-quick-start-in-unreal-engine,stage workflow
+USD17,Epic USD Prims,https://dev.epicgames.com/documentation/unreal-engine/working-with-usd-stage-prims-in-unreal-engine?lang=en-US,reference payload prims
+USD18,Epic control rig USD,https://dev.epicgames.com/documentation/unreal-engine/using-control-rig-with-usd-files-in-unreal-engine?application_version=5.9,animation scope
+USD19,Blender 5.3 USD Manual,https://docs.blender.org/manual/en/5.3/files/import_export/usd.html,exporter and import limits
+USD20,Epic FBX static mesh pipeline,https://dev.epicgames.com/documentation/unreal-engine/fbx-static-mesh-pipeline-in-unreal-engine?application_version=5.9,distinct native pipeline
+USD21,Epic ISM,https://dev.epicgames.com/documentation/unreal-engine/instanced-static-mesh-component-in-unreal-engine?application_version=5.9,instance property boundaries
